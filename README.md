@@ -1,182 +1,102 @@
-# NutriPredict - Food Nutrition Prediction
+# NutriPredict — Prediksi Kandungan Nutrisi Makanan
 
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)](https://streamlit.io/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11+-1B6B4A.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-1B6B4A.svg)](https://share.streamlit.io/deploy?repository=samudratsaputra08-lang/NutriPredict&branch=main&mainModule=app.py)
+[![Dataset](https://img.shields.io/badge/Dataset-USDA%20FNDDS%202021--2023-14171A.svg)](https://www.ars.usda.gov/nea/bhnrc/fsrg)
 
-## 📋 Project Overview
+**NutriPredict** adalah aplikasi prediksi kandungan nutrisi makanan berbasis *Machine Learning* regresi multi-target (**Track A — Predictive Modeling**) yang dikembangkan oleh **Kelompok 7 — Celerates Acceleration Mastery Program (CAMP) Batch 5 (DSGA)**.
 
-**NutriPredict** adalah aplikasi prediksi kandungan nutrisi makanan berbasis Machine Learning yang menggunakan komposisi bahan sebagai input. Project ini merupakan Capstone Project Data Science & General Analytics Batch 5 - Track A: Predictive Modeling.
+Model memprediksi **5 kandungan makronutrisi per 100 gram *edible portion*** berdasarkan proporsi komposisi bahan mentah dan kategori makanan WWEIA menggunakan dataset resmi **USDA FNDDS 2021–2023**:
+1. **Energi / Kalori** (`kcal`)
+2. **Protein** (`g`)
+3. **Lemak Total** (`g`)
+4. **Karbohidrat** (`g`)
+5. **Serat Pangan** (`g`)
 
-### 🎯 Objective
+---
 
-Mengembangkan model Machine Learning berbasis regresi yang mampu memprediksi kandungan nutrisi makanan berdasarkan jenis, jumlah, dan proporsi komposisi bahan penyusunnya.
+## Ringkasan Metodologi & Hasil Fase 1–2
 
-### 🥗 Target Nutrisi
+- **Populasi Data:** 5.431 makanan unik dan 1.728 bahan mentah unik hasil perataan resep bersarang (*iterative nested recipe flattening*, konvergen 7 iterasi, selisih kekekalan massa maks $4,55 \times 10^{-13}\text{ g}$).
+- **Skema Fitur Utama (Set A — 396 fitur komposisi murni):** 222 proporsi bahan utama ($\ge 20$ makanan), 1 `other_ingredients_share` (1.506 bahan langka), 2 fitur struktural (`n_ingredients`, `total_weight_g`), dan 171 *one-hot* kategori WWEIA.
+- **Validasi Anti-Data Leakage:** Split 80/20 *stratified* (4.344 train / 1.087 test), 9 pemeriksaan integritas lolos, validasi silang **5-Fold `GroupKFold`** berbasis `comp_group`, dan uji sensitivitas pada 829 makanan uji tanpa kembaran komposisi.
 
-Model memprediksi 5 kandungan nutrisi utama:
-1. **Energy (Calories)** - kcal
-2. **Protein** - g
-3. **Total Fat** - g
-4. **Carbohydrate** - g
-5. **Dietary Fiber** - g
+### Perbandingan Tiga Model Regresi (Set A — Test Set $n = 1.087$)
 
-## 📊 Dataset
+| Model | Mean $R^2$ Test | $R^2$ Tanpa Kembaran | $R^2$ CV GroupKFold | Mean nMAE | Menang ($R^2$) | Menang (MAE) | Status |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Linear Regression | 0,754 | 0,724 | 0,475 | 0,257 | 2/5 | 0/5 | Baseline |
+| **Random Forest Regressor** | **0,769** | **0,732** | **0,739** | **0,229** | **2/5** | **5/5** | **Model Terbaik (Deploy)** |
+| XGBoost Regressor (tuned) | 0,757 | 0,728 | 0,733 | 0,275 | 1/5 | 0/5 | Pembanding |
 
-**Primary Dataset**: USDA FoodData Central - FNDDS 2021-2023
-- **Source**: [USDA FoodData Central](https://fdc.nal.usda.gov/download-datasets/)
-- **Documentation**: [FNDDS 2021-2023 Documentation](https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_FNDDS_Doc.pdf)
+---
 
-**Supporting Dataset**: USDA Foundation Foods (optional reference)
+## Struktur Repositori
 
-## 🧠 Machine Learning Models
-
-Eksperimen menggunakan 3 algoritma regresi:
-1. **Linear Regression** - Baseline model
-2. **Random Forest Regressor** - Non-linear pattern learning
-3. **XGBoost Regressor** - Gradient boosting optimization
-
-### Evaluation Metrics
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-
-## 🛠️ Tech Stack
-
-- **Language**: Python 3.9+
-- **ML Framework**: scikit-learn, XGBoost
-- **Data Processing**: pandas, numpy
-- **Visualization**: matplotlib, seaborn, plotly
-- **Application**: Streamlit
-- **Deployment**: Streamlit Cloud
-- **Experimentation**: Google Colab / Jupyter Notebook
-
-## 📁 Project Structure
-
-```
-project-stupen/
-├── app.py                          # Streamlit multi-page application
-├── requirements.txt                # Python dependencies
-├── README.md                       # Project documentation
-├── .gitignore                      # Git exclusion rules
-├── .env.example                    # Environment variables template
-│
-├── data/
-│   ├── raw/                        # FNDDS original dataset
-│   ├── processed/                  # Cleaned and processed data
-│   └── README.md                   # Data usage guide
-│
-├── notebooks/
-│   ├── 01_data_understanding.ipynb
-│   ├── 02_data_preprocessing.ipynb
-│   ├── 03_exploratory_data_analysis.ipynb
-│   ├── 04_model_training.ipynb
-│   └── 05_model_evaluation.ipynb
-│
-├── src/
-│   ├── data_loader.py              # FNDDS data loading
-│   ├── preprocessing.py            # Data cleaning & transformation
-│   ├── feature_engineering.py      # Ingredient composition encoding
-│   ├── model_training.py           # Model training pipeline
-│   ├── evaluation.py               # Model evaluation & metrics
-│   ├── baseline.py                 # Baseline nutrition calculation
-│   └── prediction.py               # Prediction pipeline
-│
-├── models/                         # Trained models (.pkl)
-├── assets/                         # Images and static files
-├── docs/                           # Project documentation
-└── tests/                          # Unit tests
+```text
+NutriPredict/
+├── app.py                                   # Aplikasi Streamlit (Prediksi, Evaluasi Model, Tentang)
+├── requirements.txt                         # Dependensi produksi Streamlit Cloud (scikit-learn==1.6.1)
+├── .streamlit/config.toml                   # Konfigurasi tema Warm Alabaster & Botanical Emerald
+├── models/
+│   ├── model_terbaik.joblib                 # Bundel 5 model Random Forest Regressor (58,4 MB)
+│   ├── preprocessing_artifacts.joblib       # Artefak 396 kolom fitur & pemetaan bahan
+│   ├── preprocessing_utils.py               # Fungsi build_features() & predict_nutrition()
+│   ├── kamus_bahan.csv                      # Kamus 1.728 bahan mentah FNDDS
+│   ├── kategori_wweia.csv                   # Kamus 171 kategori makanan WWEIA
+│   ├── hasil_evaluasi_3model_test.csv       # Metrik evaluasi 3 model (Set A & Set B)
+│   └── ringkasan_perbandingan_model.csv     # Ringkasan keputusan model terbaik
+├── FinalProject_FNDDS_Kelompok7.ipynb       # Notebook Colab terpadu (Fase 1 & Fase 2)
+├── Dokumen_Capstone_Project_Kelompok7.pdf   # Dokumen Capstone Project (s.d. Fase 2)
+├── Laporan_Fase0_Kelompok7.pdf              # Laporan Fase 0 (Project Charter & Bab 1)
+├── Laporan_Fase1_Kelompok7.pdf              # Laporan Fase 1 (CP1: Data & EDA)
+├── Laporan_Fase2_Kelompok7.pdf              # Laporan Fase 2 (CP2: Modeling & Evaluation)
+└── NutriPredict_UI.figcraft                 # Desain UI/UX Desktop (1440px) & Mobile (390px)
 ```
 
-## 🚀 Quick Start
+---
 
-### Prerequisites
+## Menjalankan Secara Lokal
+
 ```bash
-Python 3.9 or higher
-pip (Python package manager)
-```
-
-### Installation
-
-1. Clone repository
-```bash
-git clone <repository-url>
-cd project-stupen
-```
-
-2. Install dependencies
-```bash
+git clone https://github.com/samudratsaputra08-lang/NutriPredict.git
+cd NutriPredict
 pip install -r requirements.txt
-```
-
-3. Download FNDDS dataset
-- Download from [USDA FNDDS 2021-2023](https://www.ars.usda.gov/nea/bhnrc/fsrg)
-- Extract to `data/raw/`
-
-4. Run data preprocessing
-```bash
-jupyter notebook notebooks/02_data_preprocessing.ipynb
-```
-
-5. Train models
-```bash
-jupyter notebook notebooks/04_model_training.ipynb
-```
-
-6. Run Streamlit application
-```bash
 streamlit run app.py
 ```
 
-## 👥 Team Members
+---
 
-**Kelompok 7 - Data Science & General Analytics Batch 5**
+## Progres & Timeline Proyek (Sinkron dengan Notion)
 
-| Role | Name | Responsibilities |
-|------|------|------------------|
-| **Project Manager & PIC** | Samudra Tsalasa Putra | Project coordination, code review, system integration, final documentation |
-| **Data Engineer** | Eka Lidya Rahmadini | FNDDS data extraction, table relations, data dictionary |
-| **Data Analyst** | Dwi Eka Ningrum | Data cleaning, feature engineering, EDA & visualization |
-| **ML Engineer 1** | Anavalis Ridho Abdee N | Linear Regression, Random Forest, hyperparameter tuning |
-| **ML Engineer 2** | Hany Nadya Fairuz | XGBoost, model evaluation, baseline comparison, model selection |
-| **Application Developer** | Selsa Trikartika | Streamlit UI, model integration, visualization, deployment |
+| Tahap | Checkpoint | Periode | Status |
+|---|---|---|---|
+| Fase 0 — Charter & Persiapan | Charter | 1–13 November 2026 | Selesai (Done) |
+| Fase 1 — Data Collection, Preprocessing & EDA | CP1 | 14–20 November 2026 | Selesai (Done) |
+| Fase 2 — Modeling & Evaluation | CP2 | 21–30 November 2026 | Selesai (Done) |
+| Fase 3 — Streamlit Application & Deployment | CP3 | 1–15 Desember 2026 | In-Progress |
+| Fase 4 — Finalization & Submission | Submit | 16–18 Desember 2026 | Menunggu |
 
-## 📅 Project Timeline
+---
 
-| Phase | Checkpoint | Period | Status |
-|-------|------------|--------|--------|
-| **Charter & Preparation** | Charter | Nov 1-13, 2026 | ✅ In Progress |
-| **Data Collection & EDA** | CP1 | Nov 14-20, 2026 | ⏳ Pending |
-| **Modeling & Evaluation** | CP2 | Nov 21-30, 2026 | ⏳ Pending |
-| **Streamlit Application** | CP3 | Dec 1-15, 2026 | ⏳ Pending |
-| **Finalization & Submission** | Submit | Dec 16-18, 2026 | ⏳ Pending |
+## Tim Pengembang (Kelompok 7 — Mentor: Angga)
 
-## 📚 Documentation
+| No | Nama Anggota | Role / Jabatan | Tanggung Jawab Utama |
+|---:|---|---|---|
+| 1 | Samudra Tsalasa Putra | PIC (Project Lead) | Koordinasi, timeline, GitHub, review, integrasi, & finalisasi laporan |
+| 2 | Eka Lidya Rahmadini | Data Engineer | Download FNDDS 2021–2023, pemetaan relasi tabel, & Data Dictionary |
+| 3 | Dwi Aura Ningrum | Data Analyst | Cleaning, perataan resep bersarang, feature engineering, & EDA |
+| 4 | Anavalis Ridho Abdee N | Machine Learning Engineer 1 (ML-01) | Verifikasi anti-leakage, GroupKFold, Linear Regression & Random Forest |
+| 5 | Hany Nadya Fairuz | Machine Learning Engineer 2 (ML-02) | XGBoost baseline & tuning, komparasi 3 model, & artefak inferensi |
+| 6 | Selsa Trikartika | App Developer | Aplikasi Streamlit, integrasi model, pengujian, & deployment |
 
-Detailed documentation available in `docs/`:
-- [Team Roles](docs/TEAM_ROLES.md)
-- [Task Assignment](docs/TASK_ASSIGNMENT.md)
-- [Task Board](docs/TASK_BOARD.md)
-- [Project Timeline](docs/PROJECT_TIMELINE.md)
-- [Contribution Guide](docs/CONTRIBUTION_GUIDE.md)
-- [Data Dictionary](docs/DATA_DICTIONARY.md)
-- [Methodology](docs/METHODOLOGY.md)
-- [System Flow](docs/SYSTEM_FLOW.md)
+---
 
-## 🔗 Links
+## Tautan Proyek (Google Drive & Notion)
 
-- **Streamlit App**: [Coming Soon]
-- **Google Colab**: [Coming Soon]
-- **Presentation Slides**: [Coming Soon]
-- **Video Demo**: [Coming Soon]
-
-## 📝 License
-
-This project is part of Celerates CAMP Batch 5 Data Science & General Analytics Capstone Project.
-
-## 🙏 Acknowledgments
-
-- **Mentor**: Angga
-- **Dataset**: USDA FoodData Central
-- **Program**: Celerates CAMP Batch 5 DSGA
+- **Folder Google Drive (`Project-Akhir`):** [Google Drive — Project-Akhir](https://drive.google.com/drive/folders/18AxqqsRYwOnCfReP5tfQPAMcV-N1SeIw)
+- **Notebook Google Colab (Fase 1–2):** [FinalProject_FNDDS_Kelompok7.ipynb](https://drive.google.com/file/d/1iEBLtQryZNU21DupYXTyZtMLFdT-Xwxn/view)
+- **Dokumen Capstone Project (PDF):** [Dokumen_Capstone_Project_Kelompok7.pdf](https://drive.google.com/file/d/1qk-axn6WBXOZLtFXvFkh8RNeSZSz-XN-/view)
+- **Folder Laporan Per Task (18 PDF):** [Laporan_Per_Task](https://drive.google.com/drive/folders/1fxQHlRIBVfvwJS3jdcBoG_RYHn4D_FNZ)
+- **Workspace Notion Tim:** [Kelompok 7 - Final Project (Notion)](https://app.notion.com/p/d03d29a2535583e982e3019566d626c5)
+- **Deploy 1-Klik Streamlit Cloud:** [Deploy NutriPredict](https://share.streamlit.io/deploy?repository=samudratsaputra08-lang/NutriPredict&branch=main&mainModule=app.py)
