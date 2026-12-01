@@ -606,42 +606,39 @@ with tab_pred:
             # Viz 2: Normalized Feature Proportions (Set A)
             with v2:
                 other_share = float(X_input["other_ingredients_share"].iloc[0]) * 100.0
-                bars_html = ""
+                bars_parts = []
                 for idx, (code, gram) in enumerate(st.session_state.recipe_items[:4]):
                     meta = KAMUS_BY_CODE.get(code, {})
                     short_name = str(meta.get("Ingredient description", f"#{code}"))[:34]
                     pct = (gram / total_g * 100.0) if total_g > 0 else 0.0
                     c = BAR_COLORS[idx % len(BAR_COLORS)]
-                    bars_html += f"""
-                        <div style="margin-bottom:10px;">
-                            <div style="display:flex;justify-content:space-between;font-size:12px;">
-                                <span style="color:#14171A;font-weight:500;">{short_name}</span>
-                                <span style="color:{c};font-weight:700;">{pct:.1f}%</span>
-                            </div>
-                            <div class="np-ing-bar-bg">
-                                <div style="width:{min(pct, 100):.1f}%;height:100%;background:{c};border-radius:99px;"></div>
-                            </div>
-                        </div>
-                    """
-                bars_html += f"""
-                    <div style="margin-top:6px;">
-                        <div style="display:flex;justify-content:space-between;font-size:12px;color:#76808A;">
-                            <span>Bahan langka (other_ingredients_share)</span>
-                            <b>{other_share:.1f}%</b>
-                        </div>
-                        <div class="np-ing-bar-bg">
-                            <div style="width:{min(other_share, 100):.1f}%;height:100%;background:#94A3B8;border-radius:99px;"></div>
-                        </div>
-                    </div>
-                """
+                    bars_parts.append(
+                        f'<div style="margin-bottom:10px;">'
+                        f'<div style="display:flex;justify-content:space-between;font-size:12px;">'
+                        f'<span style="color:#14171A;font-weight:500;">{short_name}</span>'
+                        f'<span style="color:{c};font-weight:700;">{pct:.1f}%</span>'
+                        f'</div>'
+                        f'<div class="np-ing-bar-bg">'
+                        f'<div style="width:{min(pct, 100):.1f}%;height:100%;background:{c};border-radius:99px;"></div>'
+                        f'</div></div>'
+                    )
+                bars_parts.append(
+                    f'<div style="margin-top:6px;">'
+                    f'<div style="display:flex;justify-content:space-between;font-size:12px;color:#76808A;">'
+                    f'<span>Bahan langka (other_ingredients_share)</span>'
+                    f'<b>{other_share:.1f}%</b>'
+                    f'</div>'
+                    f'<div class="np-ing-bar-bg">'
+                    f'<div style="width:{min(other_share, 100):.1f}%;height:100%;background:#94A3B8;border-radius:99px;"></div>'
+                    f'</div></div>'
+                )
+                bars_html = "".join(bars_parts)
                 st.markdown(
-                    f"""
-                    <div class="np-card">
-                        <div style="font-size:15px;font-weight:700;color:#14171A;">Proporsi Fitur Bahan (Set A)</div>
-                        <div style="font-size:12px;color:#76808A;margin:2px 0 14px 0;">Bobot ternormalisasi (total = 1,00) yang masuk ke model</div>
-                        {bars_html}
-                    </div>
-                    """,
+                    f'<div class="np-card">'
+                    f'<div style="font-size:15px;font-weight:700;color:#14171A;">Proporsi Fitur Bahan (Set A)</div>'
+                    f'<div style="font-size:12px;color:#76808A;margin:2px 0 14px 0;">Bobot ternormalisasi (total = 1,00) yang masuk ke model</div>'
+                    f'{bars_html}'
+                    f'</div>',
                     unsafe_allow_html=True,
                 )
 
