@@ -1,0 +1,1729 @@
+Ingredient code,Ingredient description,n_makanan,kolom_fitur
+1001,"Butter, stick, salted",701,bhn_1001
+1002,"Butter, whipped, with salt",1,other_ingredients_share
+1003,"Butter oil, anhydrous",26,bhn_1003
+1004,"Cheese, blue",2,other_ingredients_share
+1005,"Cheese, brick",1,other_ingredients_share
+1006,"Cheese, brie",1,other_ingredients_share
+1007,"Cheese, camembert",1,other_ingredients_share
+1009,"Cheese, cheddar",327,bhn_1009
+1011,"Cheese, colby",3,other_ingredients_share
+1012,"Cottage cheese, full fat, large or small curd",8,other_ingredients_share
+1014,"Cheese, cottage, nonfat, uncreamed, dry, large or small curd",2,other_ingredients_share
+1015,"Cheese, cottage, lowfat, 2% milkfat",6,other_ingredients_share
+1016,"Cheese, cottage, lowfat, 1% milkfat",1,other_ingredients_share
+1017,"Cream cheese, full fat, block",12,other_ingredients_share
+1019,"Cheese, feta, whole milk, crumbled",4,other_ingredients_share
+1020,"Cheese, fontina",1,other_ingredients_share
+1022,"Cheese, gouda",2,other_ingredients_share
+1023,"Cheese, gruyere",3,other_ingredients_share
+1024,"Cheese, limburger",1,other_ingredients_share
+1029,"Cheese, mozzarella, low moisture, part-skim",221,bhn_1029
+1030,"Cheese, muenster",1,other_ingredients_share
+1032,"Cheese, parmesan, grated",126,bhn_1032
+1036,"Cheese, ricotta, whole milk",39,bhn_1036
+1037,"Cheese, ricotta, part skim milk",7,other_ingredients_share
+1040,"Cheese, swiss",173,bhn_1040
+1042,"Cheese, pasteurized process, American, vitamin D fortified",179,bhn_1042
+1048,"Cheese spread, pasteurized process, American",4,other_ingredients_share
+1049,"Cream, fluid, half and half",27,bhn_1049
+1050,"Cream, fluid, light (coffee cream or table cream)",7,other_ingredients_share
+1053,"Cream, heavy",118,bhn_1053
+1054,"Cream, whipped, cream topping, pressurized",5,other_ingredients_share
+1056,"Cream, sour, full fat",30,bhn_1056
+1057,Eggnog,2,other_ingredients_share
+1061,"Cheese, American, nonfat or fat free",1,other_ingredients_share
+1062,"Cheese, American, restaurant",179,bhn_1062
+1067,"Cream substitute, liquid, with hydrogenated vegetable oil and soy protein",3,other_ingredients_share
+1069,"Cream substitute, powdered",14,other_ingredients_share
+1073,"Dessert topping, semi solid, frozen",3,other_ingredients_share
+1074,"Sour cream, imitation, cultured",1,other_ingredients_share
+1077,"Milk, whole, 3.25% milkfat, with added vitamin D",299,bhn_1077
+1079,"Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",315,bhn_1079
+1082,"Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",291,bhn_1082
+1085,"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",313,bhn_1085
+1088,"Buttermilk, low fat",5,other_ingredients_share
+1090,"Milk, dry, whole, with added vitamin D",1,other_ingredients_share
+1091,"Milk, dry, nonfat, regular, without added vitamin A and vitamin D",10,other_ingredients_share
+1094,"Milk, buttermilk, dried",5,other_ingredients_share
+1095,"Milk, canned, condensed, sweetened",5,other_ingredients_share
+1096,"Milk, canned, evaporated, with added vitamin D and without added vitamin A",4,other_ingredients_share
+1097,"Milk, canned, evaporated, nonfat, with added vitamin A and vitamin D",2,other_ingredients_share
+1102,"Milk, chocolate, fluid, commercial, whole, with added vitamin A and vitamin D",2,other_ingredients_share
+1103,"Milk, chocolate, fluid, commercial, reduced fat, with added vitamin A and vitamin D",1,other_ingredients_share
+1104,"Milk, chocolate, lowfat, with added vitamin A and vitamin D",2,other_ingredients_share
+1106,"Milk, goat, fluid, with added vitamin D",1,other_ingredients_share
+1115,"Whey, sweet, dried",3,other_ingredients_share
+1116,"Yogurt, plain, whole milk",21,bhn_1116
+1117,"Yogurt, plain, low fat",19,other_ingredients_share
+1123,"Eggs, Grade A, Large, egg whole",511,bhn_1123
+1124,"Eggs, Grade A, Large, egg white",30,bhn_1124
+1125,"Eggs, Grade A, Large, egg yolk",33,bhn_1125
+1129,"Egg, whole, cooked, hard-boiled",54,bhn_1129
+1133,"Egg, whole, dried",1,other_ingredients_share
+1138,"Egg, duck, whole, fresh, raw",1,other_ingredients_share
+1139,"Egg, goose, whole, fresh, raw",1,other_ingredients_share
+1140,"Egg, quail, whole, fresh, raw",1,other_ingredients_share
+1145,"Butter, stick, unsalted",36,bhn_1145
+1151,"Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim)",13,other_ingredients_share
+1154,"Milk, dry, nonfat, regular, with added vitamin A and vitamin D",3,other_ingredients_share
+1157,"Cheese, goat, semisoft type",1,other_ingredients_share
+1164,"Cheese sauce, prepared from recipe",35,bhn_1164
+1165,"Cheese, mexican, queso anejo",1,other_ingredients_share
+1169,"Cheese, low-sodium, cheddar or colby",1,other_ingredients_share
+1179,"Sour cream, light",6,other_ingredients_share
+1180,"Sour cream, fat free",1,other_ingredients_share
+1185,"Parmesan cheese topping, fat free",2,other_ingredients_share
+1186,"Cheese, cream, fat free",3,other_ingredients_share
+1199,"Cream, half and half, fat free",1,other_ingredients_share
+1205,"Cream substitute, flavored, liquid",1,other_ingredients_share
+1206,"Cream substitute, flavored, powdered",1,other_ingredients_share
+1208,"Cheese, provolone, reduced fat",1,other_ingredients_share
+1209,"Cheese, Mexican, blend, reduced fat",1,other_ingredients_share
+1211,"Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",4,other_ingredients_share
+1215,"Cheese product, pasteurized process, American, reduced fat, fortified with vitamin D",166,bhn_1215
+1223,"Protein supplement, milk based, Muscle Milk, powder",1,other_ingredients_share
+1224,"Protein supplement, milk based, Muscle Milk Light, powder",3,other_ingredients_share
+1225,Dulce de Leche,1,other_ingredients_share
+1226,"Egg substitute, liquid or frozen, fat free",9,other_ingredients_share
+1227,"Cheese, dry white, queso seco",77,bhn_1227
+1237,"Ice cream, bar or stick, chocolate covered",2,other_ingredients_share
+1240,"Ice cream cone, chocolate covered, with nuts, flavors other than chocolate",2,other_ingredients_share
+1250,"Nutritional supplement for people with diabetes, liquid",1,other_ingredients_share
+1252,"Cheese product, pasteurized process, American, vitamin D fortified",181,bhn_1252
+1256,"Yogurt, Greek, plain, nonfat",12,other_ingredients_share
+1259,"Cheese spread, American or Cheddar cheese base, reduced fat",1,other_ingredients_share
+1260,"Cheese, cheddar, reduced fat (Includes foods for USDA's Food Distribution Program)",164,bhn_1260
+1264,"Ice cream bar, stick or nugget, with crunch coating",1,other_ingredients_share
+1265,"Cheese, cheddar, nonfat or fat free",1,other_ingredients_share
+1266,"Cheese, Swiss, nonfat or fat free",1,other_ingredients_share
+1287,"Yogurt, Greek, plain, lowfat",5,other_ingredients_share
+1289,"Kefir, lowfat, plain, LIFEWAY",1,other_ingredients_share
+1290,"Kefir, lowfat, strawberry, LIFEWAY",1,other_ingredients_share
+1292,"Milk, chocolate, fat free, with added vitamin A and vitamin D",2,other_ingredients_share
+1293,"Yogurt, Greek, plain, whole milk",7,other_ingredients_share
+1297,"Yogurt, Greek, vanilla, lowfat",1,other_ingredients_share
+1302,"Light ice cream, Creamsicle",1,other_ingredients_share
+2003,"Spices, basil, dried",13,other_ingredients_share
+2005,"Spices, caraway seed",1,other_ingredients_share
+2009,"Spices, chili powder",30,bhn_2009
+2010,"Spices, cinnamon, ground",34,bhn_2010
+2012,"Spices, coriander leaf, dried",4,other_ingredients_share
+2014,"Spices, cumin seed",14,other_ingredients_share
+2020,"Spices, garlic powder",11,other_ingredients_share
+2024,"Spices, mustard seed, ground",5,other_ingredients_share
+2025,"Spices, nutmeg, ground",10,other_ingredients_share
+2027,"Spices, oregano, dried",23,bhn_2027
+2028,"Spices, paprika",10,other_ingredients_share
+2029,"Spices, parsley, dried",20,bhn_2029
+2030,"Spices, pepper, black",63,bhn_2030
+2031,"Spices, pepper, red or cayenne",18,other_ingredients_share
+2038,"Spices, sage, ground",3,other_ingredients_share
+2042,"Spices, thyme, dried",10,other_ingredients_share
+2043,"Spices, turmeric, ground",8,other_ingredients_share
+2044,"Basil, fresh",9,other_ingredients_share
+2046,"Mustard, prepared, yellow",20,bhn_2046
+2047,"Salt, table",2580,bhn_2047
+2048,"Vinegar, cider",40,bhn_2048
+2052,"Vanilla extract, imitation, no alcohol",26,bhn_2052
+2053,"Vinegar, distilled",53,bhn_2053
+2054,"Capers, canned",8,other_ingredients_share
+2055,"Horseradish, prepared",3,other_ingredients_share
+3000,Clif Z bar,1,other_ingredients_share
+3002,"Babyfood, meat, beef, strained",9,other_ingredients_share
+3008,"Babyfood, meat, ham, strained",9,other_ingredients_share
+3012,"Babyfood, meat, chicken, strained",9,other_ingredients_share
+3015,"Babyfood, meat, turkey, strained",9,other_ingredients_share
+3017,"Babyfood, meat, turkey sticks, junior",1,other_ingredients_share
+3023,"Babyfood, finger snacks, GERBER, GRADUATES, PUFFS, apple and cinnamon",3,other_ingredients_share
+3024,"Babyfood, water, bottled, GERBER, without added fluoride",52,bhn_3024
+3048,"Babyfood, macaroni and cheese, toddler",3,other_ingredients_share
+3092,"Babyfood, vegetables, green beans, junior",17,other_ingredients_share
+3098,"Babyfood, vegetables, beets, strained",1,other_ingredients_share
+3099,"Babyfood, vegetables, carrots, strained",16,other_ingredients_share
+3100,"Babyfood, vegetables, carrots, junior",1,other_ingredients_share
+3104,"Babyfood, vegetables, squash, strained",16,other_ingredients_share
+3105,"Babyfood, vegetables, squash, junior",1,other_ingredients_share
+3108,"Babyfood, vegetables, sweet potatoes strained",16,other_ingredients_share
+3109,"Babyfood, vegetables, sweet potatoes, junior",1,other_ingredients_share
+3112,"Babyfood, potatoes, toddler",15,other_ingredients_share
+3116,"Babyfood, fruit, applesauce, strained",18,other_ingredients_share
+3117,"Babyfood, fruit, applesauce, junior",1,other_ingredients_share
+3119,"Babyfood, vegetables, corn, creamed, strained",15,other_ingredients_share
+3121,"Babyfood, vegetables, peas, strained",17,other_ingredients_share
+3127,"Babyfood, vegetables, spinach, creamed, strained",15,other_ingredients_share
+3130,"Babyfood, fruit, peaches, strained",18,other_ingredients_share
+3131,"Babyfood, fruit, peaches, junior",1,other_ingredients_share
+3132,"Babyfood, fruit, pears, strained",18,other_ingredients_share
+3133,"Babyfood, fruit, pears, junior",1,other_ingredients_share
+3139,"Babyfood, prunes, without vitamin c, strained",1,other_ingredients_share
+3166,"Babyfood, juice, apple",4,other_ingredients_share
+3181,"Babyfood, cereal, barley, dry fortified",1,other_ingredients_share
+3189,"Babyfood, cereal, oatmeal, dry fortified",5,other_ingredients_share
+3194,"Babyfood, cereal, rice, dry fortified",4,other_ingredients_share
+3213,"Babyfood, cookies",2,other_ingredients_share
+3216,"Babyfood, GERBER, GRADUATES Lil Biscuits Vanilla Wheat",3,other_ingredients_share
+3217,Zwieback,1,other_ingredients_share
+3246,"Babyfood, dessert, custard pudding, vanilla, junior",1,other_ingredients_share
+3302,"Babyfood, snack, GERBER, GRADUATES, YOGURT MELTS",1,other_ingredients_share
+3821,"Infant formula, MEAD JOHNSON, PREGESTIMIL, with iron, powder, with ARA and DHA, not reconstituted",2,other_ingredients_share
+3837,"Infant formula, ABBOTT NUTRITION, SIMILAC, PM 60/40, powder not reconstituted",1,other_ingredients_share
+3838,"Infant formula, MEAD JOHNSON, ENFAMIL, NUTRAMIGEN WITH LGG, with iron, powder, not reconstituted, with ARA and DHA",2,other_ingredients_share
+3852,"Infant formula, MEAD JOHNSON, ENFAMIL, PROSOBEE, with iron, powder, not reconstituted, with ARA and DHA",5,other_ingredients_share
+3860,"Child formula, ABBOTT NUTRITION, PEDIASURE, ready-to-feed",2,other_ingredients_share
+3867,"Infant formula, NESTLE, GOOD START SOY, with ARA and DHA, powder",5,other_ingredients_share
+3935,"Infant formula, ABBOTT NUTRITION, SIMILAC, ALIMENTUM, ADVANCE, ready-to-feed, with ARA and DHA",2,other_ingredients_share
+3943,"Infant formula, MEAD JOHNSON, ENFAMIL, AR, powder, with ARA and DHA",3,other_ingredients_share
+3944,"Infant formula, ABBOTT NUTRITION, SIMILAC NEOSURE, ready-to-feed, with ARA and DHA",2,other_ingredients_share
+3948,"Infant formula, ABBOTT NUTRITION, SIMILAC, SENSITIVE, (LACTOSE FREE), powder, with ARA and DHA",6,other_ingredients_share
+3950,"Infant formula, ABBOTT NUTRITION, SIMILAC, ADVANCE, with iron, powder, not reconstituted",11,other_ingredients_share
+3954,"Infant formula, ABBOTT NUTRITION, SIMILAC, ISOMIL, ADVANCE with iron, powder, not reconstituted",5,other_ingredients_share
+3955,"Infant Formula, MEAD JOHNSON, ENFAMIL, ENFACARE, ready-to-feed, with ARA and DHA",2,other_ingredients_share
+3964,"Babyfood, fortified cereal bar, fruit filling",1,other_ingredients_share
+3967,"Toddler formula, MEAD JOHNSON, ENFAGROW, Toddler Transitions, with ARA and DHA, powder",4,other_ingredients_share
+3980,"Infant Formula, MEAD JOHNSON, ENFAMIL, GENTLEASE, with ARA and DHA powder not reconstituted",6,other_ingredients_share
+3992,"Infant formula, ABBOTT NUTRITION, SIMILAC, Expert Care, Diarrhea, ready- to- feed with ARA and DHA",1,other_ingredients_share
+3996,"Babyfood, Multigrain whole grain cereal, dry fortified",10,other_ingredients_share
+3997,"Babyfood, Baby MUM MUM Rice Biscuits",4,other_ingredients_share
+3998,"Babyfood, Snack, GERBER, GRADUATES, LIL CRUNCHIES, baked whole grain corn snack",2,other_ingredients_share
+3999,"Infant formula, ABBOTT NUTRITION, SIMILAC, For Spit Up, powder, with ARA and DHA",3,other_ingredients_share
+4001,"Fat, beef tallow",2,other_ingredients_share
+4002,Lard,18,other_ingredients_share
+4013,"Salad dressing, KRAFT Mayo Fat Free Mayonnaise Dressing",1,other_ingredients_share
+4015,"Salad dressing, russian dressing",1,other_ingredients_share
+4016,"Salad dressing, sesame seed dressing, regular",2,other_ingredients_share
+4017,"Salad dressing, thousand island, commercial, regular",2,other_ingredients_share
+4018,"Salad dressing, mayonnaise type, regular, with salt",8,other_ingredients_share
+4020,"Salad dressing, french dressing, reduced fat",1,other_ingredients_share
+4021,"Salad dressing, italian dressing, commercial, reduced fat",9,other_ingredients_share
+4023,"Salad dressing, thousand island dressing, reduced fat",1,other_ingredients_share
+4025,"Salad dressing, mayonnaise, regular",82,bhn_4025
+4027,"Salad dressing, mayonnaise, imitation, soybean",1,other_ingredients_share
+4030,"Sandwich spread, with chopped pickle, regular, unspecified oils",1,other_ingredients_share
+4038,"Oil, wheat germ",1,other_ingredients_share
+4042,"Oil, peanut",1,other_ingredients_share
+4044,"Oil, soybean",1384,bhn_4044
+4047,"Oil, coconut",6,other_ingredients_share
+4058,"Oil, sesame, salad or cooking",11,other_ingredients_share
+4063,"Oil, olive, extra virgin",1445,bhn_4063
+4114,"Salad dressing, italian dressing, commercial, regular",10,other_ingredients_share
+4120,"Salad dressing, french dressing, commercial, regular",1,other_ingredients_share
+4128,"Margarine,spread, 35-39% fat, tub",1,other_ingredients_share
+4135,"Salad dressing, home recipe, vinegar and oil",2,other_ingredients_share
+4367,"Salad dressing, french dressing, fat-free",1,other_ingredients_share
+4502,"Oil, cottonseed, salad or cooking",2,other_ingredients_share
+4511,"Oil, safflower",1,other_ingredients_share
+4518,"Oil, corn",1410,bhn_4518
+4528,"Oil, walnut",1,other_ingredients_share
+4529,"Oil, almond",1,other_ingredients_share
+4539,"Salad dressing, blue or roquefort cheese dressing, commercial, regular",2,other_ingredients_share
+4542,"Fat, chicken",20,bhn_4542
+4554,"Shortening industrial, soybean (hydrogenated) and cottonseed",5,other_ingredients_share
+4575,"Fat, turkey",7,other_ingredients_share
+4582,"Oil, canola",1441,bhn_4582
+4601,"Butter, light, stick, with salt",1,other_ingredients_share
+4609,"Animal fat, bacon grease",7,other_ingredients_share
+4610,"Margarine, regular, 80% fat, composite, stick, with salt",624,bhn_4610
+4613,"Margarine-like, vegetable oil spread, 60% fat, tub, with salt",547,bhn_4613
+4615,"Shortening, vegetable, household, composite",66,bhn_4615
+4635,"Salad dressing, thousand island dressing, fat-free",1,other_ingredients_share
+4636,"Salad dressing, italian dressing, fat-free",2,other_ingredients_share
+4639,"Salad dressing, ranch dressing, regular",9,other_ingredients_share
+4641,"Salad dressing, mayonnaise, light",18,other_ingredients_share
+4659,"Oil, industrial, coconut, confection fat, typical basis for ice cream coatings",8,other_ingredients_share
+4679,"Oil, PAM cooking spray, original",6,other_ingredients_share
+4686,"Salad dressing, honey mustard dressing, reduced calorie",1,other_ingredients_share
+4690,"Margarine-like, vegetable oil spread, approximately 37% fat, unspecified oils, with salt, with added vitamin D",1,other_ingredients_share
+4691,"Margarine, regular, 80% fat, composite, stick, with salt, with added vitamin D",600,bhn_4691
+4694,"Margarine-like, vegetable oil spread, 60% fat, tub, with salt, with added vitamin D",546,bhn_4694
+4698,"Oil, industrial, canola, high oleic",42,bhn_4698
+4699,"Oil, industrial, soy, low linolenic",42,bhn_4699
+4700,"Oil, industrial, soy, ultra low linolenic",42,bhn_4700
+4701,"Oil, industrial, soy, fully hydrogenated",42,bhn_4701
+4703,"Salad dressing, honey mustard, regular",1,other_ingredients_share
+4704,"Salad dressing, poppyseed, creamy",1,other_ingredients_share
+4705,"Salad dressing, caesar, fat-free",1,other_ingredients_share
+4706,"Dressing, honey mustard, fat-free",1,other_ingredients_share
+4708,"Mayonnaise, reduced fat, with olive oil",1,other_ingredients_share
+4709,"Salad dressing, mayonnaise-type, light",1,other_ingredients_share
+5000,"Chicken, broiler, rotisserie, BBQ, breast, meat only",196,bhn_5000
+5015,"Chicken, broilers or fryers, skin only, raw",15,other_ingredients_share
+5018,"Chicken, broilers or fryers, skin only, cooked, roasted",2,other_ingredients_share
+5022,"Chicken, broilers or fryers, giblets, cooked, simmered",3,other_ingredients_share
+5024,"Chicken, gizzard, all classes, cooked, simmered",2,other_ingredients_share
+5027,"Chicken, liver, all classes, raw",1,other_ingredients_share
+5028,"Chicken, liver, all classes, cooked, simmered",1,other_ingredients_share
+5051,"Chicken, broilers or fryers, back, meat and skin, cooked, roasted",1,other_ingredients_share
+5062,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",44,bhn_5062
+5069,"Chicken, broilers or fryers, drumstick, meat and skin, cooked, roasted",18,other_ingredients_share
+5073,"Chicken, broilers or fryers, dark meat, drumstick, meat only, cooked, roasted",22,bhn_5073
+5087,"Chicken, broilers or fryers, neck, meat and skin, cooked simmered",1,other_ingredients_share
+5094,"Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted",69,bhn_5094
+5098,"Chicken, broilers or fryers, thigh, meat only, cooked, roasted",73,bhn_5098
+5103,"Chicken, broilers or fryers, wing, meat and skin, cooked, roasted",10,other_ingredients_share
+5104,"Chicken, broilers or fryers, wing, meat and skin, cooked, stewed",1,other_ingredients_share
+5140,"Duck, domesticated, meat and skin, cooked, roasted",3,other_ingredients_share
+5142,"Duck, domesticated, meat only, cooked, roasted",2,other_ingredients_share
+5147,"Goose, domesticated, meat and skin, cooked, roasted",1,other_ingredients_share
+5165,"Turkey, whole, meat and skin, raw",1,other_ingredients_share
+5166,"Turkey, whole, meat and skin, cooked, roasted",2,other_ingredients_share
+5167,"Turkey, whole, meat only, raw",1,other_ingredients_share
+5168,"Turkey, whole, meat only, cooked, roasted",4,other_ingredients_share
+5180,"Turkey, whole, neck, meat only, cooked, simmered",1,other_ingredients_share
+5182,"Turkey, whole, light meat, meat and skin, cooked, roasted",3,other_ingredients_share
+5184,"Turkey, whole, dark meat, meat and skin, cooked, roasted",1,other_ingredients_share
+5186,"Turkey, all classes, light meat, cooked, roasted",4,other_ingredients_share
+5188,"Turkey, whole, dark meat, cooked, roasted",1,other_ingredients_share
+5194,"Turkey, all classes, leg, meat and skin, cooked, roasted",2,other_ingredients_share
+5196,"Turkey, all classes, wing, meat and skin, cooked, roasted",1,other_ingredients_share
+5220,"Turkey, whole, breast, meat only, cooked, roasted",1,other_ingredients_share
+5228,"Turkey, whole, wing, meat only, cooked, roasted",1,other_ingredients_share
+5306,"Turkey, Ground, cooked",7,other_ingredients_share
+5308,"Chicken, cornish game hens, meat and skin, cooked, roasted",2,other_ingredients_share
+5310,"Chicken, cornish game hens, meat only, cooked, roasted",2,other_ingredients_share
+5311,"Chicken, canned, no broth",2,other_ingredients_share
+5314,"Chicken, broilers or fryers, breast, skinless, boneless, meat only, with added solution, raw",2,other_ingredients_share
+5319,"Chicken, broiler, rotisserie, BBQ, drumstick, meat only",149,bhn_5319
+5324,"Chicken patty, frozen, cooked",3,other_ingredients_share
+5334,"Chicken, broiler, rotisserie, BBQ, thigh, meat only",151,bhn_5334
+5335,"Chicken, feet, boiled",1,other_ingredients_share
+5358,"Chicken, broiler, rotisserie, BBQ, breast, meat and skin",5,other_ingredients_share
+5359,"Chicken, broiler, rotisserie, BBQ, drumstick, meat and skin",7,other_ingredients_share
+5361,"Chicken, broiler, rotisserie, BBQ, thigh, meat and skin",8,other_ingredients_share
+5362,"Chicken, broiler, rotisserie, BBQ, wing, meat and skin",9,other_ingredients_share
+5642,"Ostrich, ground, cooked, pan-broiled",1,other_ingredients_share
+5666,"Turkey, ground, 93% lean, 7% fat, pan-broiled crumbles",29,bhn_5666
+5671,"Chicken, broilers or fryers, drumstick, meat only, cooked, braised",4,other_ingredients_share
+5672,"Chicken, broilers or fryers, dark meat, thigh, meat only, cooked, braised",4,other_ingredients_share
+5676,"Chicken, broilers or fryers, dark meat, drumstick, meat and skin, cooked, braised",3,other_ingredients_share
+5677,"Chicken, broilers or fryers, dark meat, thigh, meat and skin, cooked, braised",3,other_ingredients_share
+5695,"Turkey, dark meat, meat only, with added solution, cooked, roasted",1,other_ingredients_share
+5697,"Turkey from whole, light meat, meat only, with added solution, cooked, roasted",4,other_ingredients_share
+5699,"Turkey, skin from whole, (light and dark), with added solution, roasted",2,other_ingredients_share
+5701,"Turkey, dark meat from whole, meat and skin, with added solution, cooked, roasted",2,other_ingredients_share
+5703,"Turkey from whole, light meat, meat and skin, with added solution, cooked, roasted",3,other_ingredients_share
+5705,"Turkey, whole, meat only, with added solution, roasted",3,other_ingredients_share
+5707,"Turkey, whole, meat and skin, with added solution, roasted",2,other_ingredients_share
+5725,"Turkey, drumstick, from whole bird, meat only, with added solution, roasted",2,other_ingredients_share
+5727,"Turkey, retail parts, breast, meat and skin, with added solution, raw",1,other_ingredients_share
+5728,"Turkey, thigh, from whole bird, meat only, with added solution, roasted",2,other_ingredients_share
+5730,"Turkey, wing, from whole bird, meat only, with added solution, roasted",2,other_ingredients_share
+5739,"Turkey, drumstick, from whole bird, meat only, roasted",2,other_ingredients_share
+5741,"Turkey, thigh, from whole bird, meat only, roasted",1,other_ingredients_share
+5743,"Turkey, retail parts, thigh, meat and skin, cooked, roasted",1,other_ingredients_share
+5745,"Turkey, back, from whole bird, meat and skin, with added solution, roasted",2,other_ingredients_share
+5746,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",51,bhn_5746
+6008,"Soup, beef broth or bouillon canned, ready-to-serve",33,bhn_6008
+6016,"Soup, cream of chicken, canned, condensed",1,other_ingredients_share
+6043,"Soup, cream of mushroom, canned, condensed",41,bhn_6043
+6072,"Soup, vegetable with beef broth, canned, condensed",1,other_ingredients_share
+6075,"Soup, beef broth or bouillon, powder, dry",17,other_ingredients_share
+6112,"Sauce, teriyaki, ready-to-serve",6,other_ingredients_share
+6116,"Gravy, beef, canned, ready-to-serve",7,other_ingredients_share
+6119,"Gravy, chicken, canned or bottled, ready-to-serve",69,bhn_6119
+6150,"Sauce, barbecue",33,bhn_6150
+6159,"Soup, tomato, canned, condensed",1,other_ingredients_share
+6164,"Sauce, salsa, ready-to-serve",6,other_ingredients_share
+6169,"Sauce, ready-to-serve, pepper, TABASCO",10,other_ingredients_share
+6172,"Soup, stock, chicken, home-prepared",2,other_ingredients_share
+6174,"Soup, stock, fish, home-prepared",6,other_ingredients_share
+6175,"Sauce, hoisin, ready-to-serve",6,other_ingredients_share
+6176,"Sauce, oyster, ready-to-serve",7,other_ingredients_share
+6179,"Sauce, fish, ready-to-serve",7,other_ingredients_share
+6183,"Soup, chicken broth, less/reduced sodium, ready to serve",2,other_ingredients_share
+6189,"Sauce, teriyaki, ready-to-serve, reduced sodium",1,other_ingredients_share
+6194,"Soup, chicken broth, ready-to-serve",28,bhn_6194
+6475,"Soup, beef broth or bouillon, powder, prepared with water",2,other_ingredients_share
+6583,"Soup, ramen noodle, any flavor, dry",1,other_ingredients_share
+6931,"Sauce, pasta, spaghetti/marinara, ready-to-serve",86,bhn_6931
+6963,Fish broth,3,other_ingredients_share
+6971,"Sauce, worcestershire",9,other_ingredients_share
+6972,"Sauce, tomato chili sauce, bottled, with salt",4,other_ingredients_share
+6976,"Sauce, pasta, spaghetti/marinara, ready-to-serve, low sodium",3,other_ingredients_share
+6981,"Soup, bouillon cubes and granules, low sodium, dry",1,other_ingredients_share
+7005,Blood sausage,1,other_ingredients_share
+7013,"Bratwurst, pork, cooked",2,other_ingredients_share
+7014,"Braunschweiger (a liver sausage), pork",1,other_ingredients_share
+7022,"Frankfurter, beef, unheated",19,other_ingredients_share
+7025,"Frankfurter, turkey",5,other_ingredients_share
+7028,"Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",35,bhn_7028
+7031,Ham salad spread,1,other_ingredients_share
+7034,"Headcheese, pork",1,other_ingredients_share
+7038,"Knackwurst, knockwurst, pork, beef",1,other_ingredients_share
+7043,"Roast beef, deli style, prepackaged, sliced",14,other_ingredients_share
+7050,"Mortadella, beef, pork",6,other_ingredients_share
+7053,"Pate, chicken liver, canned",2,other_ingredients_share
+7057,"Pepperoni, beef and pork, sliced",27,bhn_7057
+7058,"Pickle and pimiento loaf, pork",1,other_ingredients_share
+7064,"Pork sausage, link/patty, cooked, pan-fried",88,bhn_7064
+7067,Poultry salad sandwich spread,1,other_ingredients_share
+7070,"Salami, cooked, turkey",1,other_ingredients_share
+7072,"Salami, dry or hard, pork, beef",12,other_ingredients_share
+7073,"Sandwich spread, pork, beef",1,other_ingredients_share
+7078,"Thuringer, cervelat, summer sausage, beef, pork",1,other_ingredients_share
+7081,"Turkey breast, sliced, prepackaged",28,bhn_7081
+7083,"Sausage, Vienna, canned, chicken, beef, pork",3,other_ingredients_share
+7089,"Sausage, Italian, pork, mild, cooked, pan-fried",34,bhn_7089
+7129,"Ham, sliced, restaurant",1,other_ingredients_share
+7906,"Luncheon meat, pork, ham, and chicken, minced, canned, reduced sodium, added ascorbic acid, includes SPAM, 25% less sodium",1,other_ingredients_share
+7908,"Luncheon meat, pork with ham, minced, canned, includes Spam (Hormel)",3,other_ingredients_share
+7919,"Sausage, turkey, breakfast links, mild, raw",55,bhn_7919
+7951,"Scrapple, pork",1,other_ingredients_share
+7954,"Sausage, breakfast sausage, beef, pre-cooked, unprepared",3,other_ingredients_share
+7961,"Chicken breast, deli, rotisserie seasoned, sliced, prepackaged",3,other_ingredients_share
+7962,"Frankfurter, meat and poultry, unheated",5,other_ingredients_share
+7966,"Pork sausage, link/patty, reduced fat, cooked, pan-fried",1,other_ingredients_share
+7968,"Kielbasa, fully cooked, grilled",1,other_ingredients_share
+7971,"Bologna, meat and poultry",12,other_ingredients_share
+7973,"Bacon, turkey, microwaved",1,other_ingredients_share
+7974,"Bacon, turkey, low sodium",2,other_ingredients_share
+7976,"Sausage, chicken or turkey, Italian style,  lower sodium",2,other_ingredients_share
+8084,"Cereals ready-to-eat, wheat germ, toasted, plain",1,other_ingredients_share
+8090,"Cereals, corn grits, white, regular and quick, enriched, dry",8,other_ingredients_share
+8092,"Cereals, QUAKER, corn grits, instant, plain, dry",3,other_ingredients_share
+8100,"Cereals, CREAM OF RICE, dry",1,other_ingredients_share
+8102,"Cereals, CREAM OF WHEAT, regular, 10 minute cooking, dry",4,other_ingredients_share
+8106,"Cereals, CREAM OF WHEAT, instant, dry",2,other_ingredients_share
+8120,"Cereals, oats, regular and quick, not fortified, dry",85,bhn_8120
+8122,"Cereals, oats, instant, fortified, plain, dry",7,other_ingredients_share
+8144,"Cereals, whole wheat hot natural cereal, dry",2,other_ingredients_share
+8200,"Cereals, QUAKER, QUAKER MultiGrain Oatmeal, dry",1,other_ingredients_share
+8510,Milk and cereal bar,1,other_ingredients_share
+8546,Rice and Wheat cereal bar,1,other_ingredients_share
+8680,"Cereals, oats, instant, fortified, maple and brown sugar, dry",5,other_ingredients_share
+9003,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",21,bhn_9003
+9004,"Apples, raw, without skin",2,other_ingredients_share
+9011,"Apples, dried, sulfured, uncooked",5,other_ingredients_share
+9016,"Apple juice, canned or bottled, unsweetened, without added ascorbic acid",3,other_ingredients_share
+9017,"Apple juice, frozen concentrate, unsweetened, undiluted, without added ascorbic acid",12,other_ingredients_share
+9019,"Applesauce, canned, unsweetened, without added ascorbic acid (Includes foods for USDA's Food Distribution Program)",6,other_ingredients_share
+9020,"Applesauce, canned, sweetened, without salt",2,other_ingredients_share
+9021,"Apricots, raw",1,other_ingredients_share
+9022,"Apricots, canned, water pack, with skin, solids and liquids",1,other_ingredients_share
+9032,"Apricots, dried, sulfured, uncooked",2,other_ingredients_share
+9036,"Apricot nectar, canned, with added ascorbic acid",1,other_ingredients_share
+9037,"Avocados, raw, all commercial varieties",18,other_ingredients_share
+9040,"Bananas, ripe and slightly ripe, raw",36,bhn_9040
+9041,"Bananas, dehydrated, or banana powder",3,other_ingredients_share
+9042,"Blackberries, raw",1,other_ingredients_share
+9043,"Blackberry juice, canned",1,other_ingredients_share
+9044,"Cherries, tart, dried, sweetened (Includes foods for USDA's Food Distribution Program)",1,other_ingredients_share
+9048,"Blackberries, frozen, unsweetened",6,other_ingredients_share
+9050,"Blueberries, raw",9,other_ingredients_share
+9054,"Blueberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)",18,other_ingredients_share
+9059,"Breadfruit, raw",1,other_ingredients_share
+9060,"Carambola, (starfruit), raw",1,other_ingredients_share
+9064,"Cherries, sour, red, canned, water pack, solids and liquids",1,other_ingredients_share
+9070,"Cherries, sweet, dark red, raw",2,other_ingredients_share
+9071,"Cherries, sweet, canned, water pack, solids and liquids",6,other_ingredients_share
+9078,"Cranberries, raw",1,other_ingredients_share
+9079,"Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)",8,other_ingredients_share
+9081,"Cranberry sauce, canned, sweetened",1,other_ingredients_share
+9085,"Currants, zante, dried",1,other_ingredients_share
+9087,"Dates, deglet noor",2,other_ingredients_share
+9089,"Figs, raw",2,other_ingredients_share
+9094,"Figs, dried, uncooked",1,other_ingredients_share
+9096,"Fruit cocktail, (peach and pineapple and pear and grape and cherry), canned, water pack, solids and liquids",8,other_ingredients_share
+9112,"Grapefruit, raw, pink and red, all areas",1,other_ingredients_share
+9119,"Grapefruit, sections, canned, water pack, solids and liquids",1,other_ingredients_share
+9123,"Grapefruit juice, white, canned or bottled, unsweetened",5,other_ingredients_share
+9127,"Grapefruit juice, pink or red, with added calcium",1,other_ingredients_share
+9128,"Grapefruit juice, white, raw",1,other_ingredients_share
+9130,"Grape juice, purple, with added vitamin C, from concentrate, shelf stable",4,other_ingredients_share
+9135,"Grape juice, canned or bottled, unsweetened, without added ascorbic acid",1,other_ingredients_share
+9139,"Guavas, common, raw",1,other_ingredients_share
+9143,"Guava sauce, cooked",1,other_ingredients_share
+9148,"Kiwifruit, green, raw",2,other_ingredients_share
+9149,"Kumquats, raw",1,other_ingredients_share
+9150,"Lemons, raw, without peel",1,other_ingredients_share
+9152,"Lemon juice, raw",45,bhn_9152
+9153,"Lemon juice from concentrate, canned or bottled",15,other_ingredients_share
+9156,"Lemon peel, raw",10,other_ingredients_share
+9159,"Limes, raw",2,other_ingredients_share
+9160,"Lime juice, raw",20,bhn_9160
+9161,"Lime juice, canned or bottled, unsweetened",4,other_ingredients_share
+9163,"Blueberries, dried, sweetened",1,other_ingredients_share
+9164,"Litchis, raw",1,other_ingredients_share
+9176,"Mangos, raw",6,other_ingredients_share
+9178,"Mango, dried, sweetened",2,other_ingredients_share
+9181,"Melons, cantaloupe, raw",7,other_ingredients_share
+9184,"Melons, honeydew, raw",2,other_ingredients_share
+9191,"Nectarines, raw",1,other_ingredients_share
+9193,"Olives, ripe, canned (small-extra large)",37,bhn_9193
+9195,"Olives, pickled, canned or bottled, green",20,bhn_9195
+9200,"Oranges, raw, all commercial varieties",11,other_ingredients_share
+9202,"Oranges, raw, navels",1,other_ingredients_share
+9206,"Orange juice, no pulp, not fortified, not from concentrate, refrigerated",19,other_ingredients_share
+9207,"Orange juice, canned, unsweetened",1,other_ingredients_share
+9209,"Orange juice, no pulp, not fortified, from concentrate, refrigerated",18,other_ingredients_share
+9213,"Orange juice, frozen concentrate, unsweetened, undiluted, with added calcium",1,other_ingredients_share
+9214,"Orange juice, frozen concentrate, unsweetened, undiluted",2,other_ingredients_share
+9218,"Tangerines, (mandarin oranges), raw",4,other_ingredients_share
+9219,"Tangerines, (mandarin oranges), canned, juice pack",4,other_ingredients_share
+9221,"Tangerine juice, raw",1,other_ingredients_share
+9226,"Papayas, raw",3,other_ingredients_share
+9229,"Papaya nectar, canned",2,other_ingredients_share
+9231,"Passion-fruit, (granadilla), purple, raw",1,other_ingredients_share
+9232,"Passion-fruit juice, purple, raw",2,other_ingredients_share
+9236,"Peaches, yellow, raw",5,other_ingredients_share
+9237,"Peaches, canned, water pack, solids and liquids",7,other_ingredients_share
+9246,"Peaches, dried, sulfured, uncooked",1,other_ingredients_share
+9251,"Peach nectar, canned, with sucralose, without added ascorbic acid",1,other_ingredients_share
+9252,"Pears, raw",1,other_ingredients_share
+9253,"Pears, canned, water pack, solids and liquids",3,other_ingredients_share
+9259,"Pears, dried, sulfured, uncooked",1,other_ingredients_share
+9262,"Pear nectar, canned, without added ascorbic acid",1,other_ingredients_share
+9263,"Persimmons, japanese, raw",2,other_ingredients_share
+9266,"Pineapple, raw",23,bhn_9266
+9267,"Pineapple, canned, water pack, solids and liquids",5,other_ingredients_share
+9273,"Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid",9,other_ingredients_share
+9277,"Plantains, yellow, raw",11,other_ingredients_share
+9279,"Plums, raw",3,other_ingredients_share
+9286,"Pomegranates, raw",1,other_ingredients_share
+9291,"Plums, dried (prunes), uncooked",2,other_ingredients_share
+9294,"Prune juice, canned",1,other_ingredients_share
+9298,"Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",46,bhn_9298
+9302,"Raspberries, raw",3,other_ingredients_share
+9307,"Rhubarb, raw",1,other_ingredients_share
+9316,"Strawberries, raw",13,other_ingredients_share
+9317,"Strawberries, canned, heavy syrup pack, solids and liquids",2,other_ingredients_share
+9318,"Strawberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)",13,other_ingredients_share
+9322,"Tamarinds, raw",3,other_ingredients_share
+9326,"Watermelon, raw",8,other_ingredients_share
+9328,"Maraschino cherries, canned, drained",5,other_ingredients_share
+9340,"Pears, asian, raw",1,other_ingredients_share
+9352,"Blueberries, canned, light syrup, drained",1,other_ingredients_share
+9400,"Apple juice, with added vitamin C, from concentrate, shelf stable",2,other_ingredients_share
+9401,"Applesauce, unsweetened, with added vitamin C",3,other_ingredients_share
+9409,"Pineapple juice, canned or bottled, unsweetened, with added ascorbic acid",2,other_ingredients_share
+9412,"Pears, raw, bartlett",1,other_ingredients_share
+9426,Candied fruit,2,other_ingredients_share
+9434,"Guanabana nectar, canned",1,other_ingredients_share
+9436,"Mango nectar, canned",2,other_ingredients_share
+9442,"Pomegranate juice, bottled",2,other_ingredients_share
+9443,"Juice, apple and grape blend, with added ascorbic acid",3,other_ingredients_share
+9500,"Apples, red delicious, with skin, raw",2,other_ingredients_share
+9501,"Apples, honeycrisp, with skin, raw",2,other_ingredients_share
+9502,"Apples, granny smith, with skin, raw",2,other_ingredients_share
+9503,"Apples, gala, with skin, raw",2,other_ingredients_share
+9504,"Apples, fuji, with skin, raw",2,other_ingredients_share
+9508,"Fruit juice smoothie, NAKED JUICE, GREEN MACHINE",1,other_ingredients_share
+9512,"Grape juice, canned or bottled, unsweetened, with added ascorbic acid and calcium",1,other_ingredients_share
+9517,"Apple juice, canned or bottled, unsweetened, with added ascorbic acid, calcium, and potassium",1,other_ingredients_share
+9519,"Guava nectar, with sucralose, canned",1,other_ingredients_share
+9522,"Cranberry juice blend, 100% juice, bottled, with added vitamin C and calcium",1,other_ingredients_share
+9531,"Fruit juice smoothie, NAKED JUICE, strawberry banana",1,other_ingredients_share
+9533,"Olives, green, Manzanilla, stuffed with pimiento",5,other_ingredients_share
+10002,"Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder), separable lean only, raw",8,other_ingredients_share
+10003,"Pork, fresh, composite of trimmed leg, loin, shoulder, and spareribs, (includes cuts to be cured), separable lean and fat, raw",1,other_ingredients_share
+10007,"Pork, fresh, separable fat, cooked",21,bhn_10007
+10024,"Pork, fresh, loin, whole, separable lean only, raw",1,other_ingredients_share
+10027,"Pork, fresh, loin, whole, separable lean only, cooked, roasted",45,bhn_10027
+10060,"Pork, fresh, loin, tenderloin, separable lean only, raw",1,other_ingredients_share
+10061,"Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",1,other_ingredients_share
+10064,"Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, cooked, broiled",8,other_ingredients_share
+10065,"Pork, fresh, loin, top loin (roasts), boneless, separable lean and fat, cooked, roasted",5,other_ingredients_share
+10068,"Pork, fresh, loin, top loin (chops), boneless, separable lean only, cooked, broiled",7,other_ingredients_share
+10069,"Pork, fresh, loin, top loin (roasts), boneless, separable lean only, cooked, roasted",5,other_ingredients_share
+10070,"Pork, fresh, shoulder, whole, separable lean and fat, raw",1,other_ingredients_share
+10073,"Pork, fresh, shoulder, whole, separable lean only, cooked, roasted",3,other_ingredients_share
+10075,"Pork, fresh, shoulder, arm picnic, separable lean and fat, cooked, braised",6,other_ingredients_share
+10081,"Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean and fat, cooked, braised",32,bhn_10081
+10085,"Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean only, cooked, braised",11,other_ingredients_share
+10093,"Pork, fresh, composite of trimmed retail cuts (leg, loin, and shoulder), separable lean only, cooked",4,other_ingredients_share
+10099,"Pork, fresh, variety meats and by-products, chitterlings, cooked, simmered",2,other_ingredients_share
+10119,"Pork, fresh, variety meats and by-products, stomach, raw",1,other_ingredients_share
+10132,"Pork, cured, feet, pickled",1,other_ingredients_share
+10136,"Pork, cured, ham, boneless, regular (approximately 11% fat), roasted",9,other_ingredients_share
+10141,"Pork, cured, ham, center slice, country-style, separable lean only, raw",23,bhn_10141
+10153,"Pork, cured, ham, whole, separable lean only, roasted",9,other_ingredients_share
+10165,"Pork, cured, salt pork, raw",16,other_ingredients_share
+10173,"Pork, fresh, variety meats and by-products, feet, cooked, simmered",2,other_ingredients_share
+10182,"Pork, cured, ham, boneless, extra lean and regular, unheated",3,other_ingredients_share
+10185,"Pork, cured, ham, extra lean and regular, canned, roasted",2,other_ingredients_share
+10188,"Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder, and spareribs), separable lean and fat, cooked",2,other_ingredients_share
+10193,"Pork, fresh, backribs, separable lean and fat, cooked, roasted",3,other_ingredients_share
+10220,"Pork, fresh, ground, cooked",1,other_ingredients_share
+10862,"Pork, cured, bacon, pre-sliced, cooked, pan-fried",93,bhn_10862
+10871,"Pork, cured, ham and water product, whole, boneless, separable lean only, heated, roasted",2,other_ingredients_share
+10879,"Pork, cured, ham -- water added, whole, boneless, separable lean only, heated, roasted",75,bhn_10879
+10883,"Pork, cured, ham with natural juices, whole, boneless, separable lean only, heated, roasted",3,other_ingredients_share
+10896,"Pork, cured, bacon, cooked, restaurant",3,other_ingredients_share
+10917,"Pork, cured, ham -- water added, whole, boneless, separable lean and fat, heated, roasted",1,other_ingredients_share
+10922,"Pork, cured, ham and water product, whole, boneless, separable lean and fat, heated, roasted",1,other_ingredients_share
+10928,"Pork, cured, ham with natural juices, whole, boneless, separable lean and fat, heated, roasted",1,other_ingredients_share
+10935,"Pork, cured, ham, shank, bone-in, separable lean and fat, heated, roasted",1,other_ingredients_share
+10943,"Pork, fresh, loin, tenderloin, separable lean only, with added solution, cooked, roasted",1,other_ingredients_share
+10945,"Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean only, with added solution cooked, braised",8,other_ingredients_share
+10947,"Pork, fresh, loin, top loin (chops), boneless, separable lean only, with added solution, cooked, broiled",7,other_ingredients_share
+10950,"Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, with added solution, cooked, broiled",8,other_ingredients_share
+10954,"Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean and fat, with added solution, cooked, braised",7,other_ingredients_share
+10978,"Pork, ground, 84% lean / 16% fat, cooked, pan-broiled",2,other_ingredients_share
+10998,"Canadian bacon, cooked, pan-fried",2,other_ingredients_share
+11001,"Alfalfa seeds, sprouted, raw",1,other_ingredients_share
+11008,"Artichokes, (globe or french), cooked, boiled, drained, without salt",4,other_ingredients_share
+11011,"Asparagus, raw",6,other_ingredients_share
+11015,"Asparagus, canned, drained solids",4,other_ingredients_share
+11019,"Asparagus, frozen, cooked, boiled, drained, without salt",4,other_ingredients_share
+11023,"Balsam-pear (bitter gourd), leafy tips, cooked, boiled, drained, without salt",1,other_ingredients_share
+11025,"Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt",1,other_ingredients_share
+11028,"Bamboo shoots, canned, drained solids",6,other_ingredients_share
+11038,"Lima beans, immature seeds, frozen, fordhook, cooked, boiled, drained, without salt",5,other_ingredients_share
+11043,"Mung beans, mature seeds, sprouted, raw",12,other_ingredients_share
+11044,"Mung beans, mature seeds, sprouted, cooked, boiled, drained, without salt",2,other_ingredients_share
+11052,"Beans, snap, green, raw",66,bhn_11052
+11056,"Beans, snap, green, canned, regular pack, drained solids",10,other_ingredients_share
+11061,"Beans, snap, green, frozen, cooked, boiled, drained without salt",67,bhn_11061
+11080,"Beets, raw",3,other_ingredients_share
+11084,"Beets, canned, drained solids",3,other_ingredients_share
+11086,"Beet greens, raw",2,other_ingredients_share
+11090,"Broccoli, raw",99,bhn_11090
+11093,"Broccoli, frozen, chopped, cooked, boiled, drained, without salt",76,bhn_11093
+11096,"Broccoli raab, raw",2,other_ingredients_share
+11098,"Brussels sprouts, raw",4,other_ingredients_share
+11101,"Brussels sprouts, frozen, cooked, boiled, drained, without salt",2,other_ingredients_share
+11104,"Burdock root, raw",3,other_ingredients_share
+11109,"Cabbage, green, raw",39,bhn_11109
+11112,"Cabbage, red, raw",3,other_ingredients_share
+11114,"Cabbage, savoy, raw",1,other_ingredients_share
+11116,"Cabbage, chinese (pak-choi), raw",14,other_ingredients_share
+11118,"Cabbage, kimchi",1,other_ingredients_share
+11124,"Carrots, mature, raw",139,bhn_11124
+11125,"Carrots, cooked, boiled, drained, without salt",44,bhn_11125
+11128,"Carrots, canned, regular pack, drained solids",10,other_ingredients_share
+11130,"Carrots, frozen, unprepared",12,other_ingredients_share
+11131,"Carrots, frozen, cooked, boiled, drained, without salt",67,bhn_11131
+11134,"Cassava, raw",4,other_ingredients_share
+11135,"Cauliflower, raw",27,bhn_11135
+11138,"Cauliflower, frozen, cooked, boiled, drained, without salt",10,other_ingredients_share
+11143,"Celery, raw",180,bhn_11143
+11147,"Chard, swiss, raw",2,other_ingredients_share
+11149,"Chayote, fruit, raw",1,other_ingredients_share
+11156,"Chives, raw",3,other_ingredients_share
+11161,"Collards, raw",10,other_ingredients_share
+11164,"Collards, frozen, chopped, cooked, boiled, drained, without salt",6,other_ingredients_share
+11165,"Coriander (cilantro) leaves, raw",38,bhn_11165
+11167,"Corn, sweet, yellow, raw",7,other_ingredients_share
+11172,"Corn, sweet, yellow, canned, whole kernel, drained solids",11,other_ingredients_share
+11174,"Corn, sweet, yellow, canned, cream style, regular pack",1,other_ingredients_share
+11179,"Corn, sweet, yellow, frozen, kernels cut off cob, boiled, drained, without salt",129,bhn_11179
+11196,"Cowpeas (blackeyes), immature seeds, frozen, cooked, boiled, drained, without salt",2,other_ingredients_share
+11203,"Cress, garden, raw",2,other_ingredients_share
+11205,"Cucumber, with peel, raw",41,bhn_11205
+11207,"Dandelion greens, raw",2,other_ingredients_share
+11209,"Eggplant, raw",13,other_ingredients_share
+11212,"Edamame, frozen, prepared",1,other_ingredients_share
+11214,"Escarole, cooked, boiled, drained, no salt added",1,other_ingredients_share
+11215,"Garlic, raw",149,bhn_11215
+11216,"Ginger root, raw",57,bhn_11216
+11233,"Kale, raw",8,other_ingredients_share
+11236,"Kale, frozen, cooked, boiled, drained, without salt",4,other_ingredients_share
+11238,"Mushrooms, shiitake",5,other_ingredients_share
+11241,"Kohlrabi, raw",2,other_ingredients_share
+11243,"Mushroom, portabella",136,bhn_11243
+11245,"Lambsquarters, cooked, boiled, drained, without salt",1,other_ingredients_share
+11246,"Leeks, (bulb and lower leaf-portion), raw",3,other_ingredients_share
+11252,"Lettuce, iceberg, raw",45,bhn_11252
+11253,"Lettuce, leaf, green, raw",35,bhn_11253
+11255,"Lotus root, cooked, boiled, drained, without salt",2,other_ingredients_share
+11257,"Lettuce, leaf, red, raw",35,bhn_11257
+11260,"Mushrooms, white button",136,bhn_11260
+11264,"Mushrooms, canned, drained solids",15,other_ingredients_share
+11266,"Mushroom, crimini",136,bhn_11266
+11270,"Mustard greens, raw",8,other_ingredients_share
+11273,"Mustard greens, frozen, cooked, boiled, drained, without salt",4,other_ingredients_share
+11278,"Okra, raw",4,other_ingredients_share
+11281,"Okra, frozen, cooked, boiled, drained, without salt",9,other_ingredients_share
+11282,"Onions, raw",451,bhn_11282
+11283,"Onions, cooked, boiled, drained, without salt",118,bhn_11283
+11290,"Onions, frozen, whole, cooked, boiled, drained, without salt",1,other_ingredients_share
+11291,"Onions, spring or scallions (includes tops and bulb), raw",78,bhn_11291
+11296,"Onion rings, breaded, par fried, frozen, prepared, heated in oven",1,other_ingredients_share
+11297,"Parsley, fresh",28,bhn_11297
+11299,"Parsnips, cooked, boiled, drained, without salt",1,other_ingredients_share
+11300,"Peas, edible-podded, raw",4,other_ingredients_share
+11303,"Peas, edible-podded, frozen, cooked, boiled, drained, without salt",5,other_ingredients_share
+11304,"Peas, green, raw",14,other_ingredients_share
+11308,"Peas, green (includes baby and lesuer types), canned, drained solids, unprepared",11,other_ingredients_share
+11313,"Peas, green, frozen, cooked, boiled, drained, without salt",87,bhn_11313
+11333,"Peppers, bell, green, raw",243,bhn_11333
+11334,"Peppers, sweet, green, cooked, boiled, drained, without salt",111,bhn_11334
+11351,"Pokeberry shoots, (poke), cooked, boiled, drained, without salt",1,other_ingredients_share
+11352,"Potatoes, flesh and skin, raw",17,other_ingredients_share
+11363,"Potatoes, baked, flesh, without salt",67,bhn_11363
+11367,"Potatoes, boiled, cooked without skin, flesh, without salt",71,bhn_11367
+11378,"Potatoes, mashed, dehydrated, flakes without milk, dry form",5,other_ingredients_share
+11391,"Potatoes, hash brown, frozen, plain, prepared, pan fried in canola oil",5,other_ingredients_share
+11398,"Potato puffs, frozen, unprepared",6,other_ingredients_share
+11403,"Potatoes, french fried, all types, salt added in processing, frozen, home-prepared, oven heated",7,other_ingredients_share
+11413,"Flour, potato",3,other_ingredients_share
+11417,"Pumpkin flowers, cooked, boiled, drained, without salt",1,other_ingredients_share
+11422,"Pumpkin, raw",4,other_ingredients_share
+11424,"Pumpkin, canned, without salt",7,other_ingredients_share
+11429,"Radishes, raw",4,other_ingredients_share
+11435,"Rutabagas, raw",2,other_ingredients_share
+11438,"Salsify, cooked, boiled, drained, without salt",1,other_ingredients_share
+11439,"Sauerkraut, canned, solids and liquids",3,other_ingredients_share
+11445,"Seaweed, kelp, raw",5,other_ingredients_share
+11446,"Seaweed, laver, raw",14,other_ingredients_share
+11457,"Spinach, mature",83,bhn_11457
+11461,"Spinach, canned, regular pack, drained solids",4,other_ingredients_share
+11464,"Spinach, frozen, chopped or leaf, cooked, boiled, drained, without salt",11,other_ingredients_share
+11467,"Squash, summer, crookneck and straightneck, raw",99,bhn_11467
+11471,"Squash, summer, crookneck and straightneck, canned, drained, solid, without salt",1,other_ingredients_share
+11474,"Squash, summer, crookneck and straightneck, frozen, cooked, boiled, drained, without salt",4,other_ingredients_share
+11477,"Squash, summer, zucchini, includes skin, raw",105,bhn_11477
+11480,"Squash, summer, zucchini, includes skin, frozen, cooked, boiled, drained, without salt",4,other_ingredients_share
+11493,"Squash, winter, spaghetti, cooked, boiled, drained, or baked, without salt",1,other_ingredients_share
+11506,"Sweet potato leaves, cooked, steamed, without salt",1,other_ingredients_share
+11507,"Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",3,other_ingredients_share
+11512,"Sweet potato, canned, vacuum pack",6,other_ingredients_share
+11518,"Taro, raw",5,other_ingredients_share
+11520,"Taro leaves, raw",1,other_ingredients_share
+11527,"Tomatoes, green, raw",1,other_ingredients_share
+11529,"Tomatoes, red, ripe, raw, year round average",186,bhn_11529
+11531,"Tomatoes, red, ripe, canned, packed in tomato juice",44,bhn_11531
+11540,"Tomato juice, with added ingredients, from concentrate, shelf stable",3,other_ingredients_share
+11546,"Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",10,other_ingredients_share
+11547,"Tomato products, canned, puree, without salt added",61,bhn_11547
+11549,"Tomato products, canned, sauce",112,bhn_11549
+11564,"Turnips, raw",3,other_ingredients_share
+11569,"Turnip greens, cooked, boiled, drained, without salt",7,other_ingredients_share
+11575,"Turnip greens, frozen, cooked, boiled, drained, without salt",4,other_ingredients_share
+11578,"Vegetable juice cocktail, canned",2,other_ingredients_share
+11584,"Vegetables, mixed, frozen, cooked, boiled, drained, without salt",27,bhn_11584
+11590,"Waterchestnuts, chinese, canned, solids and liquids",9,other_ingredients_share
+11591,"Watercress, raw",3,other_ingredients_share
+11594,"Waxgourd, (chinese preserving melon), cooked, boiled, drained, without salt",1,other_ingredients_share
+11603,"Yambean (jicama), raw",1,other_ingredients_share
+11609,"Beets, pickled, canned, solids and liquids",1,other_ingredients_share
+11644,"Squash, winter, all varieties, cooked, baked, without salt",3,other_ingredients_share
+11655,"Carrot juice, canned",2,other_ingredients_share
+11663,"Seaweed, agar, dried",2,other_ingredients_share
+11667,"Seaweed, spirulina, dried",1,other_ingredients_share
+11669,"Seaweed, wakame, raw",6,other_ingredients_share
+11674,"Potatoes, baked, flesh and skin, without salt",54,bhn_11674
+11729,"Beans, snap, green, canned, no salt added, drained solids",8,other_ingredients_share
+11732,"Beans, snap, yellow, frozen, cooked, boiled, drained, without salt",2,other_ingredients_share
+11735,"Beets, canned, no salt added, solids and liquids",3,other_ingredients_share
+11758,"Carrots, canned, no salt added, solids and liquids",8,other_ingredients_share
+11771,"Corn, sweet, yellow, canned, no salt added, solids and liquids (Includes foods for USDA's Food Distribution Program)",8,other_ingredients_share
+11812,"Peas, green, canned, no salt added, solids and liquids",8,other_ingredients_share
+11819,"Peppers, hot chili, red, raw",10,other_ingredients_share
+11821,"Peppers, bell, red, raw",105,bhn_11821
+11885,"Tomatoes, red, ripe, canned, packed in tomato juice, no salt added",1,other_ingredients_share
+11888,"Tomato products, canned, puree, with salt added",1,other_ingredients_share
+11935,Catsup,13,other_ingredients_share
+11937,"Pickles, cucumber, dill or kosher dill",16,other_ingredients_share
+11940,"Pickles, cucumber, sweet (includes bread and butter pickles)",3,other_ingredients_share
+11943,"Pimento, canned",14,other_ingredients_share
+11945,"Pickle relish, sweet",61,bhn_11945
+11949,"Catsup, low sodium",2,other_ingredients_share
+11952,"Radicchio, raw",1,other_ingredients_share
+11955,"Tomatoes, sun-dried",3,other_ingredients_share
+11957,"Fennel, bulb, raw",2,other_ingredients_share
+11959,"Arugula, raw",1,other_ingredients_share
+11960,"Carrots, baby, raw",2,other_ingredients_share
+11963,"Nopales, raw",3,other_ingredients_share
+11965,"Cauliflower, green, raw",2,other_ingredients_share
+11966,"Ketchup, restaurant",1,other_ingredients_share
+11974,"Grape leaves, raw",3,other_ingredients_share
+11976,"Pepper, banana, raw",1,other_ingredients_share
+11977,"Peppers, serrano, raw",1,other_ingredients_share
+11979,"Peppers, jalapeno, raw",22,bhn_11979
+11994,"Broccoli, chinese, raw",2,other_ingredients_share
+12006,"Seeds, chia seeds, dried",1,other_ingredients_share
+12016,"Seeds, pumpkin and squash seed kernels, roasted, without salt",9,other_ingredients_share
+12037,"Seeds, sunflower seed kernels, dry roasted, without salt",13,other_ingredients_share
+12061,"Nuts, almonds, whole, raw",13,other_ingredients_share
+12063,"Nuts, almonds, dry roasted, without salt added",29,bhn_12063
+12071,"Nuts, almond paste",1,other_ingredients_share
+12078,"Nuts, brazilnuts, dried, unblanched",15,other_ingredients_share
+12085,"Nuts, cashew nuts, dry roasted, without salt added",22,bhn_12085
+12104,"Nuts, coconut meat, raw",5,other_ingredients_share
+12109,"Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged",3,other_ingredients_share
+12116,"Nuts, coconut cream, canned, sweetened",3,other_ingredients_share
+12117,"Nuts, coconut milk, raw (liquid expressed from grated meat and water)",17,other_ingredients_share
+12120,"Nuts, hazelnuts or filberts",15,other_ingredients_share
+12142,"Nuts, pecans, halves, raw",24,bhn_12142
+12147,"Nuts, pine nuts, dried",5,other_ingredients_share
+12152,"Nuts, pistachio nuts, dry roasted, without salt added",21,bhn_12152
+12155,"Nuts, walnuts, English, halves, raw",37,bhn_12155
+12167,"Nuts, chestnuts, european, roasted",1,other_ingredients_share
+12195,"Almond butter, creamy",6,other_ingredients_share
+12201,"Seeds, sesame seed kernels, dried (decorticated)",4,other_ingredients_share
+12220,"Flaxseed, ground",1,other_ingredients_share
+12588,"Nuts, cashew butter, plain, with salt added",1,other_ingredients_share
+12632,"Nuts, macadamia nuts, dry roasted, with salt added",1,other_ingredients_share
+13020,"Beef, retail cuts, separable fat, cooked",6,other_ingredients_share
+13285,"Beef, chuck, under blade pot roast, boneless, separable lean only, trimmed to 0"" fat, all grades, cooked, braised",5,other_ingredients_share
+13317,"Beef, ground, patties, frozen, cooked, broiled",51,bhn_13317
+13320,"Beef, variety meats and by-products, brain, cooked, simmered",1,other_ingredients_share
+13322,"Beef, variety meats and by-products, heart, cooked, simmered",1,other_ingredients_share
+13324,"Beef, variety meats and by-products, kidneys, cooked, simmered",1,other_ingredients_share
+13327,"Beef, variety meats and by-products, liver, cooked, pan-fried",2,other_ingredients_share
+13340,"Beef, variety meats and by-products, tongue, cooked, simmered",2,other_ingredients_share
+13341,"Beef, variety meats and by-products, tripe, raw",3,other_ingredients_share
+13345,"Beef, cured, breakfast strips, cooked",1,other_ingredients_share
+13347,"Beef, cured, corned beef, brisket, cooked",8,other_ingredients_share
+13350,"Beef, cured, dried",4,other_ingredients_share
+13355,"Beef, cured, pastrami",1,other_ingredients_share
+13367,"Beef, brisket, whole, separable lean and fat, trimmed to 0"" fat, all grades, cooked, braised",80,bhn_13367
+13368,"Beef, brisket, whole, separable lean only, trimmed to 0"" fat, all grades, cooked, braised",7,other_ingredients_share
+13442,"Beef, loin, tenderloin steak, boneless, separable lean only, trimmed to 0"" fat, all grades, cooked, grilled",1,other_ingredients_share
+13465,"Beef, short loin, porterhouse steak, separable lean only,  trimmed to 1/8"" fat, all grades, cooked, grilled",10,other_ingredients_share
+13796,"Beef, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/8"" fat, all grades, cooked",3,other_ingredients_share
+13816,"Beef, chuck, blade roast, separable lean and fat, trimmed to 1/8"" fat, all grades, cooked, braised",1,other_ingredients_share
+13840,"Beef, rib, large end (ribs 6-9), separable lean and fat, trimmed to 1/8"" fat, all grades, cooked, roasted",1,other_ingredients_share
+13851,"Beef, rib, small end (ribs 10-12), separable lean and fat, trimmed to 1/8"" fat, all grades, cooked, broiled",2,other_ingredients_share
+13864,"Beef, round, full cut, separable lean and fat, trimmed to 1/8"" fat, choice, raw",2,other_ingredients_share
+13865,"Beef, round, full cut, separable lean and fat, trimmed to 1/8"" fat, choice, cooked, broiled",3,other_ingredients_share
+13893,"Beef, round, top round steak, separable lean and fat, trimmed to 1/8"" fat, all grades, cooked, broiled",74,bhn_13893
+13910,"Beef, loin, top loin, separable lean and fat, trimmed to 1/8"" fat, all grades, cooked, grilled",95,bhn_13910
+13928,"Beef, tenderloin, roast, separable lean and fat, trimmed to 1/8"" fat, prime, cooked, roasted",1,other_ingredients_share
+13959,"Beef, round, top round steak, boneless, separable lean and fat, trimmed to 0"" fat, all grades, cooked, grilled",89,bhn_13959
+14003,"Alcoholic beverage, beer, regular, all",3,other_ingredients_share
+14006,"Alcoholic beverage, beer, light",1,other_ingredients_share
+14021,"Beverages,  Energy drink, Citrus",1,other_ingredients_share
+14022,"Beverages, MONSTER energy drink, low carb",2,other_ingredients_share
+14026,"Beverages, THE COCA-COLA COMPANY, NOS Zero, energy drink, sugar-free with guarana, fortified with vitamins B6 and B12",1,other_ingredients_share
+14028,"Beverages, Whiskey sour mix, bottled",8,other_ingredients_share
+14030,"Beverages, THE COCA-COLA COMPANY, NOS energy drink, Original, grape, loaded cherry, charged citrus, fortified with vitamins B6 and B12",1,other_ingredients_share
+14033,"Beverages, ABBOTT, EAS whey protein powder",1,other_ingredients_share
+14035,"Beverages, ABBOTT, EAS soy protein powder",1,other_ingredients_share
+14036,"Beverages, CYTOSPORT, Muscle Milk, ready-to-drink",1,other_ingredients_share
+14037,"Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof",69,bhn_14037
+14038,"Beverages, OCEAN SPRAY, Cran-Energy, Cranberry Energy Juice Drink",1,other_ingredients_share
+14041,"Beverages, NESTLE, Boost plus, nutritional drink, ready-to-drink",3,other_ingredients_share
+14044,"Beverages, SLIMFAST, Meal replacement,  High Protein Shake, Ready-To-Drink, 3-2-1 plan",2,other_ingredients_share
+14045,"Beverages, UNILEVER, SLIMFAST, meal replacement, regular, ready-to-drink,  3-2-1 Plan",2,other_ingredients_share
+14047,"Beverages, UNILEVER, SLIMFAST Shake Mix, powder, 3-2-1 Plan",2,other_ingredients_share
+14050,"Alcoholic beverage, distilled, rum, 80 proof",2,other_ingredients_share
+14055,"Beverages, UNILEVER, SLIMFAST Shake Mix, high protein, whey powder, 3-2-1 Plan,",1,other_ingredients_share
+14056,"Beverages, Acai berry drink, fortified",1,other_ingredients_share
+14057,"Alcoholic beverage, wine, dessert, sweet",3,other_ingredients_share
+14058,"Beverages, Whey protein powder isolate",1,other_ingredients_share
+14060,"Beverages, Energy Drink with carbonated water and high fructose corn syrup",2,other_ingredients_share
+14061,"Beverages, Energy Drink, sugar free",1,other_ingredients_share
+14062,"Beverages, ABBOTT, ENSURE, Nutritional Shake, Ready-to-Drink",2,other_ingredients_share
+14063,"Beverages, chocolate powder, no sugar added",1,other_ingredients_share
+14064,"Beverages, Orange juice, light, No pulp",1,other_ingredients_share
+14066,"Beverages, Protein powder whey based",6,other_ingredients_share
+14067,"Beverages, Protein powder soy based",1,other_ingredients_share
+14079,"Beverages, yellow green colored citrus soft drink with caffeine",1,other_ingredients_share
+14084,"Alcoholic beverage, wine, table, all",2,other_ingredients_share
+14090,"Beverages, Coconut water, ready-to-drink, unsweetened",2,other_ingredients_share
+14091,"Almond milk, unsweetened, plain, shelf stable",38,bhn_14091
+14093,"Beverages, The COCA-COLA company, Glaceau Vitamin Water, Revive Fruit Punch, fortified",1,other_ingredients_share
+14096,"Alcoholic beverage, wine, table, red",3,other_ingredients_share
+14106,"Alcoholic beverage, wine, table, white",4,other_ingredients_share
+14119,"Beverages, Mixed vegetable and fruit juice drink, with added nutrients",1,other_ingredients_share
+14121,"Beverages, carbonated, club soda",14,other_ingredients_share
+14130,"Carbonated beverage, cream soda",1,other_ingredients_share
+14136,"Beverages, carbonated, ginger ale",6,other_ingredients_share
+14143,"Beverages, carbonated, low calorie, other than cola or pepper,  without caffeine",5,other_ingredients_share
+14145,"Beverages, carbonated, SPRITE, lemon-lime, without caffeine",2,other_ingredients_share
+14146,"Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, without caffeine",2,other_ingredients_share
+14147,"Beverages, carbonated, cola, without caffeine",2,other_ingredients_share
+14148,"Beverages, carbonated, cola, regular",11,other_ingredients_share
+14151,"Beverages, carbonated, low calorie, other than cola or pepper, with aspartame, contains caffeine",1,other_ingredients_share
+14154,"Beverages, Energy drink, RED BULL",4,other_ingredients_share
+14155,"Beverages, carbonated, tonic water",4,other_ingredients_share
+14156,"Beverages, Energy drink, RED BULL, sugar free, with added caffeine, niacin, pantothenic acid, vitamins B6 and B12",4,other_ingredients_share
+14157,"Beverages, carbonated, root beer",3,other_ingredients_share
+14162,"Beverages, Apple juice drink, light, fortified with vitamin C",1,other_ingredients_share
+14163,"Beverages, chocolate drink, milk and soy based, ready to drink, fortified",1,other_ingredients_share
+14167,"Beverages, POWERADE, Zero, Mixed Berry",1,other_ingredients_share
+14171,"Beverages, coconut milk, sweetened, fortified with calcium, vitamins A, B12, D2",2,other_ingredients_share
+14174,"Beverages, Lemonade fruit juice drink light, fortified with vitamin E and C",1,other_ingredients_share
+14179,"Beverages, coffee, ready to drink, milk based, sweetened",1,other_ingredients_share
+14185,"Beverages, tea, Oolong, brewed",1,other_ingredients_share
+14189,"Beverages, The COCA-COLA company, Minute Maid, Lemonade",2,other_ingredients_share
+14190,"Beverages, tea, green, ready-to-drink, diet",2,other_ingredients_share
+14192,"Beverages, Cocoa mix, powder",6,other_ingredients_share
+14196,"Beverages, Cocoa mix, no sugar added, powder",4,other_ingredients_share
+14199,"Beverages, tea, black, ready-to-drink, lemon, sweetened",1,other_ingredients_share
+14201,"Beverages, coffee, brewed, prepared with tap water, decaffeinated",5,other_ingredients_share
+14202,"Beverages, coffee, brewed, espresso, restaurant-prepared, decaffeinated",35,bhn_14202
+14203,"Beverages, coffee, instant, regular, half the caffeine",1,other_ingredients_share
+14204,"Beverages, coffee and cocoa, instant, decaffeinated, with whitener and low calorie sweetener",1,other_ingredients_share
+14206,"Beverages, tea, green, ready-to-drink, sweetened",2,other_ingredients_share
+14207,"Beverages, tea, ready-to-drink, lemon, diet",1,other_ingredients_share
+14209,"Beverages, coffee, brewed, prepared with tap water",11,other_ingredients_share
+14210,"Beverages, coffee, brewed, espresso, restaurant-prepared",38,bhn_14210
+14211,"Beverages, tea, black, ready-to-drink, lemon, diet",1,other_ingredients_share
+14214,"Beverages, coffee, instant, regular, powder",14,other_ingredients_share
+14216,"Beverages, aloe vera juice drink, fortified with Vitamin C",1,other_ingredients_share
+14218,"Beverages, coffee, instant, decaffeinated, powder",11,other_ingredients_share
+14237,"Beverages, coffee substitute, cereal grain beverage, prepared with water",1,other_ingredients_share
+14239,"Alcoholic beverage, malt beer, hard lemonade",2,other_ingredients_share
+14242,"Cranberry juice cocktail, bottled",4,other_ingredients_share
+14247,"Beverages, tea, black, ready to drink",3,other_ingredients_share
+14250,"Beverages, AMBER, hard cider",1,other_ingredients_share
+14251,"Alcoholic beverages, beer, higher alcohol",2,other_ingredients_share
+14253,"Alcoholic beverages, wine, rose",1,other_ingredients_share
+14260,"Beverages, tea, green, brewed, decaffeinated",4,other_ingredients_share
+14261,"Beverages, tea, green, ready to drink, unsweetened",2,other_ingredients_share
+14270,"Beverages, coffee, instant, vanilla, sweetened, decaffeinated, with non dairy creamer",1,other_ingredients_share
+14276,"Beverages, Tropical Punch, ready-to-drink",1,other_ingredients_share
+14278,"Beverages, tea, green, brewed, regular",5,other_ingredients_share
+14280,"Beverages, tea, black, ready to drink, decaffeinated, diet",1,other_ingredients_share
+14281,"Beverages, tea, black, ready to drink, decaffeinated",1,other_ingredients_share
+14292,"Lemonade, frozen concentrate, white",1,other_ingredients_share
+14296,"Beverages, lemonade-flavor drink, powder",4,other_ingredients_share
+14305,"Malt beverage, includes non-alcoholic beer",1,other_ingredients_share
+14311,"Beverages, Malted drink mix, natural, powder, dairy based.",1,other_ingredients_share
+14315,"Beverages, OVALTINE, chocolate malt powder",2,other_ingredients_share
+14347,"Shake, fast food, vanilla",4,other_ingredients_share
+14350,"Strawberry-flavor beverage mix, powder",7,other_ingredients_share
+14352,"Beverages, tea, black, brewed, prepared with tap water, decaffeinated",5,other_ingredients_share
+14353,"Beverages, tea, instant, decaffeinated, unsweetened",2,other_ingredients_share
+14355,"Beverages, tea, black, brewed, prepared with tap water",7,other_ingredients_share
+14356,"Beverages, tea, instant, decaffeinated, lemon, diet",1,other_ingredients_share
+14366,"Beverages, tea, instant, unsweetened, powder",1,other_ingredients_share
+14368,"Beverages, tea, instant, lemon, unsweetened",1,other_ingredients_share
+14370,"Beverages, tea, instant, lemon, sweetened, powder",2,other_ingredients_share
+14376,"Beverages, tea, instant, lemon, diet",1,other_ingredients_share
+14381,"Beverages, tea, herb, other than chamomile, brewed",1,other_ingredients_share
+14407,"Beverages, orange-flavor drink, breakfast type, powder",2,other_ingredients_share
+14411,"Beverages, water, tap, drinking",810,bhn_14411
+14414,"Alcoholic beverage, liqueur, coffee, 53 proof",4,other_ingredients_share
+14416,"Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, contains caffeine",9,other_ingredients_share
+14429,"Beverages, water, tap, municipal",219,bhn_14429
+14436,"Beverages, orange breakfast drink, ready-to-drink, with added nutrients",1,other_ingredients_share
+14460,"Beverages, PEPSICO QUAKER, Gatorade, G performance O 2, ready-to-drink.",2,other_ingredients_share
+14461,"Beverages, COCA-COLA, POWERADE, lemon-lime flavored, ready-to-drink",1,other_ingredients_share
+14545,"Beverages, tea, herb, brewed, chamomile",1,other_ingredients_share
+14552,"Carbonated beverage, chocolate-flavored soda",1,other_ingredients_share
+14553,"Beverages, Wine, non-alcoholic",10,other_ingredients_share
+14555,"Water, bottled, generic",11,other_ingredients_share
+14557,"Beverages, chocolate-flavor beverage mix for milk, powder, with added nutrients",3,other_ingredients_share
+14604,"Water, non-carbonated, bottles, natural fruit flavors, sweetened with low calorie sweetener",1,other_ingredients_share
+14605,"Beverages, Water with added vitamins and minerals, bottles, sweetened, assorted fruit flavors",1,other_ingredients_share
+14625,"Beverages, Energy drink, AMP",1,other_ingredients_share
+14626,"Beverages, Energy drink, FULL THROTTLE",1,other_ingredients_share
+14627,"Beverages, Energy Drink, Monster, fortified with vitamins C, B2, B3, B6, B12",1,other_ingredients_share
+14628,"Beverages, Energy drink, AMP, sugar free",1,other_ingredients_share
+14629,"Beverages, Energy drink, ROCKSTAR",1,other_ingredients_share
+14630,"Beverages, Energy drink, ROCKSTAR, sugar free",2,other_ingredients_share
+14633,"Beverages, Vegetable and fruit juice drink, reduced calorie, with low-calorie sweetener, added vitamin C",2,other_ingredients_share
+14635,"Beverages, vegetable and fruit juice blend, 100% juice, with added vitamins A, C, E",1,other_ingredients_share
+14636,"Beverages, fruit juice drink, reduced sugar, with vitamin E added",2,other_ingredients_share
+14637,"Water, with corn syrup and/or sugar and low calorie sweetener, fruit flavored",1,other_ingredients_share
+14639,"Beverages, rice milk, unsweetened",1,other_ingredients_share
+14640,"Beverages, Energy drink, VAULT, citrus flavor",1,other_ingredients_share
+14641,"Beverages, Energy drink, VAULT Zero, sugar-free, citrus flavor",1,other_ingredients_share
+14644,"Beverages, PEPSICO QUAKER, Gatorade G2, low calorie",2,other_ingredients_share
+14645,"Beverages, Fruit flavored drink, less than 3% juice, not fortified with vitamin C",1,other_ingredients_share
+14646,"Beverages, Fruit flavored drink containing less than 3% fruit juice, with high vitamin C",1,other_ingredients_share
+14648,"Beverages, fruit juice drink, greater than 3% fruit juice, high vitamin C and added thiamin",1,other_ingredients_share
+14649,"Beverages, tea, hibiscus, brewed",1,other_ingredients_share
+14651,"Beverages, fruit juice drink, greater than 3% juice, high vitamin C",1,other_ingredients_share
+14654,"Beverages, nutritional shake mix, high protein, powder",2,other_ingredients_share
+15002,"Fish, anchovy, european, canned in oil, drained solids",3,other_ingredients_share
+15008,"Fish, carp, raw",1,other_ingredients_share
+15012,"Fish, caviar, black and red, granular",1,other_ingredients_share
+15016,"Fish, cod, Atlantic, cooked, dry heat",10,other_ingredients_share
+15017,"Fish, cod, Atlantic, canned, solids and liquid",4,other_ingredients_share
+15019,"Fish, cod, Pacific, raw (may have been previously frozen)",23,bhn_15019
+15020,"Fish, croaker, Atlantic, raw",2,other_ingredients_share
+15025,"Fish, eel, mixed species, raw",3,other_ingredients_share
+15027,"Fish, fish sticks, frozen, prepared",2,other_ingredients_share
+15028,"Fish, flatfish (flounder and sole species), raw",9,other_ingredients_share
+15033,"Fish, haddock, raw",29,bhn_15033
+15035,"Fish, haddock, smoked",1,other_ingredients_share
+15036,"Fish, halibut, Atlantic and Pacific, raw",1,other_ingredients_share
+15039,"Fish, herring, Atlantic, raw",1,other_ingredients_share
+15041,"Fish, herring, Atlantic, pickled",1,other_ingredients_share
+15048,"Fish, mackerel, jack, canned, drained solids",2,other_ingredients_share
+15050,"Fish, mackerel, Pacific and jack, mixed species, raw",5,other_ingredients_share
+15055,"Fish, mullet, striped, raw",1,other_ingredients_share
+15057,"Fish, ocean perch, Atlantic, raw",5,other_ingredients_share
+15060,"Fish, perch, mixed species, raw",1,other_ingredients_share
+15062,"Fish, pike, northern, raw",1,other_ingredients_share
+15066,"Fish, pollock, raw",10,other_ingredients_share
+15068,"Fish, pompano, florida, raw",6,other_ingredients_share
+15077,"Fish, salmon, chinook, smoked",1,other_ingredients_share
+15083,"Fish, salmon, pink, raw",15,other_ingredients_share
+15084,"Fish, salmon, pink, canned, total can contents",3,other_ingredients_share
+15085,"Fish, salmon, sockeye, raw",2,other_ingredients_share
+15088,"Fish, sardine, Atlantic, canned in oil, drained solids with bone",2,other_ingredients_share
+15091,"Fish, sea bass, mixed species, raw",6,other_ingredients_share
+15095,"Fish, shark, mixed species, raw",1,other_ingredients_share
+15101,"Fish, snapper, mixed species, raw",3,other_ingredients_share
+15110,"Fish, swordfish, raw",1,other_ingredients_share
+15121,"Fish, tuna, light, canned in water, drained solids",34,bhn_15121
+15127,"Fish, tuna, fresh, yellowfin, raw",4,other_ingredients_share
+15132,"Fish, whiting, mixed species, raw",7,other_ingredients_share
+15138,"Crustaceans, crab, alaska king, imitation, made from surimi",6,other_ingredients_share
+15140,"Crustaceans, crab, blue, cooked, moist heat",10,other_ingredients_share
+15141,"Crustaceans, crab, blue, canned",9,other_ingredients_share
+15145,"Crustaceans, crayfish, mixed species, wild, raw",2,other_ingredients_share
+15147,"Crustaceans, lobster, northern, raw",4,other_ingredients_share
+15148,"Crustaceans, lobster, northern, cooked, moist heat",6,other_ingredients_share
+15149,"Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",28,bhn_15149
+15151,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",31,bhn_15151
+15152,"Crustaceans, shrimp, mixed species, canned",47,bhn_15152
+15155,"Mollusks, abalone, mixed species, raw",1,other_ingredients_share
+15157,"Mollusks, clam, mixed species, raw",13,other_ingredients_share
+15160,"Mollusks, clam, mixed species, canned, drained solids",35,bhn_15160
+15162,"Mollusks, clam, mixed species, canned, liquid",1,other_ingredients_share
+15164,"Mollusks, mussel, blue, raw",2,other_ingredients_share
+15166,"Mollusks, octopus, common, raw",2,other_ingredients_share
+15167,"Mollusks, oyster, eastern, wild, raw",7,other_ingredients_share
+15170,"Mollusks, oyster, eastern, canned",1,other_ingredients_share
+15172,"Mollusks, scallop, mixed species, raw",4,other_ingredients_share
+15175,"Mollusks, squid, mixed species, raw",3,other_ingredients_share
+15192,"Fish, cod, Pacific, cooked, dry heat (may contain additives to retain moisture)",3,other_ingredients_share
+15234,"Fish, catfish, channel, farmed, raw",13,other_ingredients_share
+15236,"Fish, salmon, Atlantic, farmed, raw",15,other_ingredients_share
+15240,"Fish, trout, rainbow, farmed, raw",6,other_ingredients_share
+15261,"Fish, tilapia, raw",20,bhn_15261
+15265,"Fish, Salmon, pink, canned, drained solids, without skin and bones",1,other_ingredients_share
+16006,"Beans, baked, canned, plain or vegetarian",1,other_ingredients_share
+16010,"Beans, baked, canned, with pork and sweet sauce",4,other_ingredients_share
+16014,"Beans, black, mature seeds, raw",1,other_ingredients_share
+16015,"Beans, black, mature seeds, cooked, boiled, without salt",30,bhn_16015
+16017,"Beans, black turtle, mature seeds, cooked, boiled, without salt",6,other_ingredients_share
+16018,"Beans, black turtle, mature seeds, canned",5,other_ingredients_share
+16026,"Beans, great northern, mature seeds, canned",2,other_ingredients_share
+16028,"Beans, kidney, all types, mature seeds, cooked, boiled, without salt",1,other_ingredients_share
+16033,"Beans, kidney, red, mature seeds, cooked, boiled, without salt",32,bhn_16033
+16034,"Beans, kidney, red, mature seeds, canned, solids and liquids",3,other_ingredients_share
+16041,"Beans, pink, mature seeds, cooked, boiled, without salt",1,other_ingredients_share
+16043,"Beans, pinto, mature seeds, cooked, boiled, without salt",17,other_ingredients_share
+16048,"Beans, yellow, mature seeds, cooked, boiled, without salt",1,other_ingredients_share
+16050,"Beans, white, mature seeds, cooked, boiled, without salt",10,other_ingredients_share
+16053,"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt",1,other_ingredients_share
+16056,"Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",7,other_ingredients_share
+16057,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",6,other_ingredients_share
+16063,"Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt",2,other_ingredients_share
+16069,"Lentils, raw",4,other_ingredients_share
+16070,"Lentils, mature seeds, cooked, boiled, without salt",18,other_ingredients_share
+16072,"Lima beans, large, mature seeds, cooked, boiled, without salt",2,other_ingredients_share
+16081,"Mung beans, mature seeds, cooked, boiled, without salt",3,other_ingredients_share
+16082,"Noodles, chinese, cellophane or long rice (mung beans), dehydrated",1,other_ingredients_share
+16086,"Peas, split, mature seeds, cooked, boiled, without salt",5,other_ingredients_share
+16087,"Peanuts, all types, raw",3,other_ingredients_share
+16088,"Peanuts, all types, cooked, boiled, with salt",1,other_ingredients_share
+16089,"Peanuts, all types, oil-roasted, with salt",1,other_ingredients_share
+16090,"Peanuts, all types, dry-roasted, with salt",5,other_ingredients_share
+16098,"Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",15,other_ingredients_share
+16103,"Refried beans, canned, traditional style",3,other_ingredients_share
+16104,"Bacon, meatless",1,other_ingredients_share
+16107,"Sausage, meatless",1,other_ingredients_share
+16109,"Soybeans, mature cooked, boiled, without salt",3,other_ingredients_share
+16110,"Soybeans, mature seeds, roasted, salted",3,other_ingredients_share
+16112,Miso,3,other_ingredients_share
+16113,Natto,1,other_ingredients_share
+16115,"Flour, soy, full-fat",1,other_ingredients_share
+16117,"Flour, soy, defatted",5,other_ingredients_share
+16122,Soy protein isolate,15,other_ingredients_share
+16123,Soy sauce made from soy and wheat (shoyu),90,bhn_16123
+16127,"Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)",14,other_ingredients_share
+16129,"Tofu, fried",2,other_ingredients_share
+16139,"Soymilk, original and vanilla, with added calcium, vitamins A and D",2,other_ingredients_share
+16147,"Veggie burgers or soyburgers, unprepared",5,other_ingredients_share
+16149,"Peanut spread, reduced sugar",2,other_ingredients_share
+16150,"Peanut butter, smooth, reduced fat",5,other_ingredients_share
+16155,"Peanut butter, smooth, vitamin and mineral fortified",1,other_ingredients_share
+16158,"Hummus, commercial",2,other_ingredients_share
+16222,"Soy milk, unsweetened, plain, shelf stable",38,bhn_16222
+16316,"Beans, black, mature seeds, canned, low sodium",5,other_ingredients_share
+16326,"Beans, great northern, mature seeds, canned, low sodium",3,other_ingredients_share
+16337,"Beans, kidney, red, mature seeds, canned, solids and liquid, low sodium",3,other_ingredients_share
+16347,"Beans, pinto, mature seeds, canned, solids and liquids, low sodium",5,other_ingredients_share
+16360,"Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, solids and liquids, low sodium",3,other_ingredients_share
+16389,"Peanuts, all types, oil-roasted, without salt",1,other_ingredients_share
+16390,"Peanuts, all types, dry-roasted, without salt",26,bhn_16390
+16398,"Peanut butter, smooth style, without salt",5,other_ingredients_share
+16403,"Refried beans, canned, traditional, reduced sodium",40,bhn_16403
+16424,"Soy sauce made from soy and wheat (shoyu), low sodium",1,other_ingredients_share
+17002,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, cooked",12,other_ingredients_share
+17024,"Lamb, loin, separable lean and fat, trimmed to 1/4"" fat, choice, cooked, broiled",1,other_ingredients_share
+17027,"Lamb, loin, separable lean only, trimmed to 1/4"" fat, choice, cooked, broiled",1,other_ingredients_share
+17089,"Veal, composite of trimmed retail cuts, separable lean and fat, cooked",1,other_ingredients_share
+17104,"Veal, loin, separable lean and fat, raw",1,other_ingredients_share
+17147,"Game meat, bear, cooked, simmered",1,other_ingredients_share
+17148,"Bison, ground, grass-fed, cooked",1,other_ingredients_share
+17151,"Game meat, beaver, cooked, roasted",1,other_ingredients_share
+17159,"Game meat, boar, wild, cooked, roasted",3,other_ingredients_share
+17163,"Game meat, caribou, cooked, roasted",1,other_ingredients_share
+17169,"Game meat, goat, cooked, roasted",2,other_ingredients_share
+17173,"Game meat, moose, cooked, roasted",1,other_ingredients_share
+17176,"Game meat, opossum, cooked, roasted",1,other_ingredients_share
+17179,"Game meat, rabbit, domesticated, composite of cuts, cooked, stewed",2,other_ingredients_share
+17182,"Game meat, raccoon, cooked, roasted",1,other_ingredients_share
+17184,"Game meat, squirrel, cooked, roasted",1,other_ingredients_share
+17219,"Veal, variety meats and by-products, thymus, cooked, braised",1,other_ingredients_share
+17224,"Lamb, ground, raw",1,other_ingredients_share
+17225,"Lamb, ground, cooked, broiled",2,other_ingredients_share
+17343,"Game meat, deer, ground, raw",2,other_ingredients_share
+17344,"Game meat, deer, ground, cooked, pan-broiled",2,other_ingredients_share
+17345,"Game meat, deer, loin, separable lean only, 1"" steak, cooked, broiled",2,other_ingredients_share
+17346,"Game meat, deer, shoulder clod, separable lean only, cooked, braised",7,other_ingredients_share
+17424,"Veal, ground, cooked, pan-fried",1,other_ingredients_share
+17427,"Veal, loin, chop, separable lean only, cooked, grilled",6,other_ingredients_share
+18001,"Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",7,other_ingredients_share
+18015,"Biscuits, plain or buttermilk, refrigerated dough, higher fat, baked",1,other_ingredients_share
+18023,"Bread, cornbread, dry mix, prepared with 2% milk, 80% margarine, and eggs",1,other_ingredients_share
+18027,"Bread, egg",3,other_ingredients_share
+18029,"Bread, french or vienna (includes sourdough)",10,other_ingredients_share
+18033,"Bread, Italian",19,other_ingredients_share
+18039,"Bread, oatmeal",7,other_ingredients_share
+18041,"Bread, pita, white, enriched",4,other_ingredients_share
+18042,"Bread, pita, whole-wheat",2,other_ingredients_share
+18043,"Bread, protein (includes gluten)",1,other_ingredients_share
+18044,"Bread, pumpernickel",6,other_ingredients_share
+18057,"Bread, reduced-calorie, white",8,other_ingredients_share
+18060,"Bread, rye",97,bhn_18060
+18064,"Bread, wheat",95,bhn_18064
+18069,"Bread, white, commercially prepared",140,bhn_18069
+18075,"Bread, whole-wheat, commercially prepared",98,bhn_18075
+18079,"Bread, crumbs, dry, grated, plain",169,bhn_18079
+18080,"Bread, sticks, plain",1,other_ingredients_share
+18081,"Bread, stuffing, dry mix",2,other_ingredients_share
+18082,"Bread, stuffing, dry mix, prepared",6,other_ingredients_share
+18085,"Bread, stuffing, cornbread, dry mix, prepared",2,other_ingredients_share
+18088,"Cake, angelfood, dry mix, prepared",1,other_ingredients_share
+18090,"Cake, boston cream pie, commercially prepared",1,other_ingredients_share
+18110,"Cake, fruitcake, commercially prepared",1,other_ingredients_share
+18114,"Cake, gingerbread, dry mix",1,other_ingredients_share
+18120,"Cake, pound, commercially prepared, butter (includes fresh and frozen)",1,other_ingredients_share
+18127,"Cake, snack cakes, creme-filled, chocolate with frosting",1,other_ingredients_share
+18128,"Cake, snack cakes, creme-filled, sponge",1,other_ingredients_share
+18133,"Cake, sponge, commercially prepared",4,other_ingredients_share
+18144,"Cake, yellow, enriched, dry mix",29,bhn_18144
+18151,"Cookies, brownies, commercially prepared",4,other_ingredients_share
+18155,"Cookies, butter, commercially prepared, enriched",2,other_ingredients_share
+18157,"Cookies, chocolate wafers",7,other_ingredients_share
+18158,"Cookies, chocolate chip, commercially prepared, regular, lower fat",2,other_ingredients_share
+18159,"Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched",5,other_ingredients_share
+18166,"Cookies, chocolate sandwich, with creme filling, regular",6,other_ingredients_share
+18168,"Cookies, chocolate sandwich, with extra creme filling",2,other_ingredients_share
+18170,"Cookies, fig bars",4,other_ingredients_share
+18171,"Cookies, fortune",2,other_ingredients_share
+18172,"Cookies, gingersnaps",1,other_ingredients_share
+18173,"Cookies, graham crackers, plain or honey (includes cinnamon)",7,other_ingredients_share
+18174,"Cookies, graham crackers, chocolate-coated",1,other_ingredients_share
+18175,"Cookies, ladyfingers, with lemon juice and rind",2,other_ingredients_share
+18176,"Cookies, marshmallow, chocolate-coated (includes marshmallow pies)",3,other_ingredients_share
+18177,"Cookies, molasses",3,other_ingredients_share
+18178,"Cookies, oatmeal, commercially prepared, regular",7,other_ingredients_share
+18185,"Cookies, peanut butter, commercially prepared, regular",2,other_ingredients_share
+18190,"Cookies, peanut butter sandwich, regular",1,other_ingredients_share
+18191,"Cookies, raisin, soft-type",1,other_ingredients_share
+18192,"Cookies, shortbread, commercially prepared, plain",5,other_ingredients_share
+18198,"Cookies, chocolate chip, commercially prepared, special dietary",1,other_ingredients_share
+18199,"Cookies, chocolate sandwich, with creme filling, special dietary",1,other_ingredients_share
+18200,"Cookies, oatmeal, commercially prepared, special dietary",2,other_ingredients_share
+18202,"Cookies, sugar wafer, with creme filling, sugar free",1,other_ingredients_share
+18204,"Cookies, sugar, commercially prepared, regular (includes vanilla)",1,other_ingredients_share
+18209,"Cookies, sugar wafers with creme filling, regular",1,other_ingredients_share
+18210,"Cookies, vanilla sandwich with creme filling",3,other_ingredients_share
+18211,"Puff pastry, frozen, ready-to-bake, baked",2,other_ingredients_share
+18212,"Cookies, vanilla wafers, lower fat",2,other_ingredients_share
+18213,"Cookies, vanilla wafers, higher fat",1,other_ingredients_share
+18214,"Crackers, cheese, regular",4,other_ingredients_share
+18216,"Crackers, crispbread, rye",2,other_ingredients_share
+18217,"Crackers, matzo, plain",3,other_ingredients_share
+18220,"Crackers, melba toast, plain",1,other_ingredients_share
+18223,"Crackers, milk",1,other_ingredients_share
+18228,"Crackers, saltines (includes oyster, soda, soup)",3,other_ingredients_share
+18229,"Crackers, standard snack-type, regular",5,other_ingredients_share
+18230,"Crackers, standard snack-type, sandwich, with cheese filling",1,other_ingredients_share
+18231,"Crackers, standard snack-type, sandwich, with peanut butter filling",2,other_ingredients_share
+18232,"Crackers, wheat, regular",7,other_ingredients_share
+18235,"Crackers, whole-wheat",7,other_ingredients_share
+18237,"Cream puff shell, prepared from recipe",1,other_ingredients_share
+18239,"Croissants, butter",7,other_ingredients_share
+18241,"Croissants, cheese",1,other_ingredients_share
+18243,"Croutons, seasoned",3,other_ingredients_share
+18244,"Danish pastry, cinnamon, enriched",1,other_ingredients_share
+18245,"Danish pastry, cheese",1,other_ingredients_share
+18246,"Danish pastry, fruit, enriched (includes apple, cinnamon, raisin, lemon, raspberry, strawberry)",2,other_ingredients_share
+18248,"Doughnuts, cake-type, plain (includes unsugared, old-fashioned)",8,other_ingredients_share
+18255,"Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",9,other_ingredients_share
+18258,"Muffins, English, plain, enriched, with ca prop (includes sourdough)",13,other_ingredients_share
+18264,"Muffins, English, wheat",8,other_ingredients_share
+18271,"Ice cream cones, cake or wafer-type",9,other_ingredients_share
+18272,"Ice cream cones, sugar, rolled-type",8,other_ingredients_share
+18274,"Muffins, blueberry, commercially prepared (Includes mini-muffins)",2,other_ingredients_share
+18279,"Muffins, corn, commercially prepared",1,other_ingredients_share
+18283,"Muffins, oat bran",1,other_ingredients_share
+18288,"Pancakes plain, frozen, ready-to-heat (includes buttermilk)",5,other_ingredients_share
+18291,"Pancakes, plain, dry mix, incomplete (includes buttermilk)",19,other_ingredients_share
+18317,"Pie, egg custard, commercially prepared",1,other_ingredients_share
+18319,"Pie, fried pies, fruit",3,other_ingredients_share
+18335,"Pie crust, standard-type, frozen, ready-to-bake, enriched, baked",46,bhn_18335
+18338,Phyllo dough,3,other_ingredients_share
+18342,"Rolls, dinner, plain, commercially prepared (includes brown-and-serve)",3,other_ingredients_share
+18347,"Rolls, dinner, wheat",2,other_ingredients_share
+18350,"Rolls, hamburger or hotdog, plain",74,bhn_18350
+18351,"Rolls, hamburger or hotdog, mixed-grain",4,other_ingredients_share
+18353,"Rolls, hard (includes kaiser)",2,other_ingredients_share
+18356,"Sweet rolls, cinnamon, commercially prepared with raisins",5,other_ingredients_share
+18360,"Taco shells, baked",1,other_ingredients_share
+18363,"Tortillas, ready-to-bake or -fry, corn",26,bhn_18363
+18364,"Tortillas, ready-to-bake or -fry, flour, refrigerated",74,bhn_18364
+18369,"Leavening agents, baking powder, double-acting, sodium aluminum sulfate",166,bhn_18369
+18370,"Leavening agents, baking powder, double-acting, straight phosphate",3,other_ingredients_share
+18372,"Leavening agents, baking soda",6,other_ingredients_share
+18374,"Leavening agents, yeast, baker's, compressed",5,other_ingredients_share
+18375,"Leavening agents, yeast, baker's, active dry",38,bhn_18375
+18425,"Crackers, saltines, low salt (includes oyster, soda, soup)",1,other_ingredients_share
+18429,"Crackers, whole-wheat, low salt",3,other_ingredients_share
+18434,"Crackers, cheese, low sodium",1,other_ingredients_share
+18457,"Crackers, saltines, fat-free, low-sodium",1,other_ingredients_share
+18459,"Tart, breakfast, low fat",1,other_ingredients_share
+18933,"Waffle, buttermilk, frozen, ready-to-heat, toasted",4,other_ingredients_share
+18938,"Toaster Pastries, fruit, frosted (include apples, blueberry, cherry, strawberry)",1,other_ingredients_share
+18940,"Muffin, blueberry, commercially prepared, low-fat",1,other_ingredients_share
+18942,"Pie Crust, Cookie-type, Graham Cracker, Ready Crust",4,other_ingredients_share
+18949,"Crackers, whole-wheat, reduced fat",1,other_ingredients_share
+18950,"Crackers, wheat, reduced fat",2,other_ingredients_share
+18955,"Bread, pan dulce, sweet yeast bread",4,other_ingredients_share
+18963,"Garlic bread, frozen",7,other_ingredients_share
+18964,"Cinnamon buns, frosted (includes honey buns)",2,other_ingredients_share
+18965,"Crackers, cheese, reduced fat",1,other_ingredients_share
+18966,"Crackers, saltines, whole wheat (includes multi-grain)",1,other_ingredients_share
+18967,"Bread, white wheat",94,bhn_18967
+18968,"Bagels, wheat",11,other_ingredients_share
+18969,"Cream puff, eclair, custard or cream filled, iced",1,other_ingredients_share
+18971,"Bread, potato",2,other_ingredients_share
+18972,"Bread, cheese",2,other_ingredients_share
+18973,"Focaccia, Italian flatbread, plain",1,other_ingredients_share
+19000,"SCHIFF,TIGER'S MILK BAR",1,other_ingredients_share
+19002,"Snacks, beef jerky, chopped and formed",1,other_ingredients_share
+19003,"Snacks, corn-based, extruded, chips, plain",7,other_ingredients_share
+19007,"Snacks, corn-based, extruded, onion-flavor",1,other_ingredients_share
+19008,"Snacks, corn-based, extruded, puffs or twists, cheese-flavor",3,other_ingredients_share
+19009,"Snacks, KRAFT, CORNNUTS, plain",1,other_ingredients_share
+19014,"Snacks, fruit leather, rolls",2,other_ingredients_share
+19015,"Snacks, granola bars, hard, plain",3,other_ingredients_share
+19018,Fruit syrup,1,other_ingredients_share
+19026,"Snacks, granola bars, soft, coated, milk chocolate coating, peanut butter",1,other_ingredients_share
+19030,"Syrup, fruit flavored",1,other_ingredients_share
+19034,"Snacks, popcorn, air-popped",17,other_ingredients_share
+19036,"Snacks, popcorn, cakes",1,other_ingredients_share
+19038,"Snacks, popcorn, caramel-coated, with peanuts",1,other_ingredients_share
+19039,"Snacks, popcorn, caramel-coated, without peanuts",2,other_ingredients_share
+19040,"Snacks, popcorn, cheese-flavor",1,other_ingredients_share
+19041,"Snacks, pork skins, plain",3,other_ingredients_share
+19042,"Snacks, potato chips, barbecue-flavor",8,other_ingredients_share
+19045,"Snacks, potato chips, made from dried potatoes, reduced fat",1,other_ingredients_share
+19047,"Snacks, pretzels, hard, plain, salted",12,other_ingredients_share
+19049,"Snacks, M&M MARS, COMBOS Snacks Cheddar Cheese Pretzel",2,other_ingredients_share
+19056,"Snacks, tortilla chips, plain, white corn, salted",11,other_ingredients_share
+19057,"Snacks, tortilla chips, nacho cheese",3,other_ingredients_share
+19069,"Candies, NESTLE, BUTTERFINGER Bar",1,other_ingredients_share
+19074,"Candies, caramels",4,other_ingredients_share
+19076,"Candies, caramels, chocolate-flavor roll",1,other_ingredients_share
+19078,"Baking chocolate, unsweetened, squares",1,other_ingredients_share
+19079,"Candies, confectioner's coating, yogurt",1,other_ingredients_share
+19080,"Candies, semisweet chocolate",13,other_ingredients_share
+19081,"Candies, sweet chocolate",1,other_ingredients_share
+19083,"Candies, sweet chocolate coated fondant",1,other_ingredients_share
+19087,"Candies, white chocolate",3,other_ingredients_share
+19088,"Ice creams, vanilla, light",10,other_ingredients_share
+19089,"Ice creams, vanilla, rich",1,other_ingredients_share
+19095,"Ice creams, vanilla",18,other_ingredients_share
+19097,"Sherbet, orange",1,other_ingredients_share
+19099,"Candies, fondant, prepared-from-recipe",3,other_ingredients_share
+19100,"Candies, fudge, chocolate, prepared-from-recipe",1,other_ingredients_share
+19103,"Candies, fudge, vanilla, prepared-from-recipe",1,other_ingredients_share
+19106,"Candies, gumdrops, starch jelly pieces",4,other_ingredients_share
+19107,"Candies, hard",7,other_ingredients_share
+19109,"Candies, KIT KAT Wafer Bar",1,other_ingredients_share
+19111,"Candies, NESTLE, BABY RUTH Bar",1,other_ingredients_share
+19114,"Ice creams, chocolate, light",8,other_ingredients_share
+19116,"Candies, marshmallows",6,other_ingredients_share
+19120,"Candies, milk chocolate",16,other_ingredients_share
+19125,Chocolate-flavored hazelnut spread,3,other_ingredients_share
+19127,"Candies, milk chocolate coated raisins",1,other_ingredients_share
+19128,"Syrups, table blends, pancake, reduced-calorie",1,other_ingredients_share
+19134,"Candies, milk chocolate, with rice cereal",1,other_ingredients_share
+19135,"Candies, MARS SNACKFOOD US, MILKY WAY Bar",1,other_ingredients_share
+19137,"Toppings, strawberry",4,other_ingredients_share
+19140,"Candies, MARS SNACKFOOD US, M&M's Peanut Chocolate Candies",1,other_ingredients_share
+19141,"Candies, MARS SNACKFOOD US, M&M's Milk Chocolate Candies",6,other_ingredients_share
+19142,"Candies, MOUNDS Candy Bar",1,other_ingredients_share
+19148,"Candies, peanut brittle, prepared-from-recipe",1,other_ingredients_share
+19150,"Candies, REESE'S Peanut Butter Cups",1,other_ingredients_share
+19151,"Candies, REESE'S PIECES Candy",1,other_ingredients_share
+19155,"Candies, MARS SNACKFOOD US, SNICKERS Bar",1,other_ingredients_share
+19156,"Candies, MARS SNACKFOOD US, STARBURST Fruit Chews, Original fruits",3,other_ingredients_share
+19159,"Candies, MARS SNACKFOOD US, 3 MUSKETEERS Bar",1,other_ingredients_share
+19160,"Candies, MARS SNACKFOOD US, TWIX Caramel Cookie Bars",1,other_ingredients_share
+19163,Chewing gum,1,other_ingredients_share
+19165,"Cocoa, dry powder, unsweetened",32,bhn_19165
+19173,"Gelatin desserts, dry mix, prepared with water",7,other_ingredients_share
+19176,"Gelatin desserts, dry mix, reduced calorie, with aspartame, prepared with water",2,other_ingredients_share
+19183,"Puddings, chocolate, ready-to-eat",4,other_ingredients_share
+19184,"Puddings, chocolate, dry mix, instant",1,other_ingredients_share
+19193,"Puddings, rice, ready-to-eat",1,other_ingredients_share
+19201,"Puddings, vanilla, ready-to-eat",12,other_ingredients_share
+19202,"Puddings, vanilla, dry mix, instant",1,other_ingredients_share
+19218,"Puddings, tapioca, ready-to-eat",2,other_ingredients_share
+19226,"Frostings, chocolate, creamy, ready-to-eat",14,other_ingredients_share
+19230,"Frostings, vanilla, creamy, ready-to-eat",23,bhn_19230
+19260,"Ice creams, vanilla, light, no sugar added",6,other_ingredients_share
+19263,"Frozen novelties, fruit and juice bars",3,other_ingredients_share
+19265,"Ice creams, chocolate, light, no sugar added",4,other_ingredients_share
+19270,"Ice creams, chocolate",7,other_ingredients_share
+19280,"Frozen novelties, ice type, lime",3,other_ingredients_share
+19283,"Frozen novelties, ice type, pop",3,other_ingredients_share
+19293,"Frozen yogurts, vanilla, soft-serve",2,other_ingredients_share
+19294,"Fruit butters, apple",1,other_ingredients_share
+19296,Honey,9,other_ingredients_share
+19297,Jams and preserves,29,bhn_19297
+19300,Jellies,17,other_ingredients_share
+19303,"Marmalade, orange",1,other_ingredients_share
+19304,Molasses,5,other_ingredients_share
+19312,"Pie fillings, apple, canned",1,other_ingredients_share
+19334,"Sugars, brown",33,bhn_19334
+19335,"Sugars, granulated",583,bhn_19335
+19336,"Sugars, powdered",24,bhn_19336
+19337,"Sweeteners, tabletop, aspartame, EQUAL, packets",2,other_ingredients_share
+19345,"Syrups, chocolate, HERSHEY'S Genuine Chocolate Flavored Lite Syrup",9,other_ingredients_share
+19348,"Syrups, chocolate, fudge-type",11,other_ingredients_share
+19349,"Syrups, corn, dark",1,other_ingredients_share
+19350,"Syrups, corn, light",9,other_ingredients_share
+19360,"Syrups, table blends, pancake, with 2% maple",5,other_ingredients_share
+19364,"Toppings, butterscotch or caramel",5,other_ingredients_share
+19365,"Toppings, marshmallow cream",1,other_ingredients_share
+19367,"Toppings, nuts in syrup",1,other_ingredients_share
+19370,"Candies, MARS SNACKFOOD US, SKITTLES Original Bite Size Candies",1,other_ingredients_share
+19400,"Snacks, banana chips",1,other_ingredients_share
+19404,"Snacks, granola bars, soft, uncoated, chocolate chip",1,other_ingredients_share
+19410,"Snack, potato chips, made from dried potatoes, plain",2,other_ingredients_share
+19411,"Snacks, potato chips, plain, salted",3,other_ingredients_share
+19415,"Snacks, potato sticks",3,other_ingredients_share
+19434,"Cheese puffs and twists, corn based, baked, low fat",1,other_ingredients_share
+19435,"Snacks, granola bar, fruit-filled, nonfat",1,other_ingredients_share
+19438,"Snacks, KELLOGG, KELLOGG'S RICE KRISPIES TREATS Squares",4,other_ingredients_share
+19441,"Snacks, KELLOGG, KELLOGG'S, NUTRI-GRAIN Cereal Bars, fruit",2,other_ingredients_share
+19524,"Snacks, taro chips",1,other_ingredients_share
+19814,"Snacks, pretzels, hard, plain, made with enriched flour, unsalted",4,other_ingredients_share
+19823,"Potato chips, without salt, reduced fat",2,other_ingredients_share
+19833,"Snacks, tortilla chips, low fat, unsalted",8,other_ingredients_share
+19868,"Sweeteners, tabletop, sucralose, SPLENDA packets",16,other_ingredients_share
+19871,"Frozen novelties, No Sugar Added, FUDGSICLE pops",2,other_ingredients_share
+19905,"Candies, chocolate, dark, NFS (45-59% cacao solids 90%; 60-69% cacao solids 5%; 70-85% cacao solids 5%)",4,other_ingredients_share
+19912,"Sweetener, syrup, agave",1,other_ingredients_share
+19918,"Sweetener, herbal extract powder from Stevia leaf",2,other_ingredients_share
+19920,"Jams, preserves, marmalades, sweetened with fruit juice",2,other_ingredients_share
+19923,"Candies, HERSHEYS, PAYDAY Bar",1,other_ingredients_share
+19924,"Syrup, NESTLE, chocolate",30,bhn_19924
+20006,"Barley, pearled, cooked",2,other_ingredients_share
+20010,"Buckwheat groats, roasted, cooked",1,other_ingredients_share
+20011,"Flour, buckwheat",1,other_ingredients_share
+20012,"Bulgur, dry",2,other_ingredients_share
+20013,"Bulgur, cooked",3,other_ingredients_share
+20017,"Corn flour, masa, enriched, white",10,other_ingredients_share
+20019,"Corn flour, masa, unenriched, white",5,other_ingredients_share
+20022,"Cornmeal, degermed, enriched, yellow",16,other_ingredients_share
+20027,Cornstarch,62,bhn_20027
+20029,"Couscous, cooked",1,other_ingredients_share
+20030,"Hominy, canned, white",2,other_ingredients_share
+20032,"Millet, cooked",1,other_ingredients_share
+20033,"Oat bran, raw",3,other_ingredients_share
+20036,"Rice, brown, long grain, unenriched, raw",13,other_ingredients_share
+20037,"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",53,bhn_20037
+20044,"Rice, white, long-grain, regular, raw, enriched",39,bhn_20044
+20045,"Rice, white, long-grain, regular, enriched, cooked",175,bhn_20045
+20055,"Rice, white, glutinous, unenriched, cooked",17,other_ingredients_share
+20061,"Flour, rice, white, unenriched",30,bhn_20061
+20068,"Tapioca, pearl, dry",4,other_ingredients_share
+20077,"Wheat bran, crude",19,other_ingredients_share
+20080,"Flour, whole wheat, unenriched",15,other_ingredients_share
+20081,"Flour, wheat, all-purpose, enriched, bleached",365,bhn_20081
+20083,"Flour, bread, white, enriched, unbleached",26,bhn_20083
+20088,"Wild rice, raw",5,other_ingredients_share
+20089,"Wild rice, cooked",5,other_ingredients_share
+20106,"Macaroni, vegetable, enriched, cooked",1,other_ingredients_share
+20109,"Noodles, egg, dry, enriched",1,other_ingredients_share
+20110,"Noodles, egg, enriched, cooked",67,bhn_20110
+20113,"Noodles, chinese, chow mein",10,other_ingredients_share
+20118,"Noodles, flat, crunchy, Chinese restaurant",2,other_ingredients_share
+20120,"Pasta, dry, enriched",2,other_ingredients_share
+20121,"Pasta, cooked, enriched, without added salt",106,bhn_20121
+20125,"Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",53,bhn_20125
+20134,"Rice noodles, cooked",17,other_ingredients_share
+20137,"Quinoa, cooked",3,other_ingredients_share
+20422,"Cornmeal, degermed, unenriched, yellow",21,bhn_20422
+20444,"Rice, white, long grain, unenriched, raw",2,other_ingredients_share
+20481,"Flour, wheat, all-purpose, unenriched, unbleached",25,bhn_20481
+20657,"Pasta, gluten-free, corn and rice flour, cooked",1,other_ingredients_share
+21024,"Fast foods, french toast sticks",1,other_ingredients_share
+21026,"Fast foods, potatoes, hash browns, round pieces or patty",4,other_ingredients_share
+21090,"Fast foods, cheeseburger; single, regular patty, with condiments",1,other_ingredients_share
+21108,"Fast foods, hamburger; single, regular patty; with condiments",1,other_ingredients_share
+21129,"Fast foods, hush puppies",1,other_ingredients_share
+21130,"Fast foods, onion rings, breaded and fried",1,other_ingredients_share
+21138,"Fast foods, potato, french fried in vegetable oil",7,other_ingredients_share
+21139,"Fast foods, potato, mashed",3,other_ingredients_share
+21142,"Fast food, biscuit",16,other_ingredients_share
+21202,"Fast foods, hamburger, large, single patty, with condiments",1,other_ingredients_share
+21224,"Pizza, cheese topping, regular crust, frozen, cooked",7,other_ingredients_share
+21226,"Pizza, meat and vegetable topping, regular crust, frozen, cooked",3,other_ingredients_share
+21229,"Fast foods, chicken, breaded and fried, boneless pieces, plain",8,other_ingredients_share
+21299,"Fast Food, Pizza Chain, 14"" pizza, cheese topping, regular crust",19,other_ingredients_share
+21300,"Fast Food, Pizza Chain, 14"" pizza, cheese topping, thick crust",10,other_ingredients_share
+21302,"Fast Food, Pizza Chain, 14"" pizza, pepperoni topping, regular crust",3,other_ingredients_share
+21303,"Fast Food, Pizza Chain, 14"" pizza, pepperoni topping, thick crust",1,other_ingredients_share
+21390,"Fast foods, hamburger; single, large patty; with condiments, vegetables and mayonnaise",1,other_ingredients_share
+21395,"Fast foods, cheeseburger; double, regular patty; with condiments",2,other_ingredients_share
+21397,"Fast foods, cheeseburger; single, large patty; with condiments, vegetables and mayonnaise",1,other_ingredients_share
+21398,"Fast foods, cheeseburger; single, large patty; with condiments",1,other_ingredients_share
+21400,"Fast foods, cheeseburger; double, regular patty; double decker bun with condiments and special sauce",1,other_ingredients_share
+21401,"Fast foods, chicken tenders",4,other_ingredients_share
+21412,"Light Ice Cream, soft serve, blended with milk chocolate candies",1,other_ingredients_share
+21413,"Light Ice Cream, soft serve, blended with cookie pieces",1,other_ingredients_share
+21464,"Fast Foods, Fried Chicken, Breast, meat only, skin and breading removed",3,other_ingredients_share
+21465,"Fast Foods, Fried Chicken, Drumstick, meat only, skin and breading removed",3,other_ingredients_share
+21466,"Fast Foods, Fried Chicken, Thigh, meat only, skin and breading removed",4,other_ingredients_share
+21469,"Fast Foods, Fried Chicken, Breast, meat and skin and breading",8,other_ingredients_share
+21470,"Fast Foods, Fried Chicken, Drumstick, meat and skin with breading",7,other_ingredients_share
+21471,"Fast Foods, Fried Chicken, Thigh, meat and skin and breading",8,other_ingredients_share
+21472,"Fast Foods, Fried Chicken, Wing, meat and skin and breading",8,other_ingredients_share
+21482,"Fast Food, Pizza Chain, 14"" pizza, sausage topping, thick crust",1,other_ingredients_share
+21484,"Fast Food, Pizza Chain, 14"" pizza, sausage topping, regular crust",3,other_ingredients_share
+21505,"Pizza, cheese topping, thin crust, frozen, cooked",5,other_ingredients_share
+21511,"Fast Food, Pizza Chain, 14"" pizza, cheese topping, stuffed crust",3,other_ingredients_share
+21520,"Fast foods, breadstick, soft, prepared with garlic and parmesan cheese",6,other_ingredients_share
+21521,"Fast foods, strawberry banana smoothie made with ice and low-fat yogurt",1,other_ingredients_share
+21600,"School Lunch, pizza, cheese topping, thin crust, whole grain, frozen, cooked",2,other_ingredients_share
+21601,"School Lunch, pizza, cheese topping, thick crust, whole grain, frozen, cooked",2,other_ingredients_share
+21602,"School Lunch, pizza, pepperoni topping, thin crust, whole grain, frozen, cooked",2,other_ingredients_share
+21603,"School Lunch, pizza, pepperoni topping, thick crust, whole grain, frozen, cooked",2,other_ingredients_share
+21604,"School Lunch, pizza, sausage topping, thin crust, whole grain, frozen, cooked",2,other_ingredients_share
+21605,"School Lunch, pizza, sausage topping, thick crust, whole grain, frozen, cooked",2,other_ingredients_share
+21610,"School Lunch, chicken patty, whole grain breaded",1,other_ingredients_share
+21611,"School Lunch, chicken nuggets, whole grain breaded",2,other_ingredients_share
+22247,"Macaroni and Cheese, canned entree",1,other_ingredients_share
+22899,"Ravioli, cheese-filled, canned",1,other_ingredients_share
+22900,"Ravioli, meat-filled, with tomato sauce or meat sauce, canned",2,other_ingredients_share
+22901,"Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased",2,other_ingredients_share
+22908,"Beef, corned beef hash, with potato, canned",3,other_ingredients_share
+22910,"Lasagna, cheese, frozen, prepared",1,other_ingredients_share
+22916,"Lasagna with meat & sauce, frozen entree",2,other_ingredients_share
+22955,"Egg rolls, vegetable, frozen, prepared",4,other_ingredients_share
+22957,"Turkey, stuffing, mashed potatoes w/gravy, assorted vegetables, frozen, microwaved",1,other_ingredients_share
+22958,"Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",1,other_ingredients_share
+22959,"Macaroni and cheese dinner with dry sauce mix, boxed, uncooked",7,other_ingredients_share
+22971,Potato salad with egg,1,other_ingredients_share
+22973,"Corn dogs, frozen, prepared",1,other_ingredients_share
+22974,"Chicken, nuggets, dark and white meat, precooked, frozen, not reheated",2,other_ingredients_share
+22976,"Ravioli, cheese with tomato sauce, frozen, not prepared, includes regular and light entrees",1,other_ingredients_share
+22978,"Chicken tenders, breaded, frozen, prepared",14,other_ingredients_share
+22998,"RICE-A-RONI, chicken flavor, unprepared",1,other_ingredients_share
+23002,"Beef, short loin, porterhouse steak, separable lean and fat, trimmed to 1/8"" fat, all grades, cooked, grilled",11,other_ingredients_share
+23090,"Beef, chuck for stew, separable lean and fat, all grades, cooked, braised",10,other_ingredients_share
+23099,"Beef, chuck, under blade pot roast, boneless, separable lean and fat, trimmed to 0"" fat, all grades, cooked, braised",90,bhn_23099
+23100,"Beef, rib eye steak, boneless, lip-on, separable lean only, trimmed to 1/8"" fat, all grades, cooked, grilled",10,other_ingredients_share
+23105,"Beef, chuck, under blade center steak, boneless, Denver Cut, separable lean and fat, trimmed to 0"" fat, all grades, cooked, grilled",2,other_ingredients_share
+23197,"Beef, rib eye steak, boneless, lip-on, separable lean and fat, trimmed to 1/8"" fat, all grades, cooked, grilled",11,other_ingredients_share
+23214,"Beef, plate steak, boneless, inside skirt, separable lean and fat, trimmed to 0"" fat, all grades, cooked, grilled",3,other_ingredients_share
+23348,"Beef, round, top round roast, boneless, separable lean and fat, trimmed to 0"" fat, all grades, cooked, roasted",12,other_ingredients_share
+23378,"Beef, round, top round roast, boneless, separable lean only, trimmed to 0"" fat, all grades, cooked, roasted",3,other_ingredients_share
+23394,"Beef, loin, top loin steak, boneless, lip-on, separable lean only, trimmed to 1/8"" fat, all grades, cooked, grilled",13,other_ingredients_share
+23562,"Beef, ground, 90% lean meat / 10% fat, raw",1,other_ingredients_share
+23563,"Beef, ground, 90% lean meat / 10% fat, patty, cooked, broiled",69,bhn_23563
+23567,"Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",12,other_ingredients_share
+23568,"Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled",146,bhn_23568
+23570,"Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",9,other_ingredients_share
+23572,"Beef, ground, 80% lean meat / 20% fat, raw",4,other_ingredients_share
+23573,"Beef, ground, 80% lean meat / 20% fat, patty, cooked, broiled",147,bhn_23573
+23575,"Beef, ground, 80% lean meat / 20% fat, crumbles, cooked, pan-browned",11,other_ingredients_share
+23578,"Beef, ground, 75% lean meat / 25% fat, patty, cooked, broiled",153,bhn_23578
+23580,"Beef, ground, 75% lean meat / 25% fat, crumbles, cooked, pan-browned",6,other_ingredients_share
+23581,"Beef, ground, 75% lean meat / 25% fat, loaf, cooked, baked",2,other_ingredients_share
+23602,"Beef, chuck, arm pot roast, separable lean only, trimmed to 1/8"" fat, all grades, cooked, braised",1,other_ingredients_share
+23612,"Beef, chuck, arm pot roast, separable lean only, trimmed to 1/8"" fat, choice, raw",2,other_ingredients_share
+23625,"Beef, top sirloin, steak, separable lean only, trimmed to 1/8"" fat, choice, raw",2,other_ingredients_share
+25012,"Snacks, sweet potato chips, unsalted",1,other_ingredients_share
+25013,"Snacks, FRITOLAY, SUNCHIPS, Multigrain Snack, original flavor",2,other_ingredients_share
+25015,"Formulated bar, MARS SNACKFOOD US, SNICKERS MARATHON Protein Performance Bar, Caramel Nut Rush",1,other_ingredients_share
+25017,"Formulated bar, POWER BAR, chocolate",1,other_ingredients_share
+25020,"Formulated bar, SLIM-FAST OPTIMA meal bar, milk chocolate peanut",2,other_ingredients_share
+25024,"Pretzels, soft, unsalted",20,bhn_25024
+25025,"Snacks, soy chips or crisps, salted",1,other_ingredients_share
+25027,"Snacks, plantain chips, salted",1,other_ingredients_share
+25030,"Snacks, vegetable chips, HAIN CELESTIAL GROUP, TERRA CHIPS",1,other_ingredients_share
+25031,"Formulated bar, ZONE PERFECT CLASSIC CRUNCH BAR, mixed flavors",2,other_ingredients_share
+25032,"Snacks, granola bar, KASHI GOLEAN, chewy, mixed flavors",1,other_ingredients_share
+25033,"Snacks, granola bar, KASHI TLC Bar, chewy, mixed flavors",1,other_ingredients_share
+25035,"Snacks, granola bar, chewy, reduced sugar, all flavors",2,other_ingredients_share
+25036,"Snacks, granola bites, mixed flavors",1,other_ingredients_share
+25037,"Snacks, pita chips, salted",2,other_ingredients_share
+25038,"Snacks, granola bars, soft, almond, confectioners coating",1,other_ingredients_share
+25039,"Snacks, granola bars, QUAKER OATMEAL TO GO, all flavors",1,other_ingredients_share
+25040,"Snacks, vegetable chips, made from garden vegetables",1,other_ingredients_share
+25045,"Formulated bar, high fiber, chewy, oats and chocolate",2,other_ingredients_share
+25046,"Snacks, bagel chips, plain",1,other_ingredients_share
+25048,"Snacks, NUTRI-GRAIN FRUIT AND NUT BAR",1,other_ingredients_share
+25051,"Snacks, CLIF BAR, mixed flavors",2,other_ingredients_share
+25052,"Snacks, granola bar, QUAKER, chewy, 90 Calorie Bar",2,other_ingredients_share
+25053,"Snacks, granola bar, GENERAL MILLS NATURE VALLEY, SWEET&SALTY NUT, peanut",1,other_ingredients_share
+25054,"Snacks, granola bar, GENERAL MILLS, NATURE VALLEY, with yogurt coating",1,other_ingredients_share
+25055,"Snacks, granola bar, GENERAL MILLS, NATURE VALLEY, CHEWY TRAIL MIX",1,other_ingredients_share
+25056,"Snacks, granola bar, QUAKER, DIPPS, all flavors",2,other_ingredients_share
+25059,"Snacks, brown rice chips",1,other_ingredients_share
+25060,"Snack, Pretzel, hard chocolate coated",2,other_ingredients_share
+25063,"Snacks, potato chips, made from dried potatoes (preformed), multigrain",1,other_ingredients_share
+25064,"Snacks, potato chips, lightly salted",2,other_ingredients_share
+25065,"Snacks, Pretzels, gluten- free made with cornstarch and potato flour",7,other_ingredients_share
+25066,"Snacks, peas, roasted, wasabi-flavored",1,other_ingredients_share
+25067,"Formulated Bar, SOUTH BEACH protein bar",1,other_ingredients_share
+25068,"Snack, BALANCE, original bar",1,other_ingredients_share
+25070,"Snacks, shrimp cracker",1,other_ingredients_share
+25071,Rice crackers,2,other_ingredients_share
+27000,"Soup, egg drop, Chinese restaurant",1,other_ingredients_share
+27001,"Soup, hot and sour, Chinese restaurant",1,other_ingredients_share
+27046,"Sauce, duck, ready-to-serve",1,other_ingredients_share
+27047,"Sauce, salsa, verde, ready-to-serve",2,other_ingredients_share
+27048,"Sauce, steak, tomato based",1,other_ingredients_share
+27049,"Sauce, tartar, ready-to-serve",1,other_ingredients_share
+27050,"Sauce, sweet and sour, ready-to-serve",1,other_ingredients_share
+27051,"Sauce, cocktail, ready-to-serve",2,other_ingredients_share
+27052,"Dip, salsa con queso, cheese and salsa- medium",1,other_ingredients_share
+27059,"Sauce, peanut, made from peanut butter, water, soy sauce",1,other_ingredients_share
+27063,"Sauce, enchilada, red, mild, ready to serve",8,other_ingredients_share
+27064,Wasabi,1,other_ingredients_share
+27065,"Dip, bean, original flavor",1,other_ingredients_share
+27066,"Sauce, horseradish",1,other_ingredients_share
+28285,"Bread, chapati or roti, whole wheat, commercially prepared, frozen",1,other_ingredients_share
+28286,"Bread, paratha, whole wheat, commercially prepared, frozen",1,other_ingredients_share
+28287,"Bread, naan, whole wheat, commercially prepared, refrigerated",1,other_ingredients_share
+28288,"Bread, roll, Mexican, bollilo",1,other_ingredients_share
+28289,"Cookie, vanilla with caramel, coconut, and chocolate coating",1,other_ingredients_share
+28290,"Cookie, with peanut butter filling, chocolate-coated",1,other_ingredients_share
+28291,"Cookies, animal, with frosting or icing",1,other_ingredients_share
+28292,"Crackers, multigrain",1,other_ingredients_share
+28293,"Cookie, butter or sugar, with chocolate icing or filling",1,other_ingredients_share
+28294,"Cookie, chocolate, with icing or coating",1,other_ingredients_share
+28295,"Tortillas, ready-to-bake or -fry, whole wheat",1,other_ingredients_share
+28298,"Cookies, brownies, commercially prepared, reduced fat, with added fiber",1,other_ingredients_share
+28299,"Cookies, chocolate sandwich, with creme filling, reduced fat",1,other_ingredients_share
+28300,"Cookies, oatmeal sandwich, with creme filling",3,other_ingredients_share
+28301,"Cookies, peanut butter, commercially prepared, sugar free",2,other_ingredients_share
+28302,"Cookies, graham crackers, plain or honey, lowfat",1,other_ingredients_share
+28303,"Crackers, cheese, whole grain",1,other_ingredients_share
+28304,"Waffles, whole wheat, lowfat, frozen, ready-to-heat",4,other_ingredients_share
+28309,"Cookies, coconut macaroon",2,other_ingredients_share
+28310,"Cookies, shortbread, reduced fat",1,other_ingredients_share
+28311,"Cookies, sugar wafer, chocolate-covered",1,other_ingredients_share
+28312,"Rolls, hamburger or hot dog, wheat/cracked wheat",2,other_ingredients_share
+28313,"Rolls, hamburger or hot dog, whole wheat",2,other_ingredients_share
+28314,"Crackers, sandwich-type, peanut butter filled, reduced fat",3,other_ingredients_share
+28315,"Bread, cinnamon",1,other_ingredients_share
+28316,"Bread, wheat, sprouted",2,other_ingredients_share
+28318,"Bread, french or vienna, whole wheat",2,other_ingredients_share
+28321,"Rolls, hamburger, whole grain white, calcium-fortified",3,other_ingredients_share
+28324,"Pancakes, whole wheat, dry mix, incomplete",5,other_ingredients_share
+28326,"Crackers, whole grain, sandwich-type, with peanut butter filling",1,other_ingredients_share
+28327,"Crackers, water biscuits",1,other_ingredients_share
+28328,"Cookies, chocolate chip sandwich, with creme filling",1,other_ingredients_share
+28329,"Cookies, chocolate, made with rice cereal",1,other_ingredients_share
+28330,"Cookies, marshmallow, with rice cereal and chocolate chips",1,other_ingredients_share
+28332,"Cookies, gluten-free, chocolate sandwich, with creme filling",1,other_ingredients_share
+28337,"Bread, gluten-free, white, made with rice flour, corn starch, and/or tapioca",14,other_ingredients_share
+28341,"Rolls, gluten-free, white, made with rice flour, rice starch, and corn starch",1,other_ingredients_share
+28345,"Crackers, gluten-free, multi-seeded and multigrain",3,other_ingredients_share
+28346,"Waffles, gluten-free, frozen, ready-to-heat",1,other_ingredients_share
+28347,"Pancakes, gluten-free, frozen, ready-to-heat",1,other_ingredients_share
+28348,"Rolls, dinner, sweet",1,other_ingredients_share
+28349,"Cookies, oatmeal, reduced fat",1,other_ingredients_share
+28350,"Cookies, chocolate cream covered biscuit sticks",1,other_ingredients_share
+28351,"Cookies, Marie biscuit",1,other_ingredients_share
+28352,"Cookies, vanilla sandwich with creme filling, reduced fat",1,other_ingredients_share
+28397,"Bread, multi-grain (includes whole-grain)",94,bhn_28397
+28399,"Cookies, animal crackers (includes arrowroot, tea biscuits)",1,other_ingredients_share
+31023,"Sweet Potatoes, french fried, frozen as packaged, salt added in processing",7,other_ingredients_share
+31033,"Ginger root, pickled, canned, with artificial sweetener",1,other_ingredients_share
+31034,"Peppers, hot pickled, canned",2,other_ingredients_share
+31036,"Potatoes, mashed, ready-to-eat",12,other_ingredients_share
+32002,"Rice and vermicelli mix, rice pilaf flavor, unprepared",1,other_ingredients_share
+32008,"Pasta mix, classic cheeseburger macaroni, unprepared",1,other_ingredients_share
+32009,"Pasta mix, classic beef, unprepared",1,other_ingredients_share
+32010,"Pasta mix, Italian lasagna, unprepared",1,other_ingredients_share
+32011,"Yellow rice with seasoning, dry packet mix, unprepared",3,other_ingredients_share
+32012,"Pizza rolls, frozen, unprepared",1,other_ingredients_share
+32013,"Potsticker or wonton, pork and vegetable, frozen, unprepared",4,other_ingredients_share
+32014,"Macaroni or noodles with cheese, made from reduced fat packaged mix, unprepared",1,other_ingredients_share
+32016,"Macaroni or noodles with cheese, microwaveable, unprepared",1,other_ingredients_share
+32024,"Rice mix, cheese flavor, dry mix, unprepared",1,other_ingredients_share
+32025,"Dumpling, potato- or cheese-filled, frozen",1,other_ingredients_share
+32031,"Salisbury steak with gravy, frozen",1,other_ingredients_share
+33863,"Infant Formula, MEAD JOHNSON, ENFAMIL, Premium LIPIL, Infant, powder",11,other_ingredients_share
+33866,"Infant formula, MEAD JOHNSON, ENFAMIL, ENFAGROW, GENTLEASE, Toddler transitions, with ARA and DHA, powder",4,other_ingredients_share
+33867,"Infant formula, GERBER, GOOD START, PROTECT PLUS, powder",6,other_ingredients_share
+33871,"Infant formula, ABBOTT NUTRITION, SIMILAC, GO AND GROW, powder, with ARA and DHA",4,other_ingredients_share
+33873,"Infant formula, MEAD JOHNSON, ENFAMIL, NUTRAMIGEN, PurAmino, powder, not reconstituted",1,other_ingredients_share
+36012,"Restaurant, family style, fried mozzarella sticks",1,other_ingredients_share
+36014,"Restaurant, family style, french fries",1,other_ingredients_share
+36017,"Restaurant, family style, macaroni & cheese, from kids' menu",1,other_ingredients_share
+36035,"Restaurant, family style, coleslaw",1,other_ingredients_share
+36041,"Restaurant, Italian, lasagna with meat",1,other_ingredients_share
+36408,"Restaurant, Latino, pupusas con frijoles (pupusas, bean)",2,other_ingredients_share
+36409,"Restaurant, Latino, pupusas con queso (pupusas, cheese)",1,other_ingredients_share
+36410,"Restaurant, Latino, pupusas del cerdo (pupusas, pork)",2,other_ingredients_share
+36411,"Restaurant, Latino, tamale, corn",1,other_ingredients_share
+36412,"Restaurant, Latino, tamale, pork",5,other_ingredients_share
+36417,"Restaurant, Mexican, spanish rice",1,other_ingredients_share
+36418,"Restaurant, Mexican, refried beans",1,other_ingredients_share
+36602,"Restaurant, Chinese, fried rice, without meat",6,other_ingredients_share
+36603,"Restaurant, Chinese, beef and vegetables",2,other_ingredients_share
+36618,"Restaurant, Chinese, general tso's chicken",1,other_ingredients_share
+36619,"Restaurant, Chinese, kung pao chicken",1,other_ingredients_share
+36621,"Restaurant, Chinese, sweet and sour chicken",2,other_ingredients_share
+36622,"Restaurant, Chinese, sweet and sour pork",1,other_ingredients_share
+36624,"Restaurant, Chinese, vegetable chow mein, without meat or noodles",16,other_ingredients_share
+36625,"Restaurant, Chinese, vegetable lo mein, without meat",6,other_ingredients_share
+36626,"Restaurant, Chinese, chicken and vegetables",1,other_ingredients_share
+36629,"Restaurant, Chinese, orange chicken",1,other_ingredients_share
+36633,"Restaurant, Chinese, sesame chicken",1,other_ingredients_share
+42040,"Syrups, grenadine",4,other_ingredients_share
+42055,"Beverages, fruit-flavored drink, dry powdered mix, low calorie, with aspartame",7,other_ingredients_share
+42116,"Creamy dressing, made with sour cream and/or buttermilk and oil, reduced calorie",8,other_ingredients_share
+42117,"Imitation cheese, american or cheddar, low cholesterol",1,other_ingredients_share
+42135,"Whipped topping, frozen, low fat",2,other_ingredients_share
+42136,"Cream substitute, powdered, light",1,other_ingredients_share
+42139,"Granola bar, soft, milk chocolate coated, peanut butter",1,other_ingredients_share
+42141,"Cream substitute, liquid, light",4,other_ingredients_share
+42155,"Cheese, monterey, low fat",1,other_ingredients_share
+42157,"Creamy dressing, made with sour cream and/or buttermilk and oil, reduced calorie, fat-free",4,other_ingredients_share
+42161,"Bologna, beef, low fat",1,other_ingredients_share
+42173,"Sausage, turkey and pork, fresh, bulk, patty or link, cooked",1,other_ingredients_share
+42186,"Frozen yogurts, chocolate",4,other_ingredients_share
+42187,"Frozen yogurts, flavors other than chocolate",6,other_ingredients_share
+42192,"Salad dressing, blue or roquefort cheese dressing, fat-free",2,other_ingredients_share
+42193,"Salad Dressing, mayonnaise-like, fat-free",7,other_ingredients_share
+42200,Papad,1,other_ingredients_share
+42204,"Rice cake, cracker (include hain mini rice cakes)",1,other_ingredients_share
+42231,"Oil, flaxseed, cold pressed",1,other_ingredients_share
+42259,"Snacks, popcorn, home-prepared, oil-popped, unsalted",5,other_ingredients_share
+42266,"Babyfood, juice, apple-sweet potato",1,other_ingredients_share
+42272,"Snacks, granola bar, with coconut, chocolate coated",1,other_ingredients_share
+42280,"Frankfurter, meat and poultry, low fat",6,other_ingredients_share
+42283,"Snacks, potato chips, white, restructured, baked",5,other_ingredients_share
+42284,"Babyfood, baked product, finger snacks cereal fortified",1,other_ingredients_share
+42303,"Cheese, muenster, low fat",1,other_ingredients_share
+42304,"Cheese, mozzarella, nonfat",1,other_ingredients_share
+43015,"Salad dressing, caesar dressing, regular",1,other_ingredients_share
+43016,"Salad dressing, coleslaw",4,other_ingredients_share
+43017,"Salad dressing, green goddess, regular",1,other_ingredients_share
+43021,"Salad dressing, caesar, low calorie",1,other_ingredients_share
+43026,"Syrups, sugar free",2,other_ingredients_share
+43027,"Jellies, no sugar (with sodium saccharin), any flavors",1,other_ingredients_share
+43046,"Candies, nougat, with almonds",1,other_ingredients_share
+43058,"Candies, hard, dietetic or low calorie (sorbitol)",3,other_ingredients_share
+43059,"Candies, chocolate covered, low sugar or low calorie",1,other_ingredients_share
+43060,"Chewing gum, sugarless",1,other_ingredients_share
+43075,"Fluid replacement, electrolyte solution (include PEDIALYTE)",2,other_ingredients_share
+43100,"Breakfast bars, oats, sugar, raisins, coconut (include granola bar)",2,other_ingredients_share
+43114,"Vermicelli, made from soy",1,other_ingredients_share
+43128,"Chicken, meatless",1,other_ingredients_share
+43130,"Frankfurter, meatless",3,other_ingredients_share
+43131,"Luncheon slices, meatless",1,other_ingredients_share
+43132,"Meatballs, meatless",1,other_ingredients_share
+43134,Vegetarian fillets,1,other_ingredients_share
+43155,"Alcoholic beverage, wine, light",2,other_ingredients_share
+43158,"Sweeteners, tabletop, saccharin (sodium saccharin)",3,other_ingredients_share
+43205,"Beverage, instant breakfast powder, chocolate, not reconstituted",3,other_ingredients_share
+43212,"Bacon bits, meatless",3,other_ingredients_share
+43214,"Butter replacement, without fat, powder",1,other_ingredients_share
+43260,"Beverage, instant breakfast powder, chocolate, sugar-free, not reconstituted",1,other_ingredients_share
+43276,"Cheese spread, cream cheese base",2,other_ingredients_share
+43282,"Quail, cooked, total edible",1,other_ingredients_share
+43283,"Pheasant, cooked, total edible",1,other_ingredients_share
+43287,"Dove, cooked (includes squab)",2,other_ingredients_share
+43299,"Soybean, curd cheese",1,other_ingredients_share
+43311,"Potatoes, canned, drained solids, no salt added",3,other_ingredients_share
+43331,"Salad dressing, bacon and tomato",1,other_ingredients_share
+43344,"Jams, preserves, marmalade, reduced sugar",3,other_ingredients_share
+43346,"Frozen novelties, juice type, orange",1,other_ingredients_share
+43352,"Cheese, cottage, lowfat, 1% milkfat, no sodium added",1,other_ingredients_share
+43365,"Tomato and vegetable juice, low sodium",3,other_ingredients_share
+43369,"Beverages, Chocolate-flavored drink, whey and milk based",1,other_ingredients_share
+43378,"Pork, cured, bacon, cooked, broiled, pan-fried or roasted, reduced sodium",3,other_ingredients_share
+43382,"Cranberry juice, not fortified, from concentrate, shelf stable",4,other_ingredients_share
+43387,"Turnip greens, canned, no salt added",1,other_ingredients_share
+43390,"Turkey, light or dark meat, smoked, cooked, with skin, bone removed",1,other_ingredients_share
+43391,"Turkey, light or dark meat, smoked, cooked, skin and bone removed",1,other_ingredients_share
+43392,"Hearts of palm, raw",1,other_ingredients_share
+43398,"Cheese, pasteurized process, cheddar or American, low sodium",1,other_ingredients_share
+43404,"Beverages, cranberry-apple juice drink, low calorie, with vitamin C added",2,other_ingredients_share
+43405,"Cheese, swiss, low sodium",1,other_ingredients_share
+43406,Yeast extract spread,1,other_ingredients_share
+43408,"Babyfood, juice, pear",1,other_ingredients_share
+43410,"Chicken, meatless, breaded, fried",1,other_ingredients_share
+43449,"Beans, baked, canned, no salt added",1,other_ingredients_share
+43476,Tofu yogurt,1,other_ingredients_share
+43479,"Alcoholic beverage, rice (sake)",1,other_ingredients_share
+43483,"Millet, puffed",2,other_ingredients_share
+43506,"Frozen novelties, ice cream type, chocolate or caramel covered, with nuts",1,other_ingredients_share
+43507,"Frankfurter, low sodium",6,other_ingredients_share
+43514,"Frozen novelties, ice type, pop, with low calorie sweetener",4,other_ingredients_share
+43528,"Beverages, ABBOTT, ENSURE PLUS, ready-to-drink",1,other_ingredients_share
+43541,"Ice creams, chocolate, rich",1,other_ingredients_share
+43546,"Babyfood, banana no tapioca, strained",19,other_ingredients_share
+43589,"Cheese, swiss, low fat",1,other_ingredients_share
+43595,"Breakfast bar, corn flake crust with fruit",2,other_ingredients_share
+43597,"Cheese, mozzarella, low sodium",1,other_ingredients_share
+44061,"Puddings, chocolate flavor, low calorie, instant, dry mix",2,other_ingredients_share
+44074,"Babyfood, grape juice, no sugar, canned",1,other_ingredients_share
+44158,"Pie fillings, blueberry, canned",1,other_ingredients_share
+44260,"Puddings, all flavors except chocolate, low calorie, instant, dry mix",2,other_ingredients_share
+80200,"Frog legs, raw",1,other_ingredients_share
+90560,"Mollusks, snail, raw",1,other_ingredients_share
+93600,"Turtle, green, raw",1,other_ingredients_share
+100147,"Tomatoes, grape, raw",16,other_ingredients_share
+100173,"Sausage, pork, chorizo, link or ground, cooked, pan-fried",57,bhn_100173
+100193,"Tomatoes, canned, red, ripe, diced",1,other_ingredients_share
+100251,"Flour, corn, yellow, fine meal, enriched",5,other_ingredients_share
+100252,"Onions, red, raw",11,other_ingredients_share
+100253,"Onions, yellow, raw",11,other_ingredients_share
+100254,"Bananas, overripe, raw",1,other_ingredients_share
+100255,"Onions, white, raw",11,other_ingredients_share
+100256,"Flour, pastry, unenriched, unbleached",5,other_ingredients_share
+100257,"Flour, rice, glutinous",2,other_ingredients_share
+100258,"Oil, olive, extra light",1445,bhn_100258
+100260,"Spinach, baby",32,bhn_100260
+100261,"Tomato, roma",16,other_ingredients_share
+100262,"Oil, sunflower",1378,bhn_100262
+100266,"Grape juice, white, with added vitamin C, from concentrate, shelf stable",4,other_ingredients_share
+100267,"Grapefruit juice, red, not fortified, not from concentrate, refrigerated",5,other_ingredients_share
+100271,"Sesame butter, creamy",2,other_ingredients_share
+100272,"Cheese, parmesan, grated, refrigerated",2,other_ingredients_share
+100279,"Grapes, red, seedless, raw",17,other_ingredients_share
+100280,"Grapes, green, seedless, raw",17,other_ingredients_share
+100281,"Lettuce, romaine, green, raw",38,bhn_100281
+100283,"Potatoes, russet, without skin, raw",50,bhn_100283
+100284,"Potatoes, red, without skin, raw",50,bhn_100284
+100285,"Potatoes, gold, without skin, raw",50,bhn_100285
+100286,"Sweet potatoes, orange flesh, without skin, raw",12,other_ingredients_share
+100295,"Yogurt, plain, nonfat",5,other_ingredients_share
+100296,"Cheese, monterey jack, solid",99,bhn_100296
+100297,"Cheese, pasteurized process cheese food or product, American, singles",179,bhn_100297
+100298,"Cheese, provolone, sliced",162,bhn_100298
+100299,"Cheese, oaxaca, solid",78,bhn_100299
+100300,"Cheese, queso fresco, solid",79,bhn_100300
+100301,"Cheese, cotija, solid",78,bhn_100301
+907028,"REDUCED SODIUM: Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",1,other_ingredients_share
+907043,"REDUCED SODIUM: Roast beef, deli style, prepackaged, sliced",1,other_ingredients_share
+907057,"REDUCED SODIUM: Pepperoni, beef and pork, sliced",1,other_ingredients_share
+907072,"REDUCED SODIUM: Salami, dry or hard, pork, beef",1,other_ingredients_share
+907081,"REDUCED SODIUM: Turkey breast, sliced, prepackaged",1,other_ingredients_share
+907961,"REDUCED SODIUM: Chicken breast, deli, rotisserie seasoned, sliced, prepackaged",1,other_ingredients_share
+907971,"REDUCED SODIUM: Bologna, meat and poultry",1,other_ingredients_share
+911540,"LOW SODIUM: Tomato juice, canned",2,other_ingredients_share
+999001,Vitamin B composite in cereals,38,bhn_999001
+999291,"Fiber, total dietary, as ingredient",33,bhn_999291
+999301,Calcium as ingredient,70,bhn_999301
+999303,Iron as ingredient,42,bhn_999303
+999328,Vitamin D as ingredient,122,bhn_999328
+999401,Vitamin C as ingredient,27,bhn_999401
+999418,Vitamin B-12 as ingredient,34,bhn_999418
+999431,Folic acid as ingredient,41,bhn_999431

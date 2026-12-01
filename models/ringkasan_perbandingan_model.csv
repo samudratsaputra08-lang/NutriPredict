@@ -1,0 +1,4 @@
+,R2 test (rata-rata),R2 test tanpa kembaran,R2 CV GroupKFold,MAE ternormalisasi (rata-rata),Target dimenangkan (R2),Target dimenangkan (MAE),Rata-rata ranking R2 (1=terbaik)
+Linear Regression,0.754082,0.723793,0.475357,0.257381,2,0,2.2
+Random Forest,0.769069,0.731623,0.73849,0.228694,2,5,1.6
+XGBoost (tuned),0.757089,0.727954,0.732752,0.275005,1,0,2.2
