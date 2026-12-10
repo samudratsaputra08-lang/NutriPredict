@@ -15,6 +15,20 @@ Model memprediksi **5 kandungan makronutrisi per 100 gram *edible portion*** ber
 
 ---
 
+## Arsitektur Pipeline & Pemodelan
+
+```mermaid
+flowchart LR
+    Data["USDA FNDDS 2021-2023 (5.431 Makanan & 1.728 Bahan)"] --> Flatten["Perataan Resep Bersarang (Konvergen 7 Iterasi)"]
+    Flatten --> Feat["Rekayasa Fitur Set A (396 Fitur Komposisi + WWEIA)"]
+    Feat --> Split["Split 80/20 Stratified + 5-Fold GroupKFold"]
+    Split --> Train["Komparasi 3 Model (Linear, Random Forest, XGBoost)"]
+    Train --> Best["Random Forest Regressor (Mean R2 0.769, nMAE 0.229)"]
+    Best --> App["Aplikasi Streamlit (Prediksi 5 Makronutrisi)"]
+```
+
+---
+
 ## Ringkasan Metodologi & Hasil Fase 1–2
 
 - **Populasi Data:** 5.431 makanan unik dan 1.728 bahan mentah unik hasil perataan resep bersarang (*iterative nested recipe flattening*, konvergen 7 iterasi, selisih kekekalan massa maks $4,55 \times 10^{-13}\text{ g}$).
@@ -28,31 +42,6 @@ Model memprediksi **5 kandungan makronutrisi per 100 gram *edible portion*** ber
 | Linear Regression | 0,754 | 0,724 | 0,475 | 0,257 | 2/5 | 0/5 | Baseline |
 | **Random Forest Regressor** | **0,769** | **0,732** | **0,739** | **0,229** | **2/5** | **5/5** | **Model Terbaik (Deploy)** |
 | XGBoost Regressor (tuned) | 0,757 | 0,728 | 0,733 | 0,275 | 1/5 | 0/5 | Pembanding |
-
----
-
-## Struktur Repositori
-
-```text
-NutriPredict/
-├── app.py                                   # Aplikasi Streamlit (Prediksi, Evaluasi Model, Tentang)
-├── requirements.txt                         # Dependensi produksi Streamlit Cloud (scikit-learn==1.6.1)
-├── .streamlit/config.toml                   # Konfigurasi tema Warm Alabaster & Botanical Emerald
-├── models/
-│   ├── model_terbaik.joblib                 # Bundel 5 model Random Forest Regressor (58,4 MB)
-│   ├── preprocessing_artifacts.joblib       # Artefak 396 kolom fitur & pemetaan bahan
-│   ├── preprocessing_utils.py               # Fungsi build_features() & predict_nutrition()
-│   ├── kamus_bahan.csv                      # Kamus 1.728 bahan mentah FNDDS
-│   ├── kategori_wweia.csv                   # Kamus 171 kategori makanan WWEIA
-│   ├── hasil_evaluasi_3model_test.csv       # Metrik evaluasi 3 model (Set A & Set B)
-│   └── ringkasan_perbandingan_model.csv     # Ringkasan keputusan model terbaik
-├── FinalProject_FNDDS_Kelompok7.ipynb       # Notebook Colab terpadu (Fase 1 & Fase 2)
-├── Dokumen_Capstone_Project_Kelompok7.pdf   # Dokumen Capstone Project (s.d. Fase 2)
-├── Laporan_Fase0_Kelompok7.pdf              # Laporan Fase 0 (Project Charter & Bab 1)
-├── Laporan_Fase1_Kelompok7.pdf              # Laporan Fase 1 (CP1: Data & EDA)
-├── Laporan_Fase2_Kelompok7.pdf              # Laporan Fase 2 (CP2: Modeling & Evaluation)
-└── NutriPredict_UI.figcraft                 # Desain UI/UX Desktop (1440px) & Mobile (390px)
-```
 
 ---
 
