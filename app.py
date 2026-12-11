@@ -1,21 +1,18 @@
+import json
 import sys
-import warnings
 from pathlib import Path
 
-import joblib
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from sklearn.exceptions import InconsistentVersionWarning
-
-warnings.filterwarnings("ignore", category=InconsistentVersionWarning)
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
 if str(MODELS_DIR) not in sys.path:
     sys.path.insert(0, str(MODELS_DIR))
 
-from preprocessing_utils import build_features, predict_nutrition  # noqa: E402
+from preprocessing_utils import build_features  # noqa: E402
 
 st.set_page_config(
     page_title="NutriPredict — Kalkulator Perkiraan Gizi Makanan",
@@ -242,13 +239,48 @@ st.markdown(
 
 
 # ---------------------------------------------------------------------------
-# Cached Data & Model Loaders
+# Cached Data & Portable Model Loaders (100% version-independent NumPy/JSON)
 # ---------------------------------------------------------------------------
 @st.cache_resource(show_spinner="Menyiapkan mesin penghitung gizi...")
 def load_model_and_artifacts():
-    artifacts = joblib.load(MODELS_DIR / "preprocessing_artifacts.joblib")
-    model_bundle = joblib.load(MODELS_DIR / "model_terbaik.joblib")
-    return artifacts, model_bundle
+    with open(MODELS_DIR / "preprocessing_artifacts.json", "r", encoding="utf-8") as f:
+        art = json.load(f)
+    art["ingredient_to_column"] = {
+        int(k): v for k, v in art["ingredient_to_column"].items()
+    }
+    npz = np.load(MODELS_DIR / "rf_portable.npz")
+    forests = {}
+    for t in art["targets"]:
+        forests[t] = (
+            npz[f"{t}__offsets"],
+            npz[f"{t}__cl"],
+            npz[f"{t}__cr"],
+            npz[f"{t}__feat"],
+            npz[f"{t}__thr"],
+            npz[f"{t}__val"],
+        )
+    return art, forests
+
+
+def predict_portable(X_df, art, forests):
+    x32 = X_df[art["features"]].to_numpy(dtype=np.float32)[0]
+    clip_min = float(art.get("clip_min", 0.0))
+    out = {}
+    for t, (offsets, cl, cr, feat, thr, val) in forests.items():
+        total = 0.0
+        n_trees = len(offsets) - 1
+        for i in range(n_trees):
+            base = int(offsets[i])
+            node = 0
+            while True:
+                idx = base + node
+                f_idx = int(feat[idx])
+                if f_idx < 0:
+                    total += float(val[idx])
+                    break
+                node = int(cl[idx]) if x32[f_idx] <= thr[idx] else int(cr[idx])
+        out[t] = max(clip_min, total / n_trees)
+    return out
 
 
 @st.cache_data
@@ -316,7 +348,7 @@ def run_prediction(items, cat_num):
     if not items:
         return None
     X_in = build_features(items, artifacts, category=cat_num)
-    return predict_nutrition(X_in, model_bundle)
+    return predict_portable(X_in, artifacts, model_bundle)
 
 
 # ---------------------------------------------------------------------------
