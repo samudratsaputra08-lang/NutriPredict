@@ -1,5 +1,9 @@
 import json
+import os
+import re
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -342,6 +346,177 @@ if "needs_recalc" not in st.session_state:
     st.session_state.needs_recalc = False
 if "last_preset" not in st.session_state:
     st.session_state.last_preset = None
+if "ai_note" not in st.session_state:
+    st.session_state.ai_note = None
+if "ai_dish_title" not in st.session_state:
+    st.session_state.ai_dish_title = None
+if "user_gemini_key" not in st.session_state:
+    st.session_state.user_gemini_key = ""
+
+
+def get_gemini_api_key():
+    """Read Gemini API key safely from Streamlit Secrets, env var, or session input."""
+    try:
+        key = st.secrets.get("GEMINI_API_KEY", "")
+        if key:
+            return str(key).strip()
+    except Exception:
+        pass
+    env_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if env_key:
+        return env_key
+    return str(st.session_state.get("user_gemini_key", "")).strip()
+
+
+def _tokenize(text):
+    raw = re.findall(r"[a-z0-9]+", str(text).lower())
+    return {t[:-1] if len(t) > 3 and t.endswith("s") else t for t in raw}
+
+
+def match_ingredient_to_fndds(query_en, kamus):
+    """Map an English ingredient phrase to the closest valid FNDDS raw ingredient."""
+    q_words = re.findall(r"[a-z0-9]+", str(query_en).lower())
+    q_tokens = _tokenize(query_en)
+    if not q_tokens:
+        return None
+    first_q = q_words[0][:-1] if len(q_words[0]) > 3 and q_words[0].endswith("s") else q_words[0]
+    best_code = None
+    best_score = 0.0
+    q_low = query_en.lower().strip()
+    for row in kamus.itertuples(index=False):
+        desc = str(row._1)  # Ingredient description
+        desc_low = desc.lower()
+        d_words = re.findall(r"[a-z0-9]+", desc_low)
+        d_tokens = _tokenize(desc_low)
+        overlap = len(q_tokens & d_tokens)
+        if overlap == 0:
+            continue
+        # Favor USDA primary-noun match (first word) + query recall + concise match + common base ingredient
+        first_d = d_words[0][:-1] if d_words and len(d_words[0]) > 3 and d_words[0].endswith("s") else (d_words[0] if d_words else "")
+        head_bonus = 0.65 if first_q == first_d else 0.0
+        recall = overlap / len(q_tokens)
+        precision = overlap / max(len(d_tokens), 1)
+        phrase_bonus = 0.35 if q_low in desc_low else 0.0
+        freq_bonus = min(float(row.n_makanan) / 1000.0, 0.25)
+        score = recall * 2.0 + precision * 0.8 + head_bonus + phrase_bonus + freq_bonus
+        if score > best_score:
+            best_score = score
+            best_code = int(row._0)  # Ingredient code
+    return best_code if best_score >= 0.7 else None
+
+
+def match_category_to_wweia(keywords, kategori):
+    """Map category keywords to the closest valid WWEIA category number."""
+    q_tokens = set()
+    for kw in keywords or []:
+        q_tokens |= _tokenize(kw)
+    if not q_tokens:
+        return None
+    best_num = None
+    best_score = 0.0
+    for row in kategori.itertuples(index=False):
+        desc_tokens = _tokenize(row._1)
+        overlap = len(q_tokens & desc_tokens)
+        if overlap == 0:
+            continue
+        score = overlap / len(desc_tokens) + overlap * 0.4
+        if score > best_score:
+            best_score = score
+            best_num = int(row._0)
+    return best_num if best_score >= 0.6 else None
+
+
+def _call_gemini_json(prompt, api_key):
+    """Call Gemini Free Tier REST API with structured JSON output (zero extra SDK)."""
+    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    payload = json.dumps(
+        {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": 0.3,
+                "responseMimeType": "application/json",
+            },
+        }
+    ).encode("utf-8")
+
+    last_err = None
+    for model_name in models_to_try:
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model_name}:generateContent?key={api_key}"
+        )
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            text = body["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text)
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="ignore")
+            last_err = f"HTTP {e.code} ({model_name}): {err_body[:180]}"
+            if e.code in (401, 403):
+                raise RuntimeError("API key Gemini tidak valid atau tidak memiliki izin.")
+            if e.code == 429:
+                raise RuntimeError("Kuota gratis (rate limit) Gemini sedang penuh. Tunggu 1 menit lalu coba lagi.")
+        except Exception as e:
+            last_err = str(e)
+    raise RuntimeError(f"Gagal menghubungi Gemini API: {last_err}")
+
+
+def generate_ai_recipe(user_query, api_key, kamus, kategori):
+    """Agent step: decompose user dish -> ground to FNDDS codes -> predict via RF -> concise note."""
+    prompt = (
+        "Kamu adalah asisten gizi untuk aplikasi NutriPredict (basis data bahan mentah USDA FNDDS).\n"
+        f"Permintaan pengguna: {user_query}\n\n"
+        "Tugasmu:\n"
+        "1. Susun 1 resep masakan realistis sesuai permintaan pengguna (3 sampai 7 bahan mentah utama).\n"
+        "2. Tulis nama bahan dalam bahasa Inggris standar USDA (contoh: 'chicken breast raw', 'rice white cooked', "
+        "'oil soybean', 'egg whole', 'salt table', 'garlic raw', 'milk whole', 'oats dry', 'banana raw').\n"
+        "3. Berikan estimasi berat bahan dalam gram (angka positif realistis untuk 1 porsi).\n"
+        "4. Berikan 1-3 kata kunci kategori makanan dalam bahasa Inggris (mis. ['rice', 'mixed dishes']).\n"
+        "5. Tulis ringkasan singkat (maksimal 2 kalimat bahasa Indonesia awam) tentang resep tersebut.\n\n"
+        "Balas HANYA dalam format JSON persis seperti ini:\n"
+        '{"dish_name": "...", "category_keywords": ["..."], '
+        '"ingredients": [{"search_en": "...", "gram": 100}], "short_note": "..."}'
+    )
+    data = _call_gemini_json(prompt, api_key)
+
+    matched_items = {}
+    unmatched = []
+    for item in data.get("ingredients", []):
+        search_en = str(item.get("search_en", "")).strip()
+        try:
+            gram = float(item.get("gram", 0))
+        except (TypeError, ValueError):
+            gram = 0.0
+        if not search_en or gram <= 0:
+            continue
+        code = match_ingredient_to_fndds(search_en, kamus)
+        if code is not None:
+            matched_items[code] = matched_items.get(code, 0.0) + gram
+        else:
+            unmatched.append(search_en)
+
+    if not matched_items:
+        raise RuntimeError(
+            "Bahan dari resep AI belum cocok dengan kamus bahan FNDDS. Coba tulis nama masakan yang lebih spesifik."
+        )
+
+    cat_num = match_category_to_wweia(data.get("category_keywords", []), kategori)
+    items_list = [(c, round(g, 1)) for c, g in matched_items.items()]
+    preds = run_prediction(items_list, cat_num)
+
+    # Friendly summary grounded in actual Random Forest output
+    dish_name = str(data.get("dish_name", user_query)).strip()
+    note = str(data.get("short_note", "")).strip()
+    if unmatched:
+        note += f" (Catatan: {', '.join(unmatched[:2])} dilewati karena belum ada di kamus bahan)."
+    return dish_name, items_list, cat_num, preds, note
 
 
 def run_prediction(items, cat_num):
@@ -405,7 +580,71 @@ with tab_pred:
             )
             st.session_state.needs_recalc = False
             st.session_state.last_preset = preset_choice
+            st.session_state.ai_dish_title = None
+            st.session_state.ai_note = None
             st.rerun()
+
+    # ---------------- AI RECIPE ASSISTANT (GEMINI FREE TIER) ----------------
+    with st.expander(
+        "Asisten Resep AI (Gemini) — Ketik nama masakan, biar AI menyusun bahannya otomatis",
+        expanded=False,
+    ):
+        ai_c1, ai_c2 = st.columns([3.2, 1.0])
+        with ai_c1:
+            ai_query = st.text_input(
+                "Permintaan Resep AI",
+                placeholder="Contoh: Nasi goreng ayam 1 porsi, atau Sarapan tinggi protein rendah lemak...",
+                label_visibility="collapsed",
+            )
+        with ai_c2:
+            run_ai = st.button(
+                "Susun dengan AI",
+                type="primary",
+                use_container_width=True,
+                key="btn_ai_recipe",
+            )
+
+        active_api_key = get_gemini_api_key()
+        if not active_api_key:
+            st.caption(
+                "API key belum diatur di Secrets Streamlit. Dapatkan API key gratis di "
+                "[Google AI Studio](https://aistudio.google.com/apikey) lalu tempel sementara di bawah "
+                "atau simpan sebagai `GEMINI_API_KEY` di menu **Settings → Secrets** Streamlit Cloud."
+            )
+            key_in = st.text_input(
+                "Gemini API Key (Free Tier)",
+                value=st.session_state.user_gemini_key,
+                type="password",
+                placeholder="AIza...",
+                label_visibility="collapsed",
+            )
+            if key_in != st.session_state.user_gemini_key:
+                st.session_state.user_gemini_key = key_in
+                active_api_key = key_in.strip()
+
+        if run_ai:
+            if not ai_query.strip():
+                st.warning("Tulis nama masakan atau ide resep terlebih dahulu.")
+            elif not active_api_key:
+                st.warning(
+                    "Masukkan Gemini API Key gratis terlebih dahulu (atau atur `GEMINI_API_KEY` di Streamlit Secrets)."
+                )
+            else:
+                with st.spinner("Asisten AI sedang menyusun bahan & menghitung gizi..."):
+                    try:
+                        dish_name, items_ai, cat_ai, preds_ai, note_ai = generate_ai_recipe(
+                            ai_query.strip(), active_api_key, kamus_df, kategori_df
+                        )
+                        st.session_state.recipe_items = items_ai
+                        st.session_state.selected_cat_num = cat_ai
+                        st.session_state.prediction = preds_ai
+                        st.session_state.needs_recalc = False
+                        st.session_state.last_preset = None
+                        st.session_state.ai_dish_title = dish_name
+                        st.session_state.ai_note = note_ai
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(str(exc))
 
     col_left, col_right = st.columns([1.1, 1.55], gap="large")
 
@@ -559,6 +798,8 @@ with tab_pred:
                 st.session_state.prediction = None
                 st.session_state.needs_recalc = False
                 st.session_state.last_preset = None
+                st.session_state.ai_dish_title = None
+                st.session_state.ai_note = None
                 st.rerun()
 
         st.markdown(
@@ -573,6 +814,17 @@ with tab_pred:
     with col_right:
         if st.session_state.needs_recalc and st.session_state.recipe_items:
             st.info("Daftar bahan berubah — klik tombol **Hitung Kandungan Nutrisi** di sebelah kiri untuk memperbarui angka.")
+
+        if st.session_state.ai_dish_title and st.session_state.ai_note:
+            st.markdown(
+                f'<div style="background:#EAF4EF;border:1px solid #C6E2D4;border-radius:12px;'
+                f'padding:12px 16px;margin-bottom:12px;font-size:13px;color:#14171A;">'
+                f'<b style="color:#1B6B4A;">Resep AI — {st.session_state.ai_dish_title}:</b> '
+                f'{st.session_state.ai_note} '
+                f'<span style="color:#525B65;">(Anda tetap bisa mengubah berat atau menambah bahan di panel kiri.)</span>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
 
         preds = st.session_state.prediction
         has_result = preds is not None
