@@ -1,10 +1,14 @@
 import sys
+import warnings
 from pathlib import Path
 
 import joblib
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from sklearn.exceptions import InconsistentVersionWarning
+
+warnings.filterwarnings("ignore", category=InconsistentVersionWarning)
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
@@ -14,7 +18,7 @@ if str(MODELS_DIR) not in sys.path:
 from preprocessing_utils import build_features, predict_nutrition  # noqa: E402
 
 st.set_page_config(
-    page_title="NutriPredict — Prediksi Nutrisi Makanan (USDA FNDDS)",
+    page_title="NutriPredict — Kalkulator Perkiraan Gizi Makanan",
     page_icon="N",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -195,7 +199,7 @@ st.markdown(
         overflow: hidden;
         margin-top: 8px;
     }
-    /* Stacked Atwater Bar */
+    /* Stacked Energy Bar */
     .np-stacked-bar {
         display: flex;
         width: 100%;
@@ -240,7 +244,7 @@ st.markdown(
 # ---------------------------------------------------------------------------
 # Cached Data & Model Loaders
 # ---------------------------------------------------------------------------
-@st.cache_resource(show_spinner="Memuat model Random Forest (61 MB)...")
+@st.cache_resource(show_spinner="Menyiapkan mesin penghitung gizi...")
 def load_model_and_artifacts():
     artifacts = joblib.load(MODELS_DIR / "preprocessing_artifacts.joblib")
     model_bundle = joblib.load(MODELS_DIR / "model_terbaik.joblib")
@@ -250,18 +254,18 @@ def load_model_and_artifacts():
 @st.cache_data
 def load_reference_tables():
     kamus = pd.read_csv(MODELS_DIR / "kamus_bahan.csv")
-    kamus["label"] = (
-        kamus["Ingredient description"].astype(str)
+    # Clean readable label without exposing internal feature column names
+    kamus["label"] = kamus["Ingredient description"].astype(str)
+    # Disambiguate any duplicate description with code only if needed
+    dup_mask = kamus["label"].duplicated(keep=False)
+    kamus.loc[dup_mask, "label"] = (
+        kamus.loc[dup_mask, "Ingredient description"].astype(str)
         + " (#"
-        + kamus["Ingredient code"].astype(str)
+        + kamus.loc[dup_mask, "Ingredient code"].astype(str)
         + ")"
     )
     kategori = pd.read_csv(MODELS_DIR / "kategori_wweia.csv")
-    kategori["label"] = (
-        kategori["WWEIA Category number"].astype(str)
-        + " — "
-        + kategori["WWEIA Category description"].astype(str)
-    )
+    kategori["label"] = kategori["WWEIA Category description"].astype(str)
     eval_df = pd.read_csv(MODELS_DIR / "hasil_evaluasi_3model_test.csv")
     ringkasan_df = pd.read_csv(MODELS_DIR / "ringkasan_perbandingan_model.csv")
     return kamus, kategori, eval_df, ringkasan_df
@@ -281,7 +285,7 @@ KAT_NUM_TO_LABEL = dict(
 )
 
 PRESETS = {
-    "Ayam Goreng Tepung (Contoh Default)": {
+    "Ayam Goreng Tepung": {
         "category": 2202,
         "ingredients": [(5094, 100.0), (20081, 28.0), (4044, 20.0), (2047, 2.0)],
     },
@@ -295,17 +299,28 @@ PRESETS = {
     },
 }
 
+# Initial state: completely empty / None so all prediction values start at 0
 if "recipe_items" not in st.session_state:
-    st.session_state.recipe_items = list(
-        PRESETS["Ayam Goreng Tepung (Contoh Default)"]["ingredients"]
-    )
+    st.session_state.recipe_items = []
 if "selected_cat_num" not in st.session_state:
-    st.session_state.selected_cat_num = PRESETS[
-        "Ayam Goreng Tepung (Contoh Default)"
-    ]["category"]
+    st.session_state.selected_cat_num = None
+if "prediction" not in st.session_state:
+    st.session_state.prediction = None
+if "needs_recalc" not in st.session_state:
+    st.session_state.needs_recalc = False
+if "last_preset" not in st.session_state:
+    st.session_state.last_preset = None
+
+
+def run_prediction(items, cat_num):
+    if not items:
+        return None
+    X_in = build_features(items, artifacts, category=cat_num)
+    return predict_nutrition(X_in, model_bundle)
+
 
 # ---------------------------------------------------------------------------
-# Top Navbar
+# Top Navbar (Public-Friendly — zero ML jargon)
 # ---------------------------------------------------------------------------
 st.markdown(
     """
@@ -314,43 +329,51 @@ st.markdown(
             <div class="np-logo">N</div>
             <div>
                 <div class="np-brand-title">NutriPredict</div>
-                <div class="np-brand-sub">USDA FNDDS 2021–2023 · Kelompok 7 (CAMP Batch 5 DSGA)</div>
+                <div class="np-brand-sub">Kalkulator Perkiraan Gizi Makanan · Kelompok 7</div>
             </div>
         </div>
         <div class="np-status-pill">
             <span class="np-dot"></span>
-            Random Forest · Mean R² 0,769 (Set A)
+            Basis Data Pangan USDA 2021–2023
         </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-tab_pred, tab_eval, tab_about = st.tabs(
-    ["Prediksi Nutrisi", "Evaluasi Model (Fase 2)", "Tentang Dataset & Tim"]
+tab_pred, tab_about, tab_tech = st.tabs(
+    ["Hitung Nutrisi", "Tentang Aplikasi & Tim", "Detail Teknis (Evaluasi Model)"]
 )
 
 # ===========================================================================
-# TAB 1: PREDIKSI NUTRISI
+# TAB 1: HITUNG NUTRISI (UMUM / NON-TEKNIS)
 # ===========================================================================
 with tab_pred:
     head_l, head_r = st.columns([2.2, 1.0])
     with head_l:
         st.markdown(
-            "<h2 style='margin:0;color:#14171A;font-weight:700;'>Prediksi Kandungan Nutrisi Makanan</h2>"
+            "<h2 style='margin:0;color:#14171A;font-weight:700;'>Hitung Perkiraan Gizi Makanan Anda</h2>"
             "<p style='margin:4px 0 18px 0;color:#525B65;font-size:14px;'>"
-            "Estimasi 5 makronutrisi per 100 g <i>edible portion</i> berdasarkan komposisi bahan mentah FNDDS 2021–2023.</p>",
+            "Masukkan daftar bahan makanan beserta beratnya (gram) untuk mengetahui perkiraan kalori, protein, lemak, karbohidrat, dan serat per 100 gram.</p>",
             unsafe_allow_html=True,
         )
     with head_r:
         preset_choice = st.selectbox(
-            "Pilih Contoh Resep Cepat",
-            ["Pilih contoh resep..."] + list(PRESETS.keys()),
+            "Coba Contoh Resep",
+            list(PRESETS.keys()),
+            index=None,
+            placeholder="Coba contoh resep cepat...",
             label_visibility="collapsed",
         )
-        if preset_choice in PRESETS:
+        if preset_choice is not None and preset_choice != st.session_state.last_preset:
             st.session_state.recipe_items = list(PRESETS[preset_choice]["ingredients"])
             st.session_state.selected_cat_num = PRESETS[preset_choice]["category"]
+            st.session_state.prediction = run_prediction(
+                st.session_state.recipe_items, st.session_state.selected_cat_num
+            )
+            st.session_state.needs_recalc = False
+            st.session_state.last_preset = preset_choice
+            st.rerun()
 
     col_left, col_right = st.columns([1.1, 1.55], gap="large")
 
@@ -360,14 +383,10 @@ with tab_pred:
         n_items = len(st.session_state.recipe_items)
 
         st.markdown(
-            f"""
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span style="font-size:18px;font-weight:700;color:#14171A;">Komposisi Bahan Resep</span>
-                <span style="background:#EAF4EF;color:#1B6B4A;font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px;">
-                    {n_items} bahan · Total {total_g:.1f} g
-                </span>
-            </div>
-            """,
+            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'
+            f'<span style="font-size:18px;font-weight:700;color:#14171A;">Daftar Bahan Makanan</span>'
+            f'<span style="background:#EAF4EF;color:#1B6B4A;font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px;">'
+            f'{n_items} bahan · Total {total_g:.1f} g</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -378,20 +397,24 @@ with tab_pred:
                 default_kat_idx = KAT_OPTIONS.index(lbl)
 
         kat_label = st.selectbox(
-            "KATEGORI MAKANAN WWEIA (OPSIONAL)",
+            "Jenis / Kategori Makanan (Opsional)",
             KAT_OPTIONS,
             index=default_kat_idx,
+            help="Memilih jenis masakan membantu hasil perkiraan gizi lebih mendekati kondisi nyata.",
         )
         active_cat = (
             None
             if kat_label == "Tanpa Kategori (Opsional)"
             else int(KAT_LABEL_TO_NUM[kat_label])
         )
-        st.session_state.selected_cat_num = active_cat
+        if active_cat != st.session_state.selected_cat_num:
+            st.session_state.selected_cat_num = active_cat
+            if st.session_state.recipe_items:
+                st.session_state.needs_recalc = True
 
         st.markdown(
             "<div style='font-size:12px;font-weight:600;color:#525B65;margin:10px 0 4px 0;'>"
-            "TAMBAH BAHAN MENTAH (1.728 BAHAN FNDDS)</div>",
+            "TAMBAH BAHAN MAKANAN & BERAT (GRAM)</div>",
             unsafe_allow_html=True,
         )
         add_c1, add_c2, add_c3 = st.columns([2.4, 1.0, 0.9])
@@ -399,6 +422,8 @@ with tab_pred:
             ing_label = st.selectbox(
                 "Nama Bahan",
                 kamus_df["label"].tolist(),
+                index=None,
+                placeholder="Ketik / pilih nama bahan...",
                 label_visibility="collapsed",
             )
         with add_c2:
@@ -412,204 +437,242 @@ with tab_pred:
             )
         with add_c3:
             if st.button("+ Tambah", use_container_width=True):
-                code = int(LABEL_TO_CODE[ing_label])
-                merged = False
-                new_list = []
-                for c, g in st.session_state.recipe_items:
-                    if c == code:
-                        new_list.append((c, g + float(ing_gram)))
-                        merged = True
-                    else:
-                        new_list.append((c, g))
-                if not merged:
-                    new_list.append((code, float(ing_gram)))
-                st.session_state.recipe_items = new_list
-                st.rerun()
+                if ing_label is None:
+                    st.warning("Pilih nama bahan terlebih dahulu.")
+                else:
+                    code = int(LABEL_TO_CODE[ing_label])
+                    merged = False
+                    new_list = []
+                    for c, g in st.session_state.recipe_items:
+                        if c == code:
+                            new_list.append((c, g + float(ing_gram)))
+                            merged = True
+                        else:
+                            new_list.append((c, g))
+                    if not merged:
+                        new_list.append((code, float(ing_gram)))
+                    st.session_state.recipe_items = new_list
+                    st.session_state.needs_recalc = True
+                    st.rerun()
 
         st.markdown(
             "<div style='font-size:12px;font-weight:600;color:#525B65;margin:14px 0 8px 0;'>"
-            "DAFTAR BAHAN AKTIF & PROPORSI BERAT</div>",
+            "BAHAN YANG DIMASUKKAN</div>",
             unsafe_allow_html=True,
         )
 
         BAR_COLORS = ["#1B6B4A", "#1D4ED8", "#C2410C", "#0F766E", "#64748B"]
         if not st.session_state.recipe_items:
-            st.info("Belum ada bahan. Tambahkan minimal 1 bahan mentah untuk mulai prediksi.")
+            st.markdown(
+                '<div style="background:#FFFFFF;border:1px dashed #D6D2C8;border-radius:12px;'
+                'padding:20px 16px;text-align:center;color:#76808A;font-size:13px;margin-bottom:12px;">'
+                'Belum ada bahan yang dimasukkan.<br>'
+                'Pilih bahan di atas lalu klik <b>+ Tambah</b>, atau coba <b>contoh resep</b> di kanan atas.'
+                '</div>',
+                unsafe_allow_html=True,
+            )
         else:
             for idx, (code, gram) in enumerate(st.session_state.recipe_items):
                 meta = KAMUS_BY_CODE.get(code, {})
                 desc = meta.get("Ingredient description", f"Bahan #{code}")
-                kol = meta.get("kolom_fitur", "other_ingredients_share")
-                role_txt = (
-                    f"Fitur Utama ({kol})"
-                    if kol != "other_ingredients_share"
-                    else "Bahan Langka (other_ingredients_share)"
-                )
                 pct = (gram / total_g * 100.0) if total_g > 0 else 0.0
                 color = BAR_COLORS[idx % len(BAR_COLORS)]
 
                 rc1, rc2 = st.columns([6.0, 1.0])
                 with rc1:
                     st.markdown(
-                        f"""
-                        <div class="np-ing-row">
-                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
-                                <div style="font-size:13px;font-weight:600;color:#14171A;">{desc}</div>
-                                <div style="font-size:13px;font-weight:700;color:#14171A;white-space:nowrap;">{gram:.1f} g</div>
-                            </div>
-                            <div style="display:flex;justify-content:space-between;margin-top:2px;">
-                                <span style="font-size:11px;color:#76808A;">Kode #{code} · {role_txt}</span>
-                                <span style="font-size:11px;font-weight:600;color:{color};">{pct:.1f}%</span>
-                            </div>
-                            <div class="np-ing-bar-bg">
-                                <div style="width:{min(pct, 100):.1f}%;height:100%;background:{color};border-radius:99px;"></div>
-                            </div>
-                        </div>
-                        """,
+                        f'<div class="np-ing-row">'
+                        f'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
+                        f'<div style="font-size:13px;font-weight:600;color:#14171A;">{desc}</div>'
+                        f'<div style="font-size:13px;font-weight:700;color:#14171A;white-space:nowrap;">{gram:.1f} g</div>'
+                        f'</div>'
+                        f'<div style="display:flex;justify-content:space-between;margin-top:2px;">'
+                        f'<span style="font-size:11px;color:#76808A;">Porsi dari total resep</span>'
+                        f'<span style="font-size:11px;font-weight:600;color:{color};">{pct:.1f}%</span>'
+                        f'</div>'
+                        f'<div class="np-ing-bar-bg">'
+                        f'<div style="width:{min(pct, 100):.1f}%;height:100%;background:{color};border-radius:99px;"></div>'
+                        f'</div></div>',
                         unsafe_allow_html=True,
                     )
                 with rc2:
                     if st.button("×", key=f"del_{idx}_{code}", help="Hapus bahan"):
                         st.session_state.recipe_items.pop(idx)
+                        if not st.session_state.recipe_items:
+                            st.session_state.prediction = None
+                            st.session_state.needs_recalc = False
+                        else:
+                            st.session_state.needs_recalc = True
                         st.rerun()
 
         btn_c1, btn_c2 = st.columns([2.6, 1.0])
         with btn_c1:
-            run_pred = st.button(
-                "Prediksi Kandungan Nutrisi",
+            if st.button(
+                "Hitung Kandungan Nutrisi",
                 type="primary",
                 use_container_width=True,
-            )
+            ):
+                if not st.session_state.recipe_items:
+                    st.warning("Tambahkan minimal 1 bahan makanan terlebih dahulu.")
+                else:
+                    st.session_state.prediction = run_prediction(
+                        st.session_state.recipe_items, active_cat
+                    )
+                    st.session_state.needs_recalc = False
+                    st.rerun()
         with btn_c2:
             if st.button("Reset", type="secondary", use_container_width=True):
                 st.session_state.recipe_items = []
                 st.session_state.selected_cat_num = None
+                st.session_state.prediction = None
+                st.session_state.needs_recalc = False
+                st.session_state.last_preset = None
                 st.rerun()
 
         st.markdown(
-            """
-            <div style="background:#F1EFEA;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:12px;color:#525B65;">
-                Input otomatis dinormalisasi menjadi vektor <b>396 fitur Set A</b> via <code>build_features()</code>
-                dan diprediksi oleh <b>Random Forest Regressor</b> (200 pohon, batas fisik ≥ 0).
-            </div>
-            """,
+            '<div style="background:#F1EFEA;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:12px;color:#525B65;">'
+            '<b>Cara pakai:</b> Masukkan semua bahan utama beserta beratnya (gram), lalu klik '
+            '<b>Hitung Kandungan Nutrisi</b>. Hasil ditampilkan per <b>100 gram</b> makanan.'
+            '</div>',
             unsafe_allow_html=True,
         )
 
-    # ---------------- RIGHT PANEL: LIVE PREDICTION DASHBOARD ----------------
+    # ---------------- RIGHT PANEL: PREDICTION DASHBOARD (STARTS AT 0) ----------------
     with col_right:
-        if not st.session_state.recipe_items:
-            st.warning("Tambahkan minimal 1 bahan mentah di panel kiri untuk melihat hasil prediksi nutrisi.")
+        if st.session_state.needs_recalc and st.session_state.recipe_items:
+            st.info("Daftar bahan berubah — klik tombol **Hitung Kandungan Nutrisi** di sebelah kiri untuk memperbarui angka.")
+
+        preds = st.session_state.prediction
+        has_result = preds is not None
+
+        kal = preds["kalori"] if has_result else 0.0
+        pro = preds["protein"] if has_result else 0.0
+        lem = preds["lemak"] if has_result else 0.0
+        kar = preds["karbohidrat"] if has_result else 0.0
+        ser = preds["serat"] if has_result else 0.0
+
+        # Energy density relative to general 900 kcal/100g scale
+        dens_pct = min(kal / 902.0 * 100.0, 100.0) if has_result else 0.0
+        akg_kal = (kal / 2000.0 * 100.0) if has_result else 0.0
+        if not has_result:
+            dens_label = "Belum dihitung"
+        elif kal < 150:
+            dens_label = f"Rendah · ~{akg_kal:.0f}% kebutuhan harian"
+        elif kal < 350:
+            dens_label = f"Sedang · ~{akg_kal:.0f}% kebutuhan harian"
         else:
-            X_input = build_features(
-                st.session_state.recipe_items, artifacts, category=active_cat
-            )
-            preds = predict_nutrition(X_input, model_bundle)
+            dens_label = f"Tinggi · ~{akg_kal:.0f}% kebutuhan harian"
 
-            kal = preds["kalori"]
-            pro = preds["protein"]
-            lem = preds["lemak"]
-            kar = preds["karbohidrat"]
-            ser = preds["serat"]
+        st.markdown(
+            f'<div class="np-hero">'
+            f'<div class="np-hero-eyebrow">Perkiraan Energi / Kalori per 100 Gram</div>'
+            f'<div><span class="np-hero-val">{kal:,.2f}</span><span class="np-hero-unit">kcal / 100 g</span></div>'
+            f'<div style="display:flex;justify-content:space-between;font-size:12px;color:#A3B8AE;margin-top:14px;">'
+            f'<span>Tingkat Kepadatan Kalori (acuan AKG 2.000 kcal/hari)</span>'
+            f'<span style="color:#FFFFFF;font-weight:600;">{dens_label}</span>'
+            f'</div>'
+            f'<div class="np-bar-bg"><div class="np-bar-fill" style="width:{dens_pct:.1f}%;"></div></div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
-            # Energy density relative to FNDDS max (902 kcal/100 g)
-            dens_pct = min(kal / 902.0 * 100.0, 100.0)
-            dens_label = (
-                "Rendah"
-                if kal < 150
-                else ("Sedang–Tinggi" if kal < 350 else "Padat Energi")
-            )
-
-            st.markdown(
-                f"""
-                <div class="np-hero">
-                    <div class="np-hero-eyebrow">Prediksi Energi / Kalori per 100 g Edible Portion</div>
-                    <div>
-                        <span class="np-hero-val">{kal:,.2f}</span>
-                        <span class="np-hero-unit">kcal / 100 g</span>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;color:#A3B8AE;margin-top:14px;">
-                        <span>Densitas Energi terhadap Rentang FNDDS (0 – 902 kcal/100 g)</span>
-                        <span style="color:#FFFFFF;font-weight:600;">{dens_pct:.1f}% ({dens_label})</span>
-                    </div>
-                    <div class="np-bar-bg">
-                        <div class="np-bar-fill" style="width:{dens_pct:.1f}%;"></div>
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-            m1, m2, m3, m4 = st.columns(4)
-            macro_specs = [
-                (m1, "PROTEIN", pro, "#1B6B4A", "#EAF4EF", "R² 0,856 · MAE 1,47"),
-                (m2, "LEMAK TOTAL", lem, "#C2410C", "#FFF1EB", "R² 0,748 · MAE 2,71"),
-                (m3, "KARBOHIDRAT", kar, "#1D4ED8", "#EFF6FF", "R² 0,869 · MAE 3,90"),
-                (m4, "SERAT PANGAN", ser, "#0F766E", "#F0FDFA", "R² 0,529 · MAE 0,59"),
-            ]
-            for col_m, lbl, val, accent, pill_bg, badge_txt in macro_specs:
-                with col_m:
-                    st.markdown(
-                        f"""
-                        <div class="np-macro-card" style="border-top-color:{accent};">
-                            <div class="np-macro-lbl">{lbl}</div>
-                            <div class="np-macro-val">{val:,.2f} g</div>
-                            <span class="np-pill" style="background:{pill_bg};color:{accent};">{badge_txt}</span>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
-
-            st.markdown("<div style='height:14px;'></div>", unsafe_allow_html=True)
-
-            v1, v2 = st.columns(2, gap="medium")
-            # Viz 1: Atwater Energy Distribution
-            with v1:
-                kcal_fat = lem * 9.0
-                kcal_pro = pro * 4.0
-                kcal_carb = kar * 4.0
-                kcal_tot = kcal_fat + kcal_pro + kcal_carb
-                p_fat = (kcal_fat / kcal_tot * 100.0) if kcal_tot > 0 else 0.0
-                p_pro = (kcal_pro / kcal_tot * 100.0) if kcal_tot > 0 else 0.0
-                p_carb = (kcal_carb / kcal_tot * 100.0) if kcal_tot > 0 else 0.0
-
+        # General-public friendly macro badges (AKG harian: Pro 60g, Fat 67g, Carb 300g, Fiber 30g)
+        m1, m2, m3, m4 = st.columns(4)
+        macro_specs = [
+            (
+                m1,
+                "PROTEIN",
+                pro,
+                "#1B6B4A",
+                "#EAF4EF",
+                f"~{pro / 60.0 * 100:.0f}% AKG harian" if has_result else "Pembangun otot",
+            ),
+            (
+                m2,
+                "LEMAK TOTAL",
+                lem,
+                "#C2410C",
+                "#FFF1EB",
+                f"~{lem / 67.0 * 100:.0f}% AKG harian" if has_result else "Cadangan energi",
+            ),
+            (
+                m3,
+                "KARBOHIDRAT",
+                kar,
+                "#1D4ED8",
+                "#EFF6FF",
+                f"~{kar / 300.0 * 100:.0f}% AKG harian" if has_result else "Sumber tenaga",
+            ),
+            (
+                m4,
+                "SERAT PANGAN",
+                ser,
+                "#0F766E",
+                "#F0FDFA",
+                f"~{ser / 30.0 * 100:.0f}% AKG harian" if has_result else "Baik untuk cerna",
+            ),
+        ]
+        for col_m, lbl, val, accent, pill_bg, badge_txt in macro_specs:
+            with col_m:
                 st.markdown(
-                    f"""
-                    <div class="np-card">
-                        <div style="font-size:15px;font-weight:700;color:#14171A;">Distribusi Energi Makronutrisi</div>
-                        <div style="font-size:12px;color:#76808A;margin-top:2px;">Proporsi kalori berbasis Hukum Atwater (9 / 4 / 4 kcal/g)</div>
-                        <div class="np-stacked-bar">
-                            <div style="width:{p_fat:.1f}%;background:#C2410C;"></div>
-                            <div style="width:{p_pro:.1f}%;background:#1B6B4A;"></div>
-                            <div style="width:{p_carb:.1f}%;background:#1D4ED8;"></div>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F1EFEA;font-size:13px;">
-                            <span><span style="color:#C2410C;">●</span> Lemak ({lem:.2f} g × 9)</span>
-                            <b>{kcal_fat:.1f} kcal ({p_fat:.1f}%)</b>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F1EFEA;font-size:13px;">
-                            <span><span style="color:#1B6B4A;">●</span> Protein ({pro:.2f} g × 4)</span>
-                            <b>{kcal_pro:.1f} kcal ({p_pro:.1f}%)</b>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
-                            <span><span style="color:#1D4ED8;">●</span> Karbohidrat ({kar:.2f} g × 4)</span>
-                            <b>{kcal_carb:.1f} kcal ({p_carb:.1f}%)</b>
-                        </div>
-                        <div style="font-size:11px;color:#76808A;margin-top:10px;">
-                            Total Atwater {kcal_tot:.1f} kcal · Selisih minor wajar karena 5 target diprediksi independen.
-                        </div>
-                    </div>
-                    """,
+                    f'<div class="np-macro-card" style="border-top-color:{accent};">'
+                    f'<div class="np-macro-lbl">{lbl}</div>'
+                    f'<div class="np-macro-val">{val:,.2f} g</div>'
+                    f'<span class="np-pill" style="background:{pill_bg};color:{accent};">{badge_txt}</span>'
+                    f'</div>',
                     unsafe_allow_html=True,
                 )
 
-            # Viz 2: Normalized Feature Proportions (Set A)
-            with v2:
-                other_share = float(X_input["other_ingredients_share"].iloc[0]) * 100.0
+        st.markdown("<div style='height:14px;'></div>", unsafe_allow_html=True)
+
+        v1, v2 = st.columns(2, gap="medium")
+        # Viz 1: Sumber Energi Makanan (Plain Indonesian)
+        with v1:
+            kcal_fat = lem * 9.0
+            kcal_pro = pro * 4.0
+            kcal_carb = kar * 4.0
+            kcal_tot = kcal_fat + kcal_pro + kcal_carb
+            p_fat = (kcal_fat / kcal_tot * 100.0) if kcal_tot > 0 else 0.0
+            p_pro = (kcal_pro / kcal_tot * 100.0) if kcal_tot > 0 else 0.0
+            p_carb = (kcal_carb / kcal_tot * 100.0) if kcal_tot > 0 else 0.0
+
+            st.markdown(
+                f'<div class="np-card">'
+                f'<div style="font-size:15px;font-weight:700;color:#14171A;">Sumber Energi Makanan</div>'
+                f'<div style="font-size:12px;color:#76808A;margin-top:2px;">Porsi kalori yang berasal dari lemak, protein, dan karbohidrat</div>'
+                f'<div class="np-stacked-bar">'
+                f'<div style="width:{p_fat:.1f}%;background:#C2410C;"></div>'
+                f'<div style="width:{p_pro:.1f}%;background:#1B6B4A;"></div>'
+                f'<div style="width:{p_carb:.1f}%;background:#1D4ED8;"></div>'
+                f'</div>'
+                f'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F1EFEA;font-size:13px;">'
+                f'<span><span style="color:#C2410C;">●</span> Lemak</span>'
+                f'<b>{kcal_fat:.1f} kcal ({p_fat:.1f}%)</b></div>'
+                f'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F1EFEA;font-size:13px;">'
+                f'<span><span style="color:#1B6B4A;">●</span> Protein</span>'
+                f'<b>{kcal_pro:.1f} kcal ({p_pro:.1f}%)</b></div>'
+                f'<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">'
+                f'<span><span style="color:#1D4ED8;">●</span> Karbohidrat</span>'
+                f'<b>{kcal_carb:.1f} kcal ({p_carb:.1f}%)</b></div>'
+                f'<div style="font-size:11px;color:#76808A;margin-top:10px;">'
+                f'Acuan umum: 1 g lemak ≈ 9 kcal, 1 g protein ≈ 4 kcal, 1 g karbohidrat ≈ 4 kcal.'
+                f'</div></div>',
+                unsafe_allow_html=True,
+            )
+
+        # Viz 2: Komposisi Bahan dalam Resep (Plain Indonesian, zero code-block bug)
+        with v2:
+            if not st.session_state.recipe_items:
+                bars_html = (
+                    '<div style="padding:28px 12px;text-align:center;color:#76808A;font-size:13px;">'
+                    'Grafik komposisi bahan akan tampil di sini setelah Anda menambahkan bahan makanan.'
+                    '</div>'
+                )
+            else:
                 bars_parts = []
-                for idx, (code, gram) in enumerate(st.session_state.recipe_items[:4]):
+                for idx, (code, gram) in enumerate(st.session_state.recipe_items[:5]):
                     meta = KAMUS_BY_CODE.get(code, {})
-                    short_name = str(meta.get("Ingredient description", f"#{code}"))[:34]
+                    short_name = str(meta.get("Ingredient description", f"Bahan #{code}"))[:36]
                     pct = (gram / total_g * 100.0) if total_g > 0 else 0.0
                     c = BAR_COLORS[idx % len(BAR_COLORS)]
                     bars_parts.append(
@@ -622,44 +685,75 @@ with tab_pred:
                         f'<div style="width:{min(pct, 100):.1f}%;height:100%;background:{c};border-radius:99px;"></div>'
                         f'</div></div>'
                     )
-                bars_parts.append(
-                    f'<div style="margin-top:6px;">'
-                    f'<div style="display:flex;justify-content:space-between;font-size:12px;color:#76808A;">'
-                    f'<span>Bahan langka (other_ingredients_share)</span>'
-                    f'<b>{other_share:.1f}%</b>'
-                    f'</div>'
-                    f'<div class="np-ing-bar-bg">'
-                    f'<div style="width:{min(other_share, 100):.1f}%;height:100%;background:#94A3B8;border-radius:99px;"></div>'
-                    f'</div></div>'
-                )
+                if len(st.session_state.recipe_items) > 5:
+                    rem_g = sum(g for _, g in st.session_state.recipe_items[5:])
+                    rem_pct = (rem_g / total_g * 100.0) if total_g > 0 else 0.0
+                    bars_parts.append(
+                        f'<div style="margin-top:6px;">'
+                        f'<div style="display:flex;justify-content:space-between;font-size:12px;color:#76808A;">'
+                        f'<span>Bahan lainnya ({len(st.session_state.recipe_items) - 5} bahan)</span>'
+                        f'<b>{rem_pct:.1f}%</b></div>'
+                        f'<div class="np-ing-bar-bg">'
+                        f'<div style="width:{min(rem_pct, 100):.1f}%;height:100%;background:#94A3B8;border-radius:99px;"></div>'
+                        f'</div></div>'
+                    )
                 bars_html = "".join(bars_parts)
-                st.markdown(
-                    f'<div class="np-card">'
-                    f'<div style="font-size:15px;font-weight:700;color:#14171A;">Proporsi Fitur Bahan (Set A)</div>'
-                    f'<div style="font-size:12px;color:#76808A;margin:2px 0 14px 0;">Bobot ternormalisasi (total = 1,00) yang masuk ke model</div>'
-                    f'{bars_html}'
-                    f'</div>',
-                    unsafe_allow_html=True,
-                )
 
             st.markdown(
-                """
-                <div class="np-footer-strip">
-                    <b style="color:#14171A;">Catatan Metodologi & Validasi Model (Fase 2 — CP2):</b>
-                    Estimasi berbasis proporsi bahan mentah tanpa faktor perubahan kadar air pemasakan
-                    (<i>moisture change</i>) · Model: <b>Random Forest Regressor</b> · 5-Fold GroupKFold R² <b>0,739</b> · Mean nMAE <b>0,229</b>.
-                </div>
-                """,
+                f'<div class="np-card">'
+                f'<div style="font-size:15px;font-weight:700;color:#14171A;">Komposisi Bahan dalam Resep</div>'
+                f'<div style="font-size:12px;color:#76808A;margin:2px 0 14px 0;">Persentase berat tiap bahan terhadap total resep Anda</div>'
+                f'{bars_html}'
+                f'</div>',
                 unsafe_allow_html=True,
             )
 
+        st.markdown(
+            '<div class="np-footer-strip">'
+            '<b style="color:#14171A;">Catatan untuk Pengguna:</b> '
+            'Angka di atas adalah perkiraan kandungan gizi per 100 gram makanan berdasarkan komposisi bahan mentah '
+            '(basis data pangan USDA 2021–2023). Cara memasak seperti menggoreng, memanggang, atau mengeringkan dapat '
+            'sedikit memengaruhi nilai gizi akhirnya.'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+
 # ===========================================================================
-# TAB 2: EVALUASI MODEL
+# TAB 2: TENTANG APLIKASI & TIM (UMUM)
 # ===========================================================================
-with tab_eval:
+with tab_about:
     st.markdown(
-        "<h3 style='color:#14171A;margin-bottom:4px;'>Perbandingan Performa Tiga Model Regresi (Set A — 396 Fitur)</h3>"
-        "<p style='color:#525B65;font-size:14px;'>Evaluasi adil pada Test Set (n = 1.087) dan 5-Fold GroupKFold CV berbasis <code>comp_group</code>.</p>",
+        """
+        ### Apa itu NutriPredict?
+        **NutriPredict** adalah alat bantu digital untuk memperkirakan kandungan gizi makanan (**Kalori, Protein, Lemak, Karbohidrat, dan Serat**) per 100 gram hanya dari daftar bahan penyusunnya.
+
+        Aplikasi ini dirancang agar mudah dipakai oleh siapa saja:
+        - **Masyarakat umum:** Memantau perkiraan gizi masakan rumahan sehari-hari.
+        - **Pelaku UMKM kuliner:** Merancang menu dan memperkirakan nilai gizi produk secara cepat sebelum uji laboratorium.
+        - **Praktisi gizi & kader kesehatan:** Membantu perencanaan menu seimbang dan program gizi masyarakat.
+
+        Data referensi berasal dari basis data pangan resmi **USDA FNDDS 2021–2023** yang mencakup lebih dari 5.400 makanan dan 1.700 bahan mentah.
+
+        ### Tim Pengembang — Kelompok 7 (CAMP Batch 5 DSGA · Mentor: Angga)
+        | No | Nama Anggota | Peran |
+        |---|---|---|
+        | 1 | Samudra Tsalasa Putra | Project Lead (PIC) |
+        | 2 | Eka Lidya Rahmadini | Data Engineer |
+        | 3 | Dwi Aura Ningrum | Data Analyst |
+        | 4 | Anavalis Ridho Abdee N | Machine Learning Engineer 1 |
+        | 5 | Hany Nadya Fairuz | Machine Learning Engineer 2 |
+        | 6 | Selsa Trikartika | App Developer |
+        """
+    )
+
+# ===========================================================================
+# TAB 3: DETAIL TEKNIS & EVALUASI MODEL (DI BALIK LAYAR / KHUSUS TEKNIS)
+# ===========================================================================
+with tab_tech:
+    st.markdown(
+        "<h3 style='color:#14171A;margin-bottom:4px;'>Evaluasi & Perbandingan Model Machine Learning (Set A — 396 Fitur)</h3>"
+        "<p style='color:#525B65;font-size:14px;'>Halaman ini disediakan khusus untuk peninjau teknis, mentor, dan pengembang. "
+        "Evaluasi dilakukan pada Test Set (n = 1.087) dan validasi silang 5-Fold GroupKFold berbasis <code>comp_group</code>.</p>",
         unsafe_allow_html=True,
     )
 
@@ -698,29 +792,11 @@ with tab_eval:
         hide_index=True,
     )
 
-# ===========================================================================
-# TAB 3: TENTANG DATASET & TIM
-# ===========================================================================
-with tab_about:
     st.markdown(
         """
-        ### Tentang NutriPredict
-        **NutriPredict** adalah proyek Capstone **Track A — Predictive Modeling (Multi-Target Regression)**
-        dari **Kelompok 7 — Celerates Acceleration Mastery Program (CAMP) Batch 5 (DSGA)**.
-
-        - **Dataset:** USDA Food and Nutrient Database for Dietary Studies (**FNDDS 2021–2023**)
-        - **Populasi Akhir:** 5.431 makanan unik, 1.728 bahan mentah hasil perataan resep bersarang (7 iterasi, kekekalan massa $4,55 \\times 10^{-13}$ g)
-        - **Skema Fitur Utama (Set A — 396 fitur):** 222 proporsi bahan utama + 1 `other_ingredients_share` + 2 fitur struktural (`n_ingredients`, `total_weight_g`) + 171 kategori WWEIA
-        - **Model Terpilih:** **Random Forest Regressor** (unggul 5/5 target MAE, mean $R^2$ test **0,769**, $R^2$ tanpa kembaran **0,732**, 5-Fold `GroupKFold` CV **0,739**)
-
-        ### Tim Pengembang (Kelompok 7 — Mentor: Angga)
-        | No | Nama Anggota | Role / Jabatan |
-        |---|---|---|
-        | 1 | Samudra Tsalasa Putra | PIC (Project Lead) |
-        | 2 | Eka Lidya Rahmadini | Data Engineer |
-        | 3 | Dwi Aura Ningrum | Data Analyst |
-        | 4 | Anavalis Ridho Abdee N | Machine Learning Engineer 1 (ML-01) |
-        | 5 | Hany Nadya Fairuz | Machine Learning Engineer 2 (ML-02) |
-        | 6 | Selsa Trikartika | App Developer |
+        #### Ringkasan Pipeline Teknis
+        - **Populasi Data:** 5.431 makanan unik, 1.728 bahan mentah (hasil perataan resep bersarang 7 iterasi, selisih kekekalan massa $4,55 \\times 10^{-13}$ g).
+        - **Fitur Set A (396 fitur komposisi murni):** 222 proporsi bahan utama + 1 `other_ingredients_share` + 2 fitur struktural (`n_ingredients`, `total_weight_g`) + 171 *one-hot* kategori WWEIA.
+        - **Model Produksi:** **Random Forest Regressor** (200 pohon, `max_features=1/3`, batas fisik prediksi $\\ge 0$, menang 5/5 MAE, Mean $R^2$ test **0,769**, 5-Fold `GroupKFold` CV **0,739**).
         """
     )
