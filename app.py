@@ -428,7 +428,12 @@ def match_category_to_wweia(keywords, kategori):
 
 def _call_gemini_json(prompt, api_key):
     """Call Gemini Free Tier REST API with structured JSON output (zero extra SDK)."""
-    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    models_to_try = [
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.5-flash",
+        "gemini-flash-latest",
+    ]
     payload = json.dumps(
         {
             "contents": [{"parts": [{"text": prompt}]}],
@@ -455,14 +460,20 @@ def _call_gemini_json(prompt, api_key):
             with urllib.request.urlopen(req, timeout=25) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             text = body["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(text)
+            parsed = json.loads(text)
+            if isinstance(parsed, list) and parsed:
+                parsed = parsed[0]
+            if not isinstance(parsed, dict):
+                raise RuntimeError(f"Format respons tidak sesuai ({model_name}).")
+            return parsed
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="ignore")
             last_err = f"HTTP {e.code} ({model_name}): {err_body[:180]}"
             if e.code in (401, 403):
                 raise RuntimeError("API key Gemini tidak valid atau tidak memiliki izin.")
             if e.code == 429:
-                raise RuntimeError("Kuota gratis (rate limit) Gemini sedang penuh. Tunggu 1 menit lalu coba lagi.")
+                last_err = f"Kuota gratis ({model_name}) sedang penuh."
+                continue
         except Exception as e:
             last_err = str(e)
     raise RuntimeError(f"Gagal menghubungi Gemini API: {last_err}")
