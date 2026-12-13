@@ -63,12 +63,12 @@ streamlit run app.py
 | Fase 0 — Charter & Persiapan | Charter | 1–13 November 2026 | Selesai (Done) |
 | Fase 1 — Data Collection, Preprocessing & EDA | CP1 | 14–20 November 2026 | Selesai (Done) |
 | Fase 2 — Modeling & Evaluation | CP2 | 21–30 November 2026 | Selesai (Done) |
-| Fase 3 — Streamlit Application & Deployment | CP3 | 1–15 Desember 2026 | In-Progress |
-| Fase 4 — Finalization & Submission | Submit | 16–18 Desember 2026 | Menunggu |
+| Fase 3 — Streamlit Application & Deployment | CP3 | 1–15 Desember 2026 | Selesai (Done) |
+| Fase 4 — Finalization & Submission | Submit | 16–18 Desember 2026 | Persiapan Final |
 
 ---
 
-## Tim Pengembang (Kelompok 7 — Mentor: Angga)
+## Tim Pengembang (Kelompok 7 — Mentor: Kak Angga Saputra)
 
 | No | Nama Anggota | Role / Jabatan | Tanggung Jawab Utama |
 |---:|---|---|---|
@@ -83,9 +83,12 @@ streamlit run app.py
 
 ## Tautan Proyek (Google Drive & Notion)
 
+- **Aplikasi Publik (Streamlit Cloud):** [https://nutri-predict.streamlit.app](https://nutri-predict.streamlit.app)
 - **Folder Google Drive (`Project-Akhir`):** [Google Drive — Project-Akhir](https://drive.google.com/drive/folders/18AxqqsRYwOnCfReP5tfQPAMcV-N1SeIw)
-- **Notebook Google Colab (Fase 1–2):** [FinalProject_FNDDS_Kelompok7.ipynb](https://drive.google.com/file/d/1iEBLtQryZNU21DupYXTyZtMLFdT-Xwxn/view)
-- **Dokumen Capstone Project (PDF):** [Dokumen_Capstone_Project_Kelompok7.pdf](https://drive.google.com/file/d/1qk-axn6WBXOZLtFXvFkh8RNeSZSz-XN-/view)
+- **Notebook Google Colab (Fase 1–3 + Asisten Resep AI Gemini):** [FinalProject_FNDDS_Kelompok7.ipynb](https://drive.google.com/file/d/1iEBLtQryZNU21DupYXTyZtMLFdT-Xwxn/view)
+- **Laporan Akhir Capstone Project (PDF):** [Dokumen_Capstone_Project_Kelompok7.pdf](https://drive.google.com/file/d/1qk-axn6WBXOZLtFXvFkh8RNeSZSz-XN-/view)
+- **Laporan Akhir Capstone Project (DOCX):** [Dokumen_Capstone_Project_Kelompok7.docx](https://drive.google.com/file/d/1bGr5WwxtgQTgoVSB5oG6JO_w8m6P3-bo/view)
+- **Laporan Fase 3 (PDF):** [Laporan_Fase3_Kelompok7.pdf](https://drive.google.com/file/d/1Wqn-bWKO6sEHyUptlx28m68rcvysEOx1/view)
 - **Folder Laporan Per Task (18 PDF):** [Laporan_Per_Task](https://drive.google.com/drive/folders/1fxQHlRIBVfvwJS3jdcBoG_RYHn4D_FNZ)
 - **Workspace Notion Tim:** [Kelompok 7 - Final Project (Notion)](https://app.notion.com/p/d03d29a2535583e982e3019566d626c5)
 - **Deploy 1-Klik Streamlit Cloud:** [Deploy NutriPredict](https://share.streamlit.io/deploy?repository=samudratsaputra08-lang/NutriPredict&branch=main&mainModule=app.py)
