@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import re
 import sys
@@ -350,8 +351,14 @@ if "ai_note" not in st.session_state:
     st.session_state.ai_note = None
 if "ai_dish_title" not in st.session_state:
     st.session_state.ai_dish_title = None
+if "ai_warning" not in st.session_state:
+    st.session_state.ai_warning = None
 if "user_gemini_key" not in st.session_state:
     st.session_state.user_gemini_key = ""
+
+
+class OutOfContextError(ValueError):
+    """Raised when user prompt is unrelated to food, beverages, or nutrition."""
 
 
 def get_gemini_api_key():
@@ -373,16 +380,116 @@ def _tokenize(text):
     return {t[:-1] if len(t) > 3 and t.endswith("s") else t for t in raw}
 
 
+INGREDIENT_ALIASES = {
+    "rice": "rice white long grain cooked",
+    "white rice": "rice white long grain cooked",
+    "cooked rice": "rice white long grain cooked",
+    "cooked white rice": "rice white long grain cooked",
+    "steamed rice": "rice white long grain cooked",
+    "steamed white rice": "rice white long grain cooked",
+    "nasi": "rice white long grain cooked",
+    "nasi putih": "rice white long grain cooked",
+    "brown rice": "rice brown long grain cooked",
+    "nasi merah": "rice brown long grain cooked",
+    "vegetable oil": "oil canola",
+    "cooking oil": "oil canola",
+    "frying oil": "oil canola",
+    "minyak goreng": "oil canola",
+    "minyak sayur": "oil canola",
+    "shallot": "onions raw",
+    "shallots": "onions raw",
+    "red shallot": "onions raw",
+    "bawang merah": "onions raw",
+    "scallion": "onions spring scallions raw",
+    "scallions": "onions spring scallions raw",
+    "green onion": "onions spring scallions raw",
+    "green onions": "onions spring scallions raw",
+    "spring onion": "onions spring scallions raw",
+    "daun bawang": "onions spring scallions raw",
+    "garlic": "garlic raw",
+    "bawang putih": "garlic raw",
+    "sweet soy sauce": "soy sauce shoyu",
+    "kecap manis": "soy sauce shoyu",
+    "kecap asin": "soy sauce shoyu",
+    "soy sauce": "soy sauce shoyu",
+    "chili": "peppers hot chili red raw",
+    "red chili": "peppers hot chili red raw",
+    "chili pepper": "peppers hot chili red raw",
+    "cabai": "peppers hot chili red raw",
+    "cabe": "peppers hot chili red raw",
+    "salt": "salt table",
+    "garam": "salt table",
+    "sugar": "sugars granulated",
+    "gula": "sugars granulated",
+    "egg": "eggs grade a large egg whole",
+    "eggs": "eggs grade a large egg whole",
+    "telur": "eggs grade a large egg whole",
+    "chicken breast": "chicken broiler breast meat raw",
+    "dada ayam": "chicken broiler breast meat raw",
+    "ayam": "chicken broiler breast meat raw",
+    "tempeh": "soybeans mature cooked boiled",
+    "tempe": "soybeans mature cooked boiled",
+}
+
+FORM_MISMATCH_WORDS = {
+    "flour", "cracker", "snack", "babyfood", "biscuit", "bread", "margarine",
+    "spread", "deli", "cookie", "cake", "chip", "cereal", "soup", "powder",
+    "juice", "yogurt", "candy", "mix", "restaurant", "beverage", "noodle",
+    "vinegar", "bran", "frozen", "pickled", "cracker", "treat", "pudding",
+    "dressing", "gravy", "chip", "prepackaged", "fast",
+}
+
+
+def _quick_out_of_context_check(query):
+    """Fast local guardrail to block obviously non-food prompts before calling Gemini."""
+    q = str(query or "").strip()
+    if len(q) < 2 or not re.search(r"[a-zA-Z]", q):
+        return (
+            "Masukkan nama makanan, minuman, atau resep yang jelas "
+            "(contoh: 'Nasi goreng ayam 1 porsi' atau 'Omelet keju bayam')."
+        )
+    q_low = q.lower()
+    non_food_patterns = [
+        r"\b(coding|python|javascript|html|css|sql|algoritma|script|program|code|debug|error)\b",
+        r"\b(presiden|politik|pemilu|partai|pemerintah|undang-undang|hukum)\b",
+        r"\b(bitcoin|saham|crypto|forex|trading|investasi|kurs|dollar)\b",
+        r"\b(cuaca|gempa|hujan hari ini|jadwal bola|skor pertandingan)\b",
+        r"\b(puisi|cerpen|pantun|lelucon|jokes|dongeng|lirik lagu|skripsi|makalah)\b",
+        r"\b(siapa kamu|kamu siapa|halo|hai|hello|tes|test|testing|asdf|qwerty)\b",
+        r"\b(matematika|integral|turunan|persamaan kuadrat|fisika|kimia organik)\b",
+    ]
+    food_hint = re.search(
+        r"\b(nasi|mie|mi|ayam|ikan|telur|sapi|daging|sayur|sup|soto|bakso|rendang|sate|"
+        r"gado|pecel|tempe|tahu|goreng|rebus|bakar|panggang|kukus|tumis|bubur|roti|kue|"
+        r"oat|susu|kopi|teh|jus|smoothie|salad|pasta|pizza|burger|omelet|resep|makanan|"
+        r"minuman|sarapan|makan siang|makan malam|cemilan|camilan|diet|kalori|protein|"
+        r"rice|chicken|egg|beef|fish|soup|noodle|bread|milk|dish|meal|recipe|food|snack)\b",
+        q_low,
+    )
+    if not food_hint:
+        for pat in non_food_patterns:
+            if re.search(pat, q_low):
+                return (
+                    "Permintaan Anda berada di luar konteks NutriPredict. "
+                    "Asisten ini hanya memproses nama makanan, minuman, atau ide resep "
+                    "untuk memperkirakan kandungan gizinya."
+                )
+    return None
+
+
 def match_ingredient_to_fndds(query_en, kamus):
-    """Map an English ingredient phrase to the closest valid FNDDS raw ingredient."""
-    q_words = re.findall(r"[a-z0-9]+", str(query_en).lower())
-    q_tokens = _tokenize(query_en)
+    """Map an ingredient phrase to the closest valid FNDDS raw ingredient without form drift."""
+    q_low = re.sub(r"\s+", " ", str(query_en).lower().strip())
+    if not q_low:
+        return None
+    # Apply canonical alias if exact match (prevents 'white rice' -> rice flour, 'vegetable oil' -> margarine)
+    q_norm = INGREDIENT_ALIASES.get(q_low, q_low)
+    q_tokens = _tokenize(q_norm)
     if not q_tokens:
         return None
-    first_q = q_words[0][:-1] if len(q_words[0]) > 3 and q_words[0].endswith("s") else q_words[0]
+
     best_code = None
-    best_score = 0.0
-    q_low = query_en.lower().strip()
+    best_score = -999.0
     for row in kamus.itertuples(index=False):
         desc = str(row._1)  # Ingredient description
         desc_low = desc.lower()
@@ -391,18 +498,29 @@ def match_ingredient_to_fndds(query_en, kamus):
         overlap = len(q_tokens & d_tokens)
         if overlap == 0:
             continue
-        # Favor USDA primary-noun match (first word) + query recall + concise match + common base ingredient
-        first_d = d_words[0][:-1] if d_words and len(d_words[0]) > 3 and d_words[0].endswith("s") else (d_words[0] if d_words else "")
-        head_bonus = 0.65 if first_q == first_d else 0.0
+
+        # USDA puts the primary noun first (e.g. 'Rice, white...'). Check if ANY query token matches it.
+        first_d = (
+            d_words[0][:-1]
+            if d_words and len(d_words[0]) > 3 and d_words[0].endswith("s")
+            else (d_words[0] if d_words else "")
+        )
+        head_bonus = 1.05 if first_d in q_tokens else 0.0
+
+        # Penalize processed product forms (flour, crackers, margarine, deli, babyfood) not requested by user
+        mismatched_forms = (d_tokens & FORM_MISMATCH_WORDS) - q_tokens
+        form_penalty = 1.15 * len(mismatched_forms)
+
         recall = overlap / len(q_tokens)
         precision = overlap / max(len(d_tokens), 1)
-        phrase_bonus = 0.35 if q_low in desc_low else 0.0
-        freq_bonus = min(float(row.n_makanan) / 1000.0, 0.25)
-        score = recall * 2.0 + precision * 0.8 + head_bonus + phrase_bonus + freq_bonus
+        phrase_bonus = 0.30 if q_norm in desc_low else 0.0
+        freq_bonus = math.log1p(float(row.n_makanan)) * 0.14
+
+        score = recall * 2.2 + precision * 0.45 + head_bonus + phrase_bonus + freq_bonus - form_penalty
         if score > best_score:
             best_score = score
             best_code = int(row._0)  # Ingredient code
-    return best_code if best_score >= 0.7 else None
+    return best_code if best_score >= 0.85 else None
 
 
 def match_category_to_wweia(keywords, kategori):
@@ -480,22 +598,39 @@ def _call_gemini_json(prompt, api_key):
 
 
 def generate_ai_recipe(user_query, api_key, kamus, kategori):
-    """Agent step: decompose user dish -> ground to FNDDS codes -> predict via RF -> concise note."""
+    """Agent step: guard out-of-context -> decompose dish -> ground to FNDDS -> predict via RF."""
+    local_reject = _quick_out_of_context_check(user_query)
+    if local_reject:
+        raise OutOfContextError(local_reject)
+
     prompt = (
-        "Kamu adalah asisten gizi untuk aplikasi NutriPredict (basis data bahan mentah USDA FNDDS).\n"
+        "Kamu adalah asisten gizi KHUSUS untuk aplikasi NutriPredict (basis data bahan mentah USDA FNDDS).\n"
         f"Permintaan pengguna: {user_query}\n\n"
-        "Tugasmu:\n"
-        "1. Susun 1 resep masakan realistis sesuai permintaan pengguna (3 sampai 7 bahan mentah utama).\n"
-        "2. Tulis nama bahan dalam bahasa Inggris standar USDA (contoh: 'chicken breast raw', 'rice white cooked', "
-        "'oil soybean', 'egg whole', 'salt table', 'garlic raw', 'milk whole', 'oats dry', 'banana raw').\n"
+        "ATURAN KETAT (GUARDRAIL KONTEKS):\n"
+        "- Periksa dulu apakah permintaan pengguna berkaitan dengan MAKANAN, MINUMAN, MASAKAN, RESEP, atau MENU GIZI.\n"
+        "- Jika permintaan DI LUAR KONTEKS (misalnya pertanyaan umum, pemrograman, matematika, politik, cuaca, "
+        "saham, obrolan santai, puisi, curhat, atau teks acak tidak bermakna), JANGAN mengarang resep! "
+        'Balas HANYA: {"is_food_related": false, "rejection_reason": "Jelaskan sopan dalam 1 kalimat bahasa Indonesia bahwa permintaan ini di luar konteks makanan/gizi."}\n\n'
+        "Jika permintaan VALID terkait makanan/minuman/resep, lakukan:\n"
+        "1. Susun 1 resep realistis (3 sampai 7 bahan utama). WAJIB sertakan bahan pokok utama masakan "
+        "(contoh: nasi goreng WAJIB ada 'rice white long grain cooked', ayam goreng WAJIB ada 'chicken', mie goreng WAJIB ada 'egg noodles cooked').\n"
+        "2. Tulis nama bahan dalam bahasa Inggris standar USDA dengan kata benda utama di depan "
+        "(contoh: 'rice white long grain cooked', 'chicken broiler breast meat raw', 'oil canola', "
+        "'eggs grade a large egg whole', 'soy sauce shoyu', 'onions raw', 'garlic raw', 'salt table', 'oats dry', 'banana raw').\n"
         "3. Berikan estimasi berat bahan dalam gram (angka positif realistis untuk 1 porsi).\n"
-        "4. Berikan 1-3 kata kunci kategori makanan dalam bahasa Inggris (mis. ['rice', 'mixed dishes']).\n"
-        "5. Tulis ringkasan singkat (maksimal 2 kalimat bahasa Indonesia awam) tentang resep tersebut.\n\n"
+        "4. Berikan 1-3 kata kunci kategori makanan bahasa Inggris (mis. ['rice', 'mixed dishes']).\n"
+        "5. Tulis ringkasan singkat (maksimal 2 kalimat bahasa Indonesia awam) tentang hidangan tersebut.\n\n"
         "Balas HANYA dalam format JSON persis seperti ini:\n"
-        '{"dish_name": "...", "category_keywords": ["..."], '
+        '{"is_food_related": true, "dish_name": "...", "category_keywords": ["..."], '
         '"ingredients": [{"search_en": "...", "gram": 100}], "short_note": "..."}'
     )
     data = _call_gemini_json(prompt, api_key)
+
+    if data.get("is_food_related") is False:
+        reason = str(data.get("rejection_reason", "")).strip() or (
+            "Permintaan tersebut tidak berkaitan dengan makanan, minuman, atau resep."
+        )
+        raise OutOfContextError(reason)
 
     matched_items = {}
     unmatched = []
@@ -513,9 +648,21 @@ def generate_ai_recipe(user_query, api_key, kamus, kategori):
         else:
             unmatched.append(search_en)
 
+    # Safety check: if user asked for a rice dish ('nasi' / 'fried rice') and rice wasn't matched, guarantee cooked white rice (20045)
+    q_low = user_query.lower()
+    if re.search(r"\b(nasi|fried rice|risotto|biryani)\b", q_low):
+        has_rice = any(
+            "rice" in str(KAMUS_BY_CODE.get(c, {}).get("Ingredient description", "")).lower()
+            and "flour" not in str(KAMUS_BY_CODE.get(c, {}).get("Ingredient description", "")).lower()
+            for c in matched_items
+        )
+        if not has_rice and 20045 in KAMUS_BY_CODE:
+            matched_items[20045] = 150.0
+
     if not matched_items:
-        raise RuntimeError(
-            "Bahan dari resep AI belum cocok dengan kamus bahan FNDDS. Coba tulis nama masakan yang lebih spesifik."
+        raise OutOfContextError(
+            "Permintaan tidak dapat dikenali sebagai bahan makanan pada kamus gizi FNDDS. "
+            "Pastikan Anda menuliskan nama makanan atau resep yang jelas (mis. 'Nasi goreng ayam 1 porsi')."
         )
 
     cat_num = match_category_to_wweia(data.get("category_keywords", []), kategori)
@@ -564,182 +711,177 @@ tab_pred, tab_about, tab_tech = st.tabs(
 )
 
 # ===========================================================================
-# TAB 1: HITUNG NUTRISI (UMUM / NON-TEKNIS)
+# TAB 1: HITUNG NUTRISI (UMUM / NON-TEKNIS — ALUR INPUT TUNGGAL & JELAS)
 # ===========================================================================
 with tab_pred:
-    head_l, head_r = st.columns([2.2, 1.0])
-    with head_l:
+    st.markdown(
+        "<h2 style='margin:0;color:#14171A;font-weight:700;'>Hitung Perkiraan Gizi Makanan Anda</h2>"
+        "<p style='margin:4px 0 18px 0;color:#525B65;font-size:14px;'>"
+        "Pilih satu cara memasukkan bahan di panel kiri — <b>Tulis Nama Masakan (AI)</b>, <b>Pilih Bahan Manual</b>, "
+        "atau <b>Contoh Cepat</b> — lalu lihat perkiraan kalori, protein, lemak, karbohidrat, dan serat per 100 gram di sebelah kanan.</p>",
+        unsafe_allow_html=True,
+    )
+
+    col_left, col_right = st.columns([1.15, 1.5], gap="large")
+
+    # ---------------- LEFT PANEL: UNIFIED INPUT FLOW ----------------
+    with col_left:
         st.markdown(
-            "<h2 style='margin:0;color:#14171A;font-weight:700;'>Hitung Perkiraan Gizi Makanan Anda</h2>"
-            "<p style='margin:4px 0 18px 0;color:#525B65;font-size:14px;'>"
-            "Masukkan daftar bahan makanan beserta beratnya (gram) untuk mengetahui perkiraan kalori, protein, lemak, karbohidrat, dan serat per 100 gram.</p>",
+            "<div style='font-size:12px;font-weight:700;color:#1B6B4A;letter-spacing:0.04em;margin-bottom:4px;'>"
+            "LANGKAH 1 · PILIH CARA MEMASUKKAN BAHAN</div>",
             unsafe_allow_html=True,
         )
-    with head_r:
-        preset_choice = st.selectbox(
-            "Coba Contoh Resep",
-            list(PRESETS.keys()),
-            index=None,
-            placeholder="Coba contoh resep cepat...",
+        input_mode = st.radio(
+            "Cara Input",
+            ["Tulis Nama Masakan (AI)", "Pilih Bahan Manual", "Contoh Cepat"],
+            horizontal=True,
             label_visibility="collapsed",
         )
-        if preset_choice is not None and preset_choice != st.session_state.last_preset:
-            st.session_state.recipe_items = list(PRESETS[preset_choice]["ingredients"])
-            st.session_state.selected_cat_num = PRESETS[preset_choice]["category"]
-            st.session_state.prediction = run_prediction(
-                st.session_state.recipe_items, st.session_state.selected_cat_num
-            )
-            st.session_state.needs_recalc = False
-            st.session_state.last_preset = preset_choice
-            st.session_state.ai_dish_title = None
-            st.session_state.ai_note = None
-            st.rerun()
 
-    # ---------------- AI RECIPE ASSISTANT (GEMINI FREE TIER) ----------------
-    with st.expander(
-        "Asisten Resep AI (Gemini) — Ketik nama masakan, biar AI menyusun bahannya otomatis",
-        expanded=False,
-    ):
-        ai_c1, ai_c2 = st.columns([3.2, 1.0])
-        with ai_c1:
-            ai_query = st.text_input(
-                "Permintaan Resep AI",
-                placeholder="Contoh: Nasi goreng ayam 1 porsi, atau Sarapan tinggi protein rendah lemak...",
-                label_visibility="collapsed",
-            )
-        with ai_c2:
-            run_ai = st.button(
-                "Susun dengan AI",
-                type="primary",
-                use_container_width=True,
-                key="btn_ai_recipe",
-            )
-
-        active_api_key = get_gemini_api_key()
-        if not active_api_key:
+        if input_mode == "Tulis Nama Masakan (AI)":
             st.caption(
-                "API key belum diatur di Secrets Streamlit. Dapatkan API key gratis di "
-                "[Google AI Studio](https://aistudio.google.com/apikey) lalu tempel sementara di bawah "
-                "atau simpan sebagai `GEMINI_API_KEY` di menu **Settings → Secrets** Streamlit Cloud."
+                "Tulis nama masakan/minuman sehari-hari. Asisten AI hanya memproses permintaan makanan/minuman "
+                "dan mengisi daftar bahan di bawah otomatis."
             )
-            key_in = st.text_input(
-                "Gemini API Key (Free Tier)",
-                value=st.session_state.user_gemini_key,
-                type="password",
-                placeholder="AIza...",
-                label_visibility="collapsed",
-            )
-            if key_in != st.session_state.user_gemini_key:
-                st.session_state.user_gemini_key = key_in
-                active_api_key = key_in.strip()
-
-        if run_ai:
-            if not ai_query.strip():
-                st.warning("Tulis nama masakan atau ide resep terlebih dahulu.")
-            elif not active_api_key:
-                st.warning(
-                    "Masukkan Gemini API Key gratis terlebih dahulu (atau atur `GEMINI_API_KEY` di Streamlit Secrets)."
+            ai_c1, ai_c2 = st.columns([2.6, 1.1])
+            with ai_c1:
+                ai_query = st.text_input(
+                    "Nama Masakan",
+                    placeholder="Contoh: Nasi goreng ayam 1 porsi, Omelet keju...",
+                    label_visibility="collapsed",
                 )
-            else:
-                with st.spinner("Asisten AI sedang menyusun bahan & menghitung gizi..."):
-                    try:
-                        dish_name, items_ai, cat_ai, preds_ai, note_ai = generate_ai_recipe(
-                            ai_query.strip(), active_api_key, kamus_df, kategori_df
+            with ai_c2:
+                run_ai = st.button(
+                    "Susun & Hitung",
+                    type="primary",
+                    use_container_width=True,
+                    key="btn_ai_recipe",
+                )
+
+            active_api_key = get_gemini_api_key()
+            if not active_api_key:
+                st.caption(
+                    "API key belum diatur di Secrets Streamlit. Dapatkan gratis di "
+                    "[Google AI Studio](https://aistudio.google.com/apikey) lalu tempel di bawah:"
+                )
+                key_in = st.text_input(
+                    "Gemini API Key (Free Tier)",
+                    value=st.session_state.user_gemini_key,
+                    type="password",
+                    placeholder="Tempel Gemini API Key...",
+                    label_visibility="collapsed",
+                )
+                if key_in != st.session_state.user_gemini_key:
+                    st.session_state.user_gemini_key = key_in
+                    active_api_key = key_in.strip()
+
+            if run_ai:
+                st.session_state.ai_warning = None
+                if not ai_query.strip():
+                    st.warning("Tulis nama makanan atau minuman terlebih dahulu.")
+                else:
+                    local_reject = _quick_out_of_context_check(ai_query.strip())
+                    if local_reject:
+                        st.session_state.ai_warning = local_reject
+                    elif not active_api_key:
+                        st.warning(
+                            "Masukkan Gemini API Key gratis terlebih dahulu (atau atur `GEMINI_API_KEY` di Streamlit Secrets)."
                         )
-                        st.session_state.recipe_items = items_ai
-                        st.session_state.selected_cat_num = cat_ai
-                        st.session_state.prediction = preds_ai
-                        st.session_state.needs_recalc = False
-                        st.session_state.last_preset = None
-                        st.session_state.ai_dish_title = dish_name
-                        st.session_state.ai_note = note_ai
+                    else:
+                        with st.spinner("Asisten AI sedang menyusun bahan & menghitung gizi..."):
+                            try:
+                                dish_name, items_ai, cat_ai, preds_ai, note_ai = generate_ai_recipe(
+                                    ai_query.strip(), active_api_key, kamus_df, kategori_df
+                                )
+                                st.session_state.recipe_items = items_ai
+                                st.session_state.selected_cat_num = cat_ai
+                                st.session_state.prediction = preds_ai
+                                st.session_state.needs_recalc = False
+                                st.session_state.last_preset = None
+                                st.session_state.ai_dish_title = dish_name
+                                st.session_state.ai_note = note_ai
+                                st.session_state.ai_warning = None
+                                st.rerun()
+                            except OutOfContextError as ooc:
+                                st.session_state.ai_warning = str(ooc)
+                            except Exception as exc:
+                                st.error(str(exc))
+
+            if st.session_state.ai_warning:
+                st.warning(
+                    f"**Di luar konteks NutriPredict:** {st.session_state.ai_warning}\n\n"
+                    "Contoh yang didukung: *Nasi goreng ayam 1 porsi*, *Oatmeal pisang susu*, *Sup ayam wortel*."
+                )
+
+        elif input_mode == "Pilih Bahan Manual":
+            st.caption("Pilih bahan mentah dari kamus 1.728 bahan USDA FNDDS, atur berat gramnya, lalu klik **+ Tambah**.")
+            add_c1, add_c2, add_c3 = st.columns([2.4, 1.0, 0.9])
+            with add_c1:
+                ing_label = st.selectbox(
+                    "Nama Bahan",
+                    kamus_df["label"].tolist(),
+                    index=None,
+                    placeholder="Ketik / pilih nama bahan...",
+                    label_visibility="collapsed",
+                )
+            with add_c2:
+                ing_gram = st.number_input(
+                    "Gram",
+                    min_value=0.1,
+                    max_value=10000.0,
+                    value=50.0,
+                    step=5.0,
+                    label_visibility="collapsed",
+                )
+            with add_c3:
+                if st.button("+ Tambah", use_container_width=True):
+                    if ing_label is None:
+                        st.warning("Pilih nama bahan terlebih dahulu.")
+                    else:
+                        code = int(LABEL_TO_CODE[ing_label])
+                        merged = False
+                        new_list = []
+                        for c, g in st.session_state.recipe_items:
+                            if c == code:
+                                new_list.append((c, g + float(ing_gram)))
+                                merged = True
+                            else:
+                                new_list.append((c, g))
+                        if not merged:
+                            new_list.append((code, float(ing_gram)))
+                        st.session_state.recipe_items = new_list
+                        st.session_state.needs_recalc = True
+                        st.session_state.ai_warning = None
                         st.rerun()
-                    except Exception as exc:
-                        st.error(str(exc))
 
-    col_left, col_right = st.columns([1.1, 1.55], gap="large")
+        else:  # Contoh Cepat
+            st.caption("Klik salah satu contoh hidangan di bawah untuk langsung melihat simulasi bahan & hasil gizinya:")
+            p_cols = st.columns(len(PRESETS))
+            for idx_p, (pname, pdata) in enumerate(PRESETS.items()):
+                with p_cols[idx_p]:
+                    if st.button(pname, use_container_width=True, key=f"preset_btn_{idx_p}"):
+                        st.session_state.recipe_items = list(pdata["ingredients"])
+                        st.session_state.selected_cat_num = pdata["category"]
+                        st.session_state.prediction = run_prediction(
+                            st.session_state.recipe_items, st.session_state.selected_cat_num
+                        )
+                        st.session_state.needs_recalc = False
+                        st.session_state.last_preset = pname
+                        st.session_state.ai_dish_title = None
+                        st.session_state.ai_note = None
+                        st.session_state.ai_warning = None
+                        st.rerun()
 
-    # ---------------- LEFT PANEL: INGREDIENT BUILDER ----------------
-    with col_left:
+        st.markdown("<hr style='margin:14px 0 12px 0;border:none;border-top:1px solid #E5E2DC;'>", unsafe_allow_html=True)
+
         total_g = sum(g for _, g in st.session_state.recipe_items)
         n_items = len(st.session_state.recipe_items)
 
         st.markdown(
-            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'
-            f'<span style="font-size:18px;font-weight:700;color:#14171A;">Daftar Bahan Makanan</span>'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'
+            f'<span style="font-size:16px;font-weight:700;color:#14171A;">Langkah 2 · Daftar Bahan Aktif</span>'
             f'<span style="background:#EAF4EF;color:#1B6B4A;font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px;">'
             f'{n_items} bahan · Total {total_g:.1f} g</span></div>',
-            unsafe_allow_html=True,
-        )
-
-        default_kat_idx = 0
-        if st.session_state.selected_cat_num in KAT_NUM_TO_LABEL:
-            lbl = KAT_NUM_TO_LABEL[st.session_state.selected_cat_num]
-            if lbl in KAT_OPTIONS:
-                default_kat_idx = KAT_OPTIONS.index(lbl)
-
-        kat_label = st.selectbox(
-            "Jenis / Kategori Makanan (Opsional)",
-            KAT_OPTIONS,
-            index=default_kat_idx,
-            help="Memilih jenis masakan membantu hasil perkiraan gizi lebih mendekati kondisi nyata.",
-        )
-        active_cat = (
-            None
-            if kat_label == "Tanpa Kategori (Opsional)"
-            else int(KAT_LABEL_TO_NUM[kat_label])
-        )
-        if active_cat != st.session_state.selected_cat_num:
-            st.session_state.selected_cat_num = active_cat
-            if st.session_state.recipe_items:
-                st.session_state.needs_recalc = True
-
-        st.markdown(
-            "<div style='font-size:12px;font-weight:600;color:#525B65;margin:10px 0 4px 0;'>"
-            "TAMBAH BAHAN MAKANAN & BERAT (GRAM)</div>",
-            unsafe_allow_html=True,
-        )
-        add_c1, add_c2, add_c3 = st.columns([2.4, 1.0, 0.9])
-        with add_c1:
-            ing_label = st.selectbox(
-                "Nama Bahan",
-                kamus_df["label"].tolist(),
-                index=None,
-                placeholder="Ketik / pilih nama bahan...",
-                label_visibility="collapsed",
-            )
-        with add_c2:
-            ing_gram = st.number_input(
-                "Gram",
-                min_value=0.1,
-                max_value=10000.0,
-                value=50.0,
-                step=5.0,
-                label_visibility="collapsed",
-            )
-        with add_c3:
-            if st.button("+ Tambah", use_container_width=True):
-                if ing_label is None:
-                    st.warning("Pilih nama bahan terlebih dahulu.")
-                else:
-                    code = int(LABEL_TO_CODE[ing_label])
-                    merged = False
-                    new_list = []
-                    for c, g in st.session_state.recipe_items:
-                        if c == code:
-                            new_list.append((c, g + float(ing_gram)))
-                            merged = True
-                        else:
-                            new_list.append((c, g))
-                    if not merged:
-                        new_list.append((code, float(ing_gram)))
-                    st.session_state.recipe_items = new_list
-                    st.session_state.needs_recalc = True
-                    st.rerun()
-
-        st.markdown(
-            "<div style='font-size:12px;font-weight:600;color:#525B65;margin:14px 0 8px 0;'>"
-            "BAHAN YANG DIMASUKKAN</div>",
             unsafe_allow_html=True,
         )
 
@@ -747,9 +889,9 @@ with tab_pred:
         if not st.session_state.recipe_items:
             st.markdown(
                 '<div style="background:#FFFFFF;border:1px dashed #D6D2C8;border-radius:12px;'
-                'padding:20px 16px;text-align:center;color:#76808A;font-size:13px;margin-bottom:12px;">'
-                'Belum ada bahan yang dimasukkan.<br>'
-                'Pilih bahan di atas lalu klik <b>+ Tambah</b>, atau coba <b>contoh resep</b> di kanan atas.'
+                'padding:18px 16px;text-align:center;color:#76808A;font-size:13px;margin-bottom:12px;">'
+                'Daftar bahan masih kosong.<br>'
+                'Gunakan salah satu cara di <b>Langkah 1</b> di atas untuk mulai menghitung gizi.'
                 '</div>',
                 unsafe_allow_html=True,
             )
@@ -798,7 +940,7 @@ with tab_pred:
                     st.warning("Tambahkan minimal 1 bahan makanan terlebih dahulu.")
                 else:
                     st.session_state.prediction = run_prediction(
-                        st.session_state.recipe_items, active_cat
+                        st.session_state.recipe_items, st.session_state.selected_cat_num
                     )
                     st.session_state.needs_recalc = False
                     st.rerun()
@@ -811,12 +953,13 @@ with tab_pred:
                 st.session_state.last_preset = None
                 st.session_state.ai_dish_title = None
                 st.session_state.ai_note = None
+                st.session_state.ai_warning = None
                 st.rerun()
 
         st.markdown(
-            '<div style="background:#F1EFEA;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:12px;color:#525B65;">'
-            '<b>Cara pakai:</b> Masukkan semua bahan utama beserta beratnya (gram), lalu klik '
-            '<b>Hitung Kandungan Nutrisi</b>. Hasil ditampilkan per <b>100 gram</b> makanan.'
+            '<div style="background:#F1EFEA;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:12px;color:#525B65;">'
+            '<b>Catatan:</b> Setelah bahan terisi (dari AI, Manual, atau Contoh Cepat), Anda tetap bisa '
+            'menambah atau menghapus bahan lalu menekan <b>Hitung Kandungan Nutrisi</b>.'
             '</div>',
             unsafe_allow_html=True,
         )
