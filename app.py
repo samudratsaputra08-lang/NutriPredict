@@ -27,7 +27,7 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Custom CSS — Editorial Clinical-Nutrition Theme (matches NutriPredict FigCraft)
+# Custom CSS — Editorial Clinical-Nutrition Theme (matches NutriPredict Figma)
 # ---------------------------------------------------------------------------
 st.markdown(
     """

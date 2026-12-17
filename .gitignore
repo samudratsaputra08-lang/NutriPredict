@@ -81,3 +81,20 @@ htmlcov/
 .mypy_cache/
 .dmypy.json
 dmypy.json
+
+# OpenScreen demo outputs (never commit rendered videos)
+demo/*.mp4
+demo/*.gif
+demo/.stage_state.json
+
+# Keep only the single official final PDF report tracked in GitHub
+Dokumen_Capstone_Project_Kelompok7.*
+Laporan_Fase*.pdf
+Laporan_Fase*.tex
+Laporan_Progress_*
+Laporan_Akhir_MBKM_*
+Laporan_Final_Project_NutriPredict_Kelompok7_DSGA.*
+Fase*_Task*
+Materi_Presentasi_*
+Presentasi_*.pptx
+Presentasi_*.deckcraft
