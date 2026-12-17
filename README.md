@@ -84,6 +84,7 @@ streamlit run app.py
 ## Tautan Proyek (Google Drive, YouTube & Notion)
 
 - **Aplikasi Publik (Streamlit Cloud):** [https://nutri-predict.streamlit.app](https://nutri-predict.streamlit.app)
+- **Desain UI/UX Resmi (Figma):** [NutriPredict_UI — Desktop 1440px & Mobile 390px](https://www.figma.com/design/8ntoZMcdB98KS8MkQ8OEhn) ([Dokumentasi & Pratinjau](docs/FIGMA_DESIGN.md))
 - **Video Presentasi Final Project (YouTube):** [https://youtu.be/lOIv_B1UpKw?is=PJm_AhLFedGY8IRD](https://youtu.be/lOIv_B1UpKw?is=PJm_AhLFedGY8IRD)
 - **Laporan Tugas Akhir (PDF):** [1_Laporan_Tugas_Akhir_NutriPredict_Kelompok7.pdf](https://drive.google.com/file/d/12fRap-DmH7PolgLXttK5xMm6rcy9irDc/view)
 - **Folder Hasil Final Project (Google Drive):** [Hasil_Final_Project_Kelompok7_NutriPredict](https://drive.google.com/drive/folders/1IDlQvPeINEtu7akcIE5vZwSgF8H_HCEQ)
